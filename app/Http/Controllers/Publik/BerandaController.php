@@ -21,12 +21,9 @@ class BerandaController extends Controller
             ->where('status', Article::PUBLISH)
             ->whereNotNull('published_at')
             ->where('published_at', '<=', now());
-        $featuredArticle = (clone $publishedArticles)->latest('published_at')->first();
-
         $articles = (clone $publishedArticles)
-            ->when($featuredArticle, fn ($query) => $query->whereKeyNot($featuredArticle->id))
             ->latest('published_at')
-            ->take(3)
+            ->take(4)
             ->get();
 
         $today = now()->toDateString();
@@ -101,7 +98,6 @@ class BerandaController extends Controller
 
         return view('pages.publik.beranda', [
             'heroSlides' => $heroSlides,
-            'featuredArticle' => $featuredArticle,
             'articles' => $articles,
             'agenda' => $agenda,
             'photos' => $photos,

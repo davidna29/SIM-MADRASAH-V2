@@ -134,31 +134,31 @@
         </main>
 
         <footer class="border-t border-rule-strong/70 bg-sheet">
-            <div class="mx-auto grid max-w-7xl gap-9 px-4 py-9 sm:grid-cols-2 sm:px-6 lg:grid-cols-4 lg:px-8 lg:py-12">
+            <div class="mx-auto grid max-w-7xl gap-6 px-4 py-6 sm:grid-cols-2 sm:gap-9 sm:px-6 sm:py-9 lg:grid-cols-4 lg:px-8 lg:py-12">
                 <div class="sm:col-span-2">
-                    <a href="{{ route('publik.beranda') }}" class="inline-flex items-center gap-3 text-ink">
+                    <a href="{{ route('publik.beranda') }}" class="inline-flex items-center gap-2.5 text-ink sm:gap-3">
                         @if ($siteMarkUrl)
-                            <span class="flex size-10 items-center justify-center rounded-control bg-white p-1">
+                            <span class="flex size-9 items-center justify-center rounded-control bg-white p-1 sm:size-10">
                                 <img src="{{ $siteMarkUrl }}" alt="Logo {{ $schoolName }}" class="size-full object-contain">
                             </span>
                         @else
-                            <span class="flex size-10 items-center justify-center rounded-control bg-board text-board-ink">
+                            <span class="flex size-9 items-center justify-center rounded-control bg-board text-board-ink sm:size-10">
                                 <x-svg-academic-cap class="size-5" aria-hidden="true" />
                             </span>
                         @endif
-                        <span class="font-extrabold tracking-tight">{{ $schoolName }}</span>
+                        <span class="text-sm font-extrabold tracking-tight sm:text-base">{{ $schoolName }}</span>
                     </a>
                     @if ($address !== '')
-                        <p class="mt-4 max-w-md text-sm leading-relaxed text-ink-soft">{{ $address }}</p>
+                        <p class="mt-3 max-w-md text-xs leading-relaxed text-ink-soft sm:mt-4 sm:text-sm">{{ $address }}</p>
                     @endif
                     @if ($siteSettings->get('madrasah_tagline'))
-                        <p class="mt-2 max-w-md text-sm leading-relaxed text-ink-faint">{{ $siteSettings->get('madrasah_tagline') }}</p>
+                        <p class="mt-2 hidden max-w-md text-sm leading-relaxed text-ink-faint sm:block">{{ $siteSettings->get('madrasah_tagline') }}</p>
                     @endif
                 </div>
 
                 <div>
-                    <h2 class="text-sm font-extrabold text-ink">Jelajahi</h2>
-                    <ul class="mt-3 space-y-2 text-sm text-ink-soft">
+                    <h2 class="text-xs font-extrabold text-ink sm:text-sm">Jelajahi</h2>
+                    <ul class="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-xs text-ink-soft sm:mt-3 sm:block sm:space-y-2 sm:text-sm">
                         <li><a href="{{ route('publik.profil') }}" class="transition-colors hover:text-primary-strong">Profil Madrasah</a></li>
                         <li><a href="{{ route('publik.berita.index') }}" class="transition-colors hover:text-primary-strong">Berita</a></li>
                         <li><a href="{{ route('publik.agenda.index') }}" class="transition-colors hover:text-primary-strong">Agenda</a></li>
@@ -168,8 +168,8 @@
                 </div>
 
                 <div>
-                    <h2 class="text-sm font-extrabold text-ink">Hubungi Madrasah</h2>
-                    <ul class="mt-3 space-y-2 text-sm text-ink-soft">
+                    <h2 class="text-xs font-extrabold text-ink sm:text-sm">Hubungi Madrasah</h2>
+                    <ul class="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-xs text-ink-soft sm:mt-3 sm:block sm:space-y-2 sm:text-sm">
                         @if ($siteSettings->get('madrasah_phone'))
                             <li><a href="tel:{{ preg_replace('/\D+/', '', $siteSettings->get('madrasah_phone')) }}" class="transition-colors hover:text-primary-strong">Telepon: {{ $siteSettings->get('madrasah_phone') }}</a></li>
                         @endif
@@ -183,8 +183,8 @@
                     </ul>
                 </div>
             </div>
-            <div class="border-t border-rule/70 px-4 py-4 text-center text-xs text-ink-faint sm:px-6">
-                © {{ date('Y') }} {{ $schoolName }} · Informasi resmi madrasah
+            <div class="border-t border-rule/70 px-4 py-3 text-center text-[11px] leading-relaxed text-ink-faint sm:px-6 sm:py-4 sm:text-xs">
+                © {{ date('Y') }} {{ $schoolName }}<span class="hidden sm:inline"> · Informasi resmi madrasah</span>
             </div>
         </footer>
     </div>

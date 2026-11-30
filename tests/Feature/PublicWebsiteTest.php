@@ -110,6 +110,60 @@ class PublicWebsiteTest extends TestCase
             ->assertSee('object-contain', false);
     }
 
+    public function test_beranda_hero_is_compact_on_mobile(): void
+    {
+        $this->get(route('publik.beranda'))
+            ->assertOk()
+            ->assertSee('text-[1.75rem]', false)
+            ->assertSee('min-h-[18rem]', false)
+            ->assertSee('sm:min-h-[26rem]', false)
+            ->assertSee('lg:text-6xl', false);
+    }
+
+    public function test_beranda_uses_compact_news_and_photo_thumbnails(): void
+    {
+        foreach (range(1, 4) as $i) {
+            Article::create([
+                'title' => "Berita Ringkas {$i}",
+                'slug' => "berita-ringkas-{$i}",
+                'body' => 'Isi berita.',
+                'status' => Article::PUBLISH,
+                'published_at' => now()->subDays($i),
+                'featured_image' => $i === 1 ? 'berita/ringkas-1.jpg' : null,
+            ]);
+        }
+
+        $album = MediaAlbum::create([
+            'title' => 'Kegiatan Ringkas',
+            'slug' => 'kegiatan-ringkas',
+            'status' => 'publik',
+        ]);
+
+        foreach (range(1, 4) as $i) {
+            $album->items()->create([
+                'tipe' => 'foto',
+                'title' => "Foto Kegiatan {$i}",
+                'file_path' => "galeri/kegiatan-ringkas-{$i}.jpg",
+                'publication_approved_at' => now(),
+            ]);
+        }
+
+        $response = $this->get(route('publik.beranda'))->assertOk();
+        $html = $response->getContent();
+
+        $this->assertSame(4, substr_count($html, 'data-news-card'));
+        $this->assertSame(4, substr_count($html, 'data-photo-print'));
+    }
+
+    public function test_public_footer_is_compact_on_mobile(): void
+    {
+        $this->get(route('publik.beranda'))
+            ->assertOk()
+            ->assertSee('mx-auto grid max-w-7xl gap-6 px-4 py-6', false)
+            ->assertSee('text-[11px]', false)
+            ->assertSee('hidden sm:inline', false);
+    }
+
     public function test_public_pages_expose_motion_hooks(): void
     {
         $article = Article::create([
