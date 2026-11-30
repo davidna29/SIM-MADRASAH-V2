@@ -92,6 +92,24 @@ class PublicWebsiteTest extends TestCase
             ->assertDontSee('Berita Terjadwal');
     }
 
+    public function test_article_featured_image_opens_in_full_viewer(): void
+    {
+        $article = Article::create([
+            'title' => 'Berita dengan Foto',
+            'slug' => 'berita-dengan-foto',
+            'body' => 'Isi berita dengan foto.',
+            'status' => Article::PUBLISH,
+            'published_at' => now()->subDay(),
+            'featured_image' => 'berita/foto-kegiatan.jpg',
+        ]);
+
+        $this->get(route('publik.berita.show', $article))
+            ->assertOk()
+            ->assertSee('aria-label="Perbesar foto: Berita dengan Foto"', false)
+            ->assertSee('role="dialog"', false)
+            ->assertSee('object-contain', false);
+    }
+
     public function test_only_published_public_pages_are_accessible(): void
     {
         $published = PublicPage::create([
