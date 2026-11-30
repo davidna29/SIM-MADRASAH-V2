@@ -17,41 +17,18 @@
 
         @if ($article->featured_image)
             @php($featuredImageUrl = \Illuminate\Support\Facades\Storage::disk('public')->url($article->featured_image))
-            <div x-data="{ zoom: false }" x-effect="document.body.classList.toggle('overflow-hidden', zoom)">
-                <figure class="mt-7 overflow-hidden rounded-sheet bg-paper-deep shadow-sheet ring-1 ring-inset ring-rule/60">
-                    <a href="{{ $featuredImageUrl }}" target="_blank" rel="noopener noreferrer" x-ref="trigger"
-                        @click.prevent="zoom = true; $nextTick(() => $refs.close.focus())"
-                        class="group relative block w-full cursor-zoom-in focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
-                        aria-label="Perbesar foto: {{ $article->title }}" aria-haspopup="dialog">
-                        <img src="{{ $featuredImageUrl }}" alt="{{ $article->title }}" class="max-h-[38rem] w-full object-cover transition duration-500 group-hover:scale-[1.01]" fetchpriority="high">
-                        <span class="absolute bottom-3 right-3 inline-flex items-center gap-1.5 rounded-control bg-board-deep/80 px-3 py-1.5 text-xs font-semibold text-board-ink shadow-sheet ring-1 ring-inset ring-white/15 backdrop-blur-[2px]">
-                            <x-svg-arrows-pointing-out class="size-3.5" aria-hidden="true" />
-                            Perbesar
-                        </span>
-                    </a>
-                </figure>
-
-                <div x-show="zoom" x-cloak x-transition.opacity
-                    @keydown.escape.window="zoom = false; $nextTick(() => $refs.trigger.focus())"
-                    class="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-8"
-                    role="dialog" aria-modal="true" aria-label="Foto: {{ $article->title }}">
-                    <div class="absolute inset-0 bg-board-deep/90 backdrop-blur-[2px]"
-                        @click="zoom = false; $nextTick(() => $refs.trigger.focus())"></div>
-                    <figure class="relative z-10 flex max-h-[92vh] max-w-[92vw] flex-col items-center gap-3">
-                        <img src="{{ $featuredImageUrl }}" alt="{{ $article->title }}"
-                            class="max-h-[80vh] max-w-[92vw] rounded-control object-contain shadow-sheet-raised">
-                        <figcaption class="flex max-w-[92vw] items-center gap-3 rounded-control bg-board-deep/80 px-4 py-2 text-xs font-semibold text-board-ink ring-1 ring-inset ring-white/15">
-                            <span class="min-w-0 truncate">{{ $article->title }}</span>
-                            <button type="button" x-ref="close"
-                                @click="zoom = false; $nextTick(() => $refs.trigger.focus())"
-                                class="shrink-0 rounded-md p-1 transition hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-board-ink"
-                                aria-label="Tutup foto">
-                                <x-svg-x-mark class="size-4" aria-hidden="true" />
-                            </button>
-                        </figcaption>
-                    </figure>
-                </div>
-            </div>
+            <figure class="mt-7 overflow-hidden rounded-sheet bg-paper-deep shadow-sheet ring-1 ring-inset ring-rule/60">
+                <a href="{{ $featuredImageUrl }}" target="_blank" rel="noopener noreferrer"
+                    @click.prevent="$store.lightbox.show(@js($featuredImageUrl), @js($article->title), @js($article->title), $el)"
+                    class="group relative block w-full cursor-zoom-in focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
+                    aria-label="Perbesar foto: {{ $article->title }}" aria-haspopup="dialog">
+                    <img src="{{ $featuredImageUrl }}" alt="{{ $article->title }}" class="max-h-[38rem] w-full object-cover transition duration-500 group-hover:scale-[1.01]" fetchpriority="high">
+                    <span class="absolute bottom-3 right-3 inline-flex items-center gap-1.5 rounded-control bg-board-deep/80 px-3 py-1.5 text-xs font-semibold text-board-ink shadow-sheet ring-1 ring-inset ring-white/15 backdrop-blur-[2px]">
+                        <x-svg-arrows-pointing-out class="size-3.5" aria-hidden="true" />
+                        Perbesar
+                    </span>
+                </a>
+            </figure>
         @endif
 
         <div class="mx-auto mt-8 max-w-[70ch]" data-reveal>

@@ -208,5 +208,25 @@
                 © {{ date('Y') }} {{ $schoolName }}<span class="hidden sm:inline"> · Informasi resmi madrasah</span>
             </div>
         </footer>
+
+        <div x-data x-show="$store.lightbox.open" x-cloak x-transition.opacity
+            @keydown.escape.window="$store.lightbox.close()"
+            x-effect="if ($store.lightbox.open) $nextTick(() => $refs.closeBtn?.focus())"
+            class="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-8"
+            role="dialog" aria-modal="true" :aria-label="$store.lightbox.alt || 'Foto'">
+            <div class="absolute inset-0 bg-board-deep/90 backdrop-blur-[2px]" @click="$store.lightbox.close()"></div>
+            <figure class="relative z-10 flex max-h-[92vh] max-w-[92vw] flex-col items-center gap-3">
+                <img :src="$store.lightbox.src" :alt="$store.lightbox.alt"
+                    class="max-h-[80vh] max-w-[92vw] rounded-control object-contain shadow-sheet-raised">
+                <figcaption class="flex max-w-[92vw] items-center gap-3 rounded-control bg-board-deep/80 px-4 py-2 text-xs font-semibold text-board-ink ring-1 ring-inset ring-white/15">
+                    <span class="min-w-0 truncate" x-text="$store.lightbox.caption || $store.lightbox.alt"></span>
+                    <button type="button" x-ref="closeBtn" @click="$store.lightbox.close()"
+                        class="shrink-0 rounded-md p-1 transition hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-board-ink"
+                        aria-label="Tutup foto">
+                        <x-svg-x-mark class="size-4" aria-hidden="true" />
+                    </button>
+                </figcaption>
+            </figure>
+        </div>
     </div>
 </x-layouts.root>

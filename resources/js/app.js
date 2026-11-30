@@ -55,6 +55,30 @@ document.addEventListener('alpine:init', () => {
         },
     });
 
+    Alpine.store('lightbox', {
+        open: false,
+        src: '',
+        alt: '',
+        caption: '',
+        trigger: null,
+
+        show(src, alt = '', caption = '', trigger = null) {
+            this.src = src;
+            this.alt = alt;
+            this.caption = caption;
+            this.trigger = trigger;
+            this.open = true;
+            document.body.classList.add('overflow-hidden');
+        },
+
+        close() {
+            this.open = false;
+            document.body.classList.remove('overflow-hidden');
+            this.trigger?.focus();
+            this.trigger = null;
+        },
+    });
+
     Alpine.data('heroSlider', (count = 0) => ({
         active: 0,
         count,

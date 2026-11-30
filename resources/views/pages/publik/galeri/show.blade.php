@@ -15,7 +15,14 @@
             <div class="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3" data-reveal-group="photo">
                 @foreach ($photos as $item)
                     <figure class="overflow-hidden rounded-sheet bg-sheet shadow-sheet ring-1 ring-inset ring-rule/60 hover:-translate-y-1 hover:shadow-sheet-raised">
-                        <img src="{{ \Illuminate\Support\Facades\Storage::disk('public')->url($item->file_path) }}" alt="{{ $item->caption ?: $album->title }}" class="aspect-[4/3] w-full object-cover" loading="lazy" decoding="async">
+                        @php($photoUrl = \Illuminate\Support\Facades\Storage::disk('public')->url($item->file_path))
+                        @php($photoCaption = $item->caption ?: $album->title)
+                        <a href="{{ $photoUrl }}" target="_blank" rel="noopener noreferrer"
+                            @click.prevent="$store.lightbox.show(@js($photoUrl), @js($photoCaption), @js($photoCaption), $el)"
+                            class="group block cursor-zoom-in focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
+                            aria-label="Perbesar foto: {{ $photoCaption }}" aria-haspopup="dialog">
+                            <img src="{{ $photoUrl }}" alt="{{ $photoCaption }}" class="aspect-[4/3] w-full object-cover transition duration-500 group-hover:scale-[1.02]" loading="lazy" decoding="async">
+                        </a>
                         @if ($item->caption)<figcaption class="px-4 py-3 text-sm leading-relaxed text-ink-soft">{{ $item->caption }}</figcaption>@endif
                     </figure>
                 @endforeach

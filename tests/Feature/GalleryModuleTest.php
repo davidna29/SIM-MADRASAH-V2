@@ -92,6 +92,95 @@ class GalleryModuleTest extends TestCase
         Storage::disk('public')->assertExists($album->items()->first()->file_path);
     }
 
+    public function test_uploaded_photo_is_auto_oriented_from_exif(): void
+    {
+        $this->actingAs($this->editor)->post(route('cms.galeri.store'), $this->albumPayload());
+        $album = MediaAlbum::firstOrFail();
+
+        $photo = new UploadedFile(
+            base_path('tests/Fixtures/exif-orientation-6.jpg'),
+            'exif.jpg',
+            'image/jpeg',
+            null,
+            true,
+        );
+
+        $this->actingAs($this->editor)->post(route('cms.galeri.foto', $album), [
+            'photos' => [$photo],
+            'publication_approval' => '1',
+        ])->assertSessionHasNoErrors();
+
+        $item = $album->items()->firstOrFail();
+        $size = getimagesize(Storage::disk('public')->path($item->file_path));
+
+        $this->assertSame([40, 80], array_slice($size, 0, 2));
+    }
+
+    public function test_editor_can_rotate_photo(): void
+    {
+        $this->actingAs($this->editor)->post(route('cms.galeri.store'), $this->albumPayload());
+        $album = MediaAlbum::firstOrFail();
+
+        $this->actingAs($this->editor)->post(route('cms.galeri.foto', $album), [
+            'photos' => [UploadedFile::fake()->image('landscape.jpg', 80, 40)],
+            'publication_approval' => '1',
+        ])->assertSessionHasNoErrors();
+
+        $item = $album->items()->firstOrFail();
+        $oldPath = $item->file_path;
+        $this->assertSame([80, 40], array_slice(getimagesize(Storage::disk('public')->path($oldPath)), 0, 2));
+
+        $this->actingAs($this->editor)
+            ->post(route('cms.galeri.item.rotate', [$album, $item]), ['arah' => 'kanan'])
+            ->assertRedirect();
+
+        $item->refresh();
+        $album->refresh();
+
+        $this->assertNotSame($oldPath, $item->file_path);
+        Storage::disk('public')->assertMissing($oldPath);
+        $this->assertSame([40, 80], array_slice(getimagesize(Storage::disk('public')->path($item->file_path)), 0, 2));
+        $this->assertSame($item->file_path, $album->cover_image);
+    }
+
+    public function test_rotate_photo_requires_permission_and_valid_direction(): void
+    {
+        $this->actingAs($this->editor)->post(route('cms.galeri.store'), $this->albumPayload());
+        $album = MediaAlbum::firstOrFail();
+        $item = MediaItem::create([
+            'album_id' => $album->id,
+            'tipe' => 'foto',
+            'file_path' => 'galeri/rotate.jpg',
+            'caption' => 'Foto',
+        ]);
+
+        $this->actingAs($this->guru)
+            ->post(route('cms.galeri.item.rotate', [$album, $item]), ['arah' => 'kanan'])
+            ->assertForbidden();
+
+        $this->actingAs($this->editor)
+            ->post(route('cms.galeri.item.rotate', [$album, $item]), ['arah' => 'miring'])
+            ->assertSessionHasErrors('arah');
+    }
+
+    public function test_public_gallery_photo_opens_in_lightbox(): void
+    {
+        $this->actingAs($this->editor)->post(route('cms.galeri.store'), $this->albumPayload());
+        $album = MediaAlbum::firstOrFail();
+
+        $this->actingAs($this->editor)->post(route('cms.galeri.foto', $album), [
+            'photos' => [UploadedFile::fake()->image('foto.jpg', 80, 40)],
+            'caption' => 'Foto Kegiatan',
+            'publication_approval' => '1',
+        ])->assertSessionHasNoErrors();
+
+        $this->get(route('publik.galeri.show', $album))
+            ->assertOk()
+            ->assertSee('aria-label="Perbesar foto: Foto Kegiatan"', false)
+            ->assertSee('role="dialog"', false)
+            ->assertSee('object-contain', false);
+    }
+
     public function test_public_media_upload_requires_publication_permission_confirmation(): void
     {
         $this->actingAs($this->editor)->post(route('cms.galeri.store'), $this->albumPayload());

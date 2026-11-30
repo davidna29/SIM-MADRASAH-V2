@@ -4,9 +4,12 @@ namespace App\Services\Publikasi;
 
 use App\Models\MediaAlbum;
 use App\Models\MediaItem;
+use App\Support\Images\ImageOptimizer;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
+use InvalidArgumentException;
+use RuntimeException;
 
 class GalleryService
 {
@@ -21,7 +24,7 @@ class GalleryService
             'kategori' => $data['kategori'] ?? null,
             'description' => $data['description'] ?? null,
             'status' => $data['status'] ?? 'privat',
-            'cover_image' => $cover?->store('galeri', 'public'),
+            'cover_image' => $cover ? $this->storePhoto($cover) : null,
             'created_by' => $userId,
         ]);
     }
@@ -38,7 +41,7 @@ class GalleryService
                 Storage::disk('public')->delete($coverPath);
             }
 
-            $coverPath = $cover->store('galeri', 'public');
+            $coverPath = $this->storePhoto($cover);
         }
 
         $album->update([
@@ -61,7 +64,7 @@ class GalleryService
             'tipe' => $data['tipe'],
             'title' => $data['title'],
             'description' => $data['deskripsi'] ?? null,
-            'file_path' => $file?->store('galeri', 'public'),
+            'file_path' => $file ? $this->storePhoto($file) : null,
             'video_url' => $data['video_url'] ?? null,
             'caption' => $data['title'],
             'sort_order' => (int) $album->items()->max('sort_order') + 1,
@@ -86,6 +89,51 @@ class GalleryService
         }
 
         $item->update($payload);
+
+        return $item;
+    }
+
+    /**
+     * Simpan foto galeri lalu koreksi orientasi berdasarkan EXIF.
+     */
+    public function storePhoto(UploadedFile $file): string
+    {
+        $path = $file->store('galeri', 'public');
+        ImageOptimizer::autoOrient(Storage::disk('public')->path($path));
+
+        return $path;
+    }
+
+    /**
+     * Putar foto ke berkas baru agar URL ikut berubah (cache-busting).
+     */
+    public function rotatePhoto(MediaItem $item, string $direction): MediaItem
+    {
+        if ($item->tipe !== 'foto' || ! $item->file_path) {
+            throw new RuntimeException('Item ini bukan foto.');
+        }
+
+        $degrees = match ($direction) {
+            'kiri' => 90,
+            'kanan' => -90,
+            '180' => 180,
+            default => throw new InvalidArgumentException('Arah putar tidak valid.'),
+        };
+
+        $disk = Storage::disk('public');
+        $oldPath = $item->file_path;
+        $extension = strtolower(pathinfo($oldPath, PATHINFO_EXTENSION)) ?: 'jpg';
+        $newPath = 'galeri/'.Str::uuid().'.'.$extension;
+
+        ImageOptimizer::rotateCopy($disk->path($oldPath), $disk->path($newPath), $degrees);
+
+        $item->update(['file_path' => $newPath]);
+
+        if ($item->album && $item->album->cover_image === $oldPath) {
+            $item->album->update(['cover_image' => $newPath]);
+        }
+
+        $disk->delete($oldPath);
 
         return $item;
     }

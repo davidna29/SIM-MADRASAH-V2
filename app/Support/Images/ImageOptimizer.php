@@ -124,6 +124,68 @@ final class ImageOptimizer
         return ['width' => $targetWidth, 'height' => $targetHeight];
     }
 
+    /**
+     * Putar/flip gambar sesuai EXIF orientation agar tampil tegak.
+     * Mengembalikan true bila berkas diubah.
+     */
+    public static function autoOrient(string $path): bool
+    {
+        if (! function_exists('exif_read_data')) {
+            return false;
+        }
+
+        $exif = @exif_read_data($path);
+        $orientation = (int) ($exif['Orientation'] ?? 1);
+
+        if ($orientation < 2 || $orientation > 8) {
+            return false;
+        }
+
+        self::ensureMemory();
+        $image = self::load($path);
+        $image = self::applyOrientation($image, $orientation);
+        self::saveByExtension($image, $path);
+        imagedestroy($image);
+
+        return true;
+    }
+
+    /**
+     * Putar gambar ke berkas tujuan baru (dipakai tombol putar CMS).
+     */
+    public static function rotateCopy(string $source, string $destination, int $degrees): void
+    {
+        self::ensureMemory();
+        $image = self::load($source);
+        $rotated = self::rotate($image, $degrees);
+        self::saveByExtension($rotated, $destination);
+        imagedestroy($rotated);
+        imagedestroy($image);
+    }
+
+    /**
+     * Terapkan transformasi EXIF orientation (1–8) ke gambar GD.
+     */
+    public static function applyOrientation(\GdImage $image, int $orientation): \GdImage
+    {
+        $result = match ($orientation) {
+            2 => self::flip($image, IMG_FLIP_HORIZONTAL),
+            3 => self::rotate($image, 180),
+            4 => self::flip($image, IMG_FLIP_VERTICAL),
+            5 => self::flip(self::rotate($image, -90), IMG_FLIP_HORIZONTAL),
+            6 => self::rotate($image, -90),
+            7 => self::flip(self::rotate($image, 90), IMG_FLIP_HORIZONTAL),
+            8 => self::rotate($image, 90),
+            default => $image,
+        };
+
+        if ($result !== $image) {
+            imagedestroy($image);
+        }
+
+        return $result;
+    }
+
     public static function isImage(string $path): bool
     {
         return @getimagesize($path) !== false;
@@ -161,6 +223,45 @@ final class ImageOptimizer
         imagecopyresampled($canvas, $image, 0, 0, 0, 0, $width, $height, imagesx($image), imagesy($image));
 
         return $canvas;
+    }
+
+    private static function rotate(\GdImage $image, int $degrees): \GdImage
+    {
+        $rotated = imagerotate($image, $degrees, 0);
+
+        if ($rotated === false) {
+            throw new RuntimeException('Gagal memutar gambar.');
+        }
+
+        return $rotated;
+    }
+
+    private static function flip(\GdImage $image, int $mode): \GdImage
+    {
+        imageflip($image, $mode);
+
+        return $image;
+    }
+
+    private static function saveByExtension(\GdImage $image, string $destination): void
+    {
+        $directory = dirname($destination);
+
+        if (! is_dir($directory) && ! mkdir($directory, 0775, true) && ! is_dir($directory)) {
+            throw new RuntimeException("Folder tujuan tidak dapat dibuat: {$directory}");
+        }
+
+        $extension = strtolower(pathinfo($destination, PATHINFO_EXTENSION));
+
+        $saved = match ($extension) {
+            'png' => imagepng($image, $destination),
+            'webp' => imagewebp($image, $destination, 90),
+            default => imagejpeg($image, $destination, 90),
+        };
+
+        if (! $saved) {
+            throw new RuntimeException("Gagal menyimpan gambar: {$destination}");
+        }
     }
 
     private static function saveJpeg(\GdImage $image, string $destination, int $quality): void

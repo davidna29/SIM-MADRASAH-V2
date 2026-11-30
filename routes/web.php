@@ -473,6 +473,7 @@ Route::middleware('auth')->group(function () {
         Route::post('/galeri/{album}/foto', [GalleryController::class, 'uploadPhotos'])->name('galeri.foto');
         Route::post('/galeri/{album}/video', [GalleryController::class, 'addVideo'])->name('galeri.video');
         Route::post('/galeri/{album}/cover/{item}', [GalleryController::class, 'setCover'])->name('galeri.cover');
+        Route::post('/galeri/{album}/item/{item}/putar', [GalleryController::class, 'rotateItem'])->name('galeri.item.rotate');
         Route::post('/galeri/{album}/item/{item}/publikasi', [GalleryController::class, 'approveItem'])->name('galeri.item.approve');
         Route::delete('/galeri/{album}/item/{item}', [GalleryController::class, 'destroyItem'])->name('galeri.item.destroy');
     });

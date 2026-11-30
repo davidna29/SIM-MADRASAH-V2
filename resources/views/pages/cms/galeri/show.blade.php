@@ -31,7 +31,7 @@
             <x-ui.form-section title="Unggah Foto" description="Maks. 10 file × 4 MB (JPG/PNG/WebP). Media baru memerlukan konfirmasi izin sebelum tampil di website.">
                 <div class="grid grid-cols-1 gap-5 sm:grid-cols-2">
                     <div class="sm:col-span-2">
-                        <x-ui.field label="Foto" required :error="$errors->first('photos.*')">
+                        <x-ui.field label="Foto" required hint="Foto ponsel otomatis diputar sesuai EXIF. Jika masih miring, gunakan tombol putar pada item di bawah." :error="$errors->first('photos.*')">
                             <input type="file" name="photos[]" multiple accept=".jpg,.jpeg,.png,.webp" required
                                 class="w-full rounded-[var(--radius-control)] bg-sheet px-3.5 py-2.5 text-sm text-ink file:mr-3 file:rounded file:border-0 file:bg-primary-soft file:px-3 file:py-1.5 file:text-xs file:font-bold file:text-primary-strong ring-1 ring-inset ring-rule-strong transition focus:outline-none focus:ring-2 focus:ring-primary">
                         </x-ui.field>
@@ -125,6 +125,16 @@
                                             <form method="POST" action="{{ route('cms.galeri.cover', [$album, $item]) }}">
                                                 @csrf
                                                 <x-ui.button type="submit" size="sm" variant="ghost" icon="star">Jadikan Cover</x-ui.button>
+                                            </form>
+                                            <form method="POST" action="{{ route('cms.galeri.item.rotate', [$album, $item]) }}">
+                                                @csrf
+                                                <input type="hidden" name="arah" value="kiri">
+                                                <x-ui.button type="submit" size="sm" variant="ghost" icon="arrow-uturn-left">Putar kiri</x-ui.button>
+                                            </form>
+                                            <form method="POST" action="{{ route('cms.galeri.item.rotate', [$album, $item]) }}">
+                                                @csrf
+                                                <input type="hidden" name="arah" value="kanan">
+                                                <x-ui.button type="submit" size="sm" variant="ghost" icon="arrow-uturn-right">Putar kanan</x-ui.button>
                                             </form>
                                         @endif
                                         <form method="POST" action="{{ route('cms.galeri.item.destroy', [$album, $item]) }}" onsubmit="return confirm('Hapus item ini?');">

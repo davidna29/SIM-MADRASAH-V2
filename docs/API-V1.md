@@ -116,7 +116,7 @@ Catatan privasi:
 | POST | `/cms/agenda` | Selalu `status=arsip`; publikasi lewat web |
 | PUT | `/cms/agenda/{agenda}` | Hanya agenda arsip; status diprohibisi |
 | POST | `/cms/galeri` | Selalu `status=privat`; upload `cover_image` |
-| POST | `/cms/galeri/{album}/item` | Tambah item ke album **privat**: `title`, `deskripsi`, `tipe=foto\|video`, `file` (foto, maks 4 MB) **atau** `video_url` (khusus YouTube). `Idempotency-Key` wajib; item baru `publication_approved_at=null` |
+| POST | `/cms/galeri/{album}/item` | Tambah item ke album **privat**: `title`, `deskripsi`, `tipe=foto\|video`, `file` (foto, maks 4 MB) **atau** `video_url` (khusus YouTube). `Idempotency-Key` wajib; item baru `publication_approved_at=null`; foto di-auto-orient sesuai EXIF |
 | PUT | `/cms/galeri/{album}/item/{item}` | Ubah `title`, `deskripsi`, `sort_order` pada item album **privat** yang belum disetujui; `video_url` immutable (beda → 422); `Idempotency-Key` wajib; album publik/item approved → 409 |
 | PUT | `/cms/galeri/{album}` | Hanya album privat; status diprohibisi |
 

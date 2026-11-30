@@ -144,7 +144,7 @@ class GalleryController extends Controller
         foreach ($request->file('photos') as $photo) {
             $album->items()->create([
                 'tipe' => 'foto',
-                'file_path' => $photo->store('galeri', 'public'),
+                'file_path' => $this->galleries->storePhoto($photo),
                 'caption' => $request->input('caption') ?: null,
                 'sort_order' => ++$sort,
                 'publication_approved_at' => now(),
@@ -237,6 +237,30 @@ class GalleryController extends Controller
         activity('publikasi')->performedOn($album)->log('galeri_cover_diubah');
 
         return back()->with('status', 'Cover album diperbarui.');
+    }
+
+    public function rotateItem(Request $request, MediaAlbum $album, MediaItem $item): RedirectResponse
+    {
+        $this->authorize('update', $album);
+
+        abort_unless($item->album_id === $album->id, 404);
+
+        if ($item->tipe !== 'foto' || ! $item->file_path) {
+            abort(422, 'Hanya foto yang dapat diputar.');
+        }
+
+        $validated = $request->validate([
+            'arah' => ['required', 'in:kiri,kanan,180'],
+        ]);
+
+        $this->galleries->rotatePhoto($item, $validated['arah']);
+
+        activity('publikasi')->performedOn($album)->withProperties([
+            'item_id' => $item->id,
+            'arah' => $validated['arah'],
+        ])->log('galeri_foto_diputar');
+
+        return back()->with('status', 'Orientasi foto diperbarui.');
     }
 
     protected function albumRules(): array
