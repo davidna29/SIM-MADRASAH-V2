@@ -1,4 +1,4 @@
-@props(['title' => null, 'description' => null, 'image' => null, 'canonical' => null, 'siteName' => null])
+@props(['title' => null, 'description' => null, 'image' => null, 'canonical' => null, 'siteName' => null, 'robots' => 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1'])
 
 <!DOCTYPE html>
 <html lang="id" class="scroll-smooth">
@@ -6,7 +6,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
-    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <meta name="robots" content="{{ $robots }}">
     <title>{{ $title ? $title.' · ' : '' }}{{ $siteName ?: config('app.name', 'SIM Madrasah') }}</title>
     @if ($description)
         <meta name="description" content="{{ $description }}">

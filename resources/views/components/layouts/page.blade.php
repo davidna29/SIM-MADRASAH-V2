@@ -6,7 +6,7 @@
     'activeRoute' => null,
 ])
 
-<x-layouts.root :title="$title">
+<x-layouts.root robots="noindex, nofollow" :title="$title">
     <x-layouts.app :role="$role" :roleLabel="$roleLabel" :activeRoute="$activeRoute">
         @if ($breadcrumb)
             <div class="mb-6">

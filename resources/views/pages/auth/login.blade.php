@@ -6,7 +6,7 @@
         : $siteLogo;
 @endphp
 
-<x-layouts.root :title="'Masuk'">
+<x-layouts.root :title="'Masuk'" robots="noindex, nofollow">
     <div class="paper-grain flex min-h-screen flex-col items-center justify-center px-4 py-10">
         <!-- Kepala papan -->
         <div class="mb-8 flex flex-col items-center text-center">
