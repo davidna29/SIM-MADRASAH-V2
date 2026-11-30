@@ -10,9 +10,9 @@
         </header>
 
         @if ($agenda->isNotEmpty())
-            <div class="mt-3 divide-y divide-rule-strong/70">
+            <div class="mt-3 divide-y divide-rule-strong/70" data-reveal-group="left">
                 @foreach ($agenda as $item)
-                    <article class="grid grid-cols-[4.5rem_1fr] gap-4 py-6 sm:grid-cols-[6rem_1fr_auto] sm:gap-6">
+                    <article class="grid grid-cols-[4.5rem_1fr] gap-4 py-6 hover:bg-paper-deep/40 sm:grid-cols-[6rem_1fr_auto] sm:gap-6">
                         <div class="self-start rounded-control bg-board px-2 py-3 text-center text-board-ink">
                             <span class="block font-mono text-3xl font-extrabold tabular">{{ $item->tanggal?->format('d') ?: '—' }}</span>
                             <span class="mt-1 block text-xs font-bold uppercase">{{ $item->tanggal?->isoFormat('MMM') ?: 'Info' }}</span>
@@ -43,7 +43,7 @@
             </div>
             <div class="mt-8"><x-ui.pagination :current="$agenda->currentPage()" :last="$agenda->lastPage()" /></div>
         @else
-            <div class="mt-8 rounded-sheet bg-sheet p-8 shadow-sheet ring-1 ring-inset ring-rule/60 sm:p-12">
+            <div class="mt-8 rounded-sheet bg-sheet p-8 shadow-sheet ring-1 ring-inset ring-rule/60 sm:p-12" data-reveal>
                 <x-svg-calendar-days class="size-8 text-primary" aria-hidden="true" />
                 <h2 class="mt-4 text-lg font-extrabold text-ink">Belum ada agenda publik</h2>
                 <p class="mt-2 text-sm leading-relaxed text-ink-soft">Kegiatan dan pengumuman baru akan ditampilkan di halaman ini.</p>

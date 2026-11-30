@@ -54,7 +54,7 @@
             </div>
         @endif
 
-        <div class="mx-auto mt-8 max-w-[70ch]">
+        <div class="mx-auto mt-8 max-w-[70ch]" data-reveal>
             @if ($article->summary)
                 <p class="border-b border-rule/70 pb-6 text-lg font-semibold leading-relaxed text-ink-soft">{{ $article->summary }}</p>
             @endif

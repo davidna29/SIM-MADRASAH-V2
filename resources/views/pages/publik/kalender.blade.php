@@ -9,7 +9,7 @@
             </p>
         </header>
 
-        <div class="mt-6 grid gap-4 sm:grid-cols-2">
+        <div class="mt-6 grid gap-4 sm:grid-cols-2" data-reveal-group="up">
             @foreach (['ganjil' => 'Semester Ganjil', 'genap' => 'Semester Genap'] as $semester => $label)
                 @php($period = $periods->get($semester))
                 @if ($period)

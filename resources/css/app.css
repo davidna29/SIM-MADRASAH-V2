@@ -212,11 +212,170 @@
     }
 }
 
+/* ------------------------------------------------------------------
+   Motion publik — "Mading hidup"
+   Lembar/kartu disematkan: settle + tilt tipis, foto terbuka, pin pop,
+   hero spotlight. Hanya opacity/transform/clip; tanpa animasi layout.
+------------------------------------------------------------------ */
+@media (prefers-reduced-motion: no-preference) {
+    [data-page-enter] {
+        animation: page-fade 420ms cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
+
+    [data-reveal] {
+        transition:
+            opacity var(--reveal-duration, 720ms) cubic-bezier(0.16, 1, 0.3, 1) var(--reveal-delay, 0ms),
+            transform var(--reveal-duration, 720ms) cubic-bezier(0.16, 1, 0.3, 1) var(--reveal-delay, 0ms),
+            clip-path var(--reveal-duration, 720ms) cubic-bezier(0.16, 1, 0.3, 1) var(--reveal-delay, 0ms),
+            translate 220ms cubic-bezier(0.16, 1, 0.3, 1) 0ms,
+            scale 220ms cubic-bezier(0.16, 1, 0.3, 1) 0ms,
+            rotate 220ms cubic-bezier(0.16, 1, 0.3, 1) 0ms,
+            box-shadow 260ms ease 0ms,
+            background-color 220ms ease 0ms,
+            border-color 180ms ease 0ms,
+            color 180ms ease 0ms;
+    }
+
+    .reveal-pending {
+        opacity: 0;
+        transform: translate3d(0, 26px, 0) rotate(var(--reveal-tilt, 0deg)) scale(0.985);
+    }
+
+    .reveal-pending[data-reveal='left'] {
+        transform: translate3d(-22px, 0, 0);
+    }
+
+    .reveal-pending[data-reveal='photo'] {
+        opacity: 0;
+        transform: scale(0.94);
+        clip-path: inset(7% 0 7% 0 round var(--radius-sheet));
+    }
+
+    .reveal-pending[data-reveal='pin'] {
+        opacity: 0;
+        transform: scale(0.72) rotate(-3deg);
+    }
+
+    [data-reveal].is-inview {
+        opacity: 1;
+        transform: none;
+    }
+
+    [data-reveal='photo'].is-inview {
+        clip-path: inset(0 0 0 0 round var(--radius-sheet));
+    }
+
+    .is-inview .pin-dot {
+        animation: pin-pop 420ms cubic-bezier(0.16, 1, 0.3, 1) 160ms both;
+    }
+
+    [data-hero-enter] > * {
+        animation: hero-copy-in 700ms cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
+
+    [data-hero-enter] > *:nth-child(2) {
+        animation-delay: 70ms;
+    }
+
+    [data-hero-enter] > *:nth-child(3) {
+        animation-delay: 140ms;
+    }
+
+    [data-hero-enter] > *:nth-child(4) {
+        animation-delay: 210ms;
+    }
+
+    [data-hero-enter] > *:nth-child(5) {
+        animation-delay: 280ms;
+    }
+
+    .hero-drift {
+        animation: hero-drift 8s cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
+}
+
+@keyframes page-fade {
+    from {
+        opacity: 0.55;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes hero-copy-in {
+    from {
+        opacity: 0.55;
+        transform: translate3d(0, 14px, 0);
+    }
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+@keyframes hero-drift {
+    from {
+        transform: scale(1.015);
+    }
+    to {
+        transform: scale(1.055);
+    }
+}
+
+@keyframes pin-pop {
+    0% {
+        transform: scale(0.4);
+        opacity: 0;
+    }
+    70% {
+        transform: scale(1.12);
+        opacity: 1;
+    }
+    100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    [data-page-enter],
+    [data-hero-enter] > *,
+    .hero-drift,
+    .is-inview .pin-dot {
+        animation: none !important;
+    }
+
+    [data-reveal] {
+        transition: none !important;
+        translate: none !important;
+        scale: none !important;
+        rotate: none !important;
+    }
+
+    .reveal-pending {
+        opacity: 1 !important;
+        transform: none !important;
+        clip-path: none !important;
+    }
+}
+
 /* Cetak: hanya konten kertas yang tercetak, sembunyikan kulit aplikasi */
 @media print {
     .app-sidebar,
     .app-topbar,
     .app-footer {
         display: none !important;
+    }
+
+    [data-page-enter],
+    [data-hero-enter] > *,
+    [data-reveal],
+    .reveal-pending {
+        animation: none !important;
+        transition: none !important;
+        opacity: 1 !important;
+        transform: none !important;
+        clip-path: none !important;
     }
 }

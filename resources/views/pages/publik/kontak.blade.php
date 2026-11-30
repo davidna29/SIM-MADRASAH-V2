@@ -50,19 +50,19 @@
                 <h2 id="saluran-heading" class="text-xl font-extrabold tracking-tight text-ink">Saluran Informasi</h2>
                 <div class="mt-4 divide-y divide-rule/70 border-y border-rule/70">
                     @if ($siteSettings->get('madrasah_phone'))
-                        <a href="tel:{{ preg_replace('/\D+/', '', $siteSettings->get('madrasah_phone')) }}" class="flex min-h-16 items-center justify-between gap-4 py-3 text-sm hover:text-primary-strong">
+                        <a href="tel:{{ preg_replace('/\D+/', '', $siteSettings->get('madrasah_phone')) }}" class="flex min-h-16 items-center justify-between gap-4 py-3 text-sm transition-colors hover:text-primary-strong">
                             <span><span class="block text-xs font-semibold text-ink-faint">Telepon</span><span class="mt-1 block font-bold text-ink">{{ $siteSettings->get('madrasah_phone') }}</span></span>
                             <x-svg-phone class="size-5 text-primary" aria-hidden="true" />
                         </a>
                     @endif
                     @if ($siteSettings->get('madrasah_email'))
-                        <a href="mailto:{{ $siteSettings->get('madrasah_email') }}" class="flex min-h-16 items-center justify-between gap-4 py-3 text-sm hover:text-primary-strong">
+                        <a href="mailto:{{ $siteSettings->get('madrasah_email') }}" class="flex min-h-16 items-center justify-between gap-4 py-3 text-sm transition-colors hover:text-primary-strong">
                             <span class="min-w-0"><span class="block text-xs font-semibold text-ink-faint">Email</span><span class="mt-1 block break-all font-bold text-ink">{{ $siteSettings->get('madrasah_email') }}</span></span>
                             <x-svg-envelope class="size-5 shrink-0 text-primary" aria-hidden="true" />
                         </a>
                     @endif
                     @if ($siteSettings->get('madrasah_website'))
-                        <a href="{{ $siteSettings->get('madrasah_website') }}" target="_blank" rel="noopener noreferrer" class="flex min-h-16 items-center justify-between gap-4 py-3 text-sm hover:text-primary-strong">
+                        <a href="{{ $siteSettings->get('madrasah_website') }}" target="_blank" rel="noopener noreferrer" class="flex min-h-16 items-center justify-between gap-4 py-3 text-sm transition-colors hover:text-primary-strong">
                             <span><span class="block text-xs font-semibold text-ink-faint">Website</span><span class="mt-1 block font-bold text-ink">{{ $siteSettings->get('madrasah_website') }}</span></span>
                             <x-svg-globe-alt class="size-5 text-primary" aria-hidden="true" />
                         </a>
@@ -89,7 +89,7 @@
                         <h3 class="text-sm font-bold text-ink">Media sosial resmi</h3>
                         <div class="mt-3 flex flex-wrap gap-2">
                             @foreach ($socialLinks as $label => $url)
-                                <a href="{{ $url }}" target="_blank" rel="noopener noreferrer" class="inline-flex min-h-10 items-center rounded-full bg-paper-deep px-4 text-sm font-semibold text-ink hover:bg-primary-soft hover:text-primary-strong">{{ $label }}</a>
+                                <a href="{{ $url }}" target="_blank" rel="noopener noreferrer" class="inline-flex min-h-10 items-center rounded-full bg-paper-deep px-4 text-sm font-semibold text-ink transition-colors hover:bg-primary-soft hover:text-primary-strong">{{ $label }}</a>
                             @endforeach
                         </div>
                     </div>

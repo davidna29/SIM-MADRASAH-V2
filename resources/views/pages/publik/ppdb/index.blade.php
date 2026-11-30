@@ -25,7 +25,7 @@
     <div class="mx-auto max-w-4xl" x-data="{ step: {{ $firstErrorStep }}, totalSteps: 7 }">
 
         {{-- Header --}}
-        <div class="mb-8 text-center">
+        <div class="mb-8 text-center" data-hero-enter>
             <h1 class="text-2xl font-extrabold tracking-tight text-ink sm:text-3xl">Pendaftaran PPDB</h1>
             <p class="mt-1.5 max-w-prose text-sm leading-relaxed text-ink-soft">
                 Isi formulir pendaftaran dengan lengkap. Setiap langkah ditandai dengan bintang (<span class="text-danger">*</span>) wajib diisi.
@@ -42,7 +42,7 @@
                     <div class="flex flex-1 items-center">
                         <div class="flex flex-col items-center">
                             <div
-                                class="flex size-8 items-center justify-center rounded-full text-xs font-bold transition duration-200"
+                                class="flex size-8 items-center justify-center rounded-full text-xs font-bold transition duration-300"
                                 :class="step === i ? 'bg-primary text-white shadow-sm' : step > i ? 'bg-success text-white' : 'bg-paper-deep text-ink-faint ring-1 ring-inset ring-rule'"
                             >
                                 <template x-if="step > i">
@@ -54,7 +54,7 @@
                             </div>
                         </div>
                         <div
-                            class="mx-2 hidden h-0.5 flex-1 rounded-full transition duration-200 sm:block"
+                            class="mx-2 hidden h-0.5 flex-1 rounded-full transition duration-300 sm:block"
                             :class="step > i ? 'bg-success' : 'bg-paper-deep'"
                             x-show="i < totalSteps"
                         ></div>
@@ -82,7 +82,7 @@
             @csrf
 
             {{-- ═══════════════════════════════════════════ STEP 1: Data Siswa ═══════════════════════════════════════════ --}}
-            <div x-show="step === 1" x-cloak x-transition:enter="transition ease-out duration-200" x-transition:enter-start="opacity-0 translate-y-2" x-transition:enter-end="opacity-100 translate-y-0">
+            <div x-show="step === 1" x-cloak x-transition:enter="transition ease-[cubic-bezier(0.16,1,0.3,1)] duration-300 motion-reduce:transition-none" x-transition:enter-start="opacity-0 translate-y-3 motion-reduce:opacity-100 motion-reduce:translate-y-0" x-transition:enter-end="opacity-100 translate-y-0">
 
                 <x-ui.sheet title="A. Data Siswa" subtitle="Lengkapi data pribadi calon siswa baru">
                     <div class="space-y-5">
@@ -203,7 +203,7 @@
             </div>
 
             {{-- ═══════════════════════════════════════════ STEP 2: Kesehatan & Berkebutuhan Khusus ═══════════════════════════════════════════ --}}
-            <div x-show="step === 2" x-cloak x-transition:enter="transition ease-out duration-200" x-transition:enter-start="opacity-0 translate-y-2" x-transition:enter-end="opacity-100 translate-y-0">
+            <div x-show="step === 2" x-cloak x-transition:enter="transition ease-[cubic-bezier(0.16,1,0.3,1)] duration-300 motion-reduce:transition-none" x-transition:enter-start="opacity-0 translate-y-3 motion-reduce:opacity-100 motion-reduce:translate-y-0" x-transition:enter-end="opacity-100 translate-y-0">
 
                 {{-- Section B: Imunisasi --}}
                 <x-ui.sheet title="B. Imunisasi" subtitle="Riwayat imunisasi calon siswa" class="mb-5">
@@ -281,7 +281,7 @@
             </div>
 
             {{-- ═══════════════════════════════════════════ STEP 3: Alamat Siswa ═══════════════════════════════════════════ --}}
-            <div x-show="step === 3" x-cloak x-transition:enter="transition ease-out duration-200" x-transition:enter-start="opacity-0 translate-y-2" x-transition:enter-end="opacity-100 translate-y-0">
+            <div x-show="step === 3" x-cloak x-transition:enter="transition ease-[cubic-bezier(0.16,1,0.3,1)] duration-300 motion-reduce:transition-none" x-transition:enter-start="opacity-0 translate-y-3 motion-reduce:opacity-100 motion-reduce:translate-y-0" x-transition:enter-end="opacity-100 translate-y-0">
 
                 <x-ui.sheet title="D. Alamat Siswa" subtitle="Lengkapi alamat domisili calon siswa">
                     <div class="space-y-5">
@@ -376,7 +376,7 @@
             </div>
 
             {{-- ═══════════════════════════════════════════ STEP 4: Data Orang Tua/Wali ═══════════════════════════════════════════ --}}
-            <div x-show="step === 4" x-cloak x-transition:enter="transition ease-out duration-200" x-transition:enter-start="opacity-0 translate-y-2" x-transition:enter-end="opacity-100 translate-y-0">
+            <div x-show="step === 4" x-cloak x-transition:enter="transition ease-[cubic-bezier(0.16,1,0.3,1)] duration-300 motion-reduce:transition-none" x-transition:enter-start="opacity-0 translate-y-3 motion-reduce:opacity-100 motion-reduce:translate-y-0" x-transition:enter-end="opacity-100 translate-y-0">
 
                 {{-- KK --}}
                 <x-ui.sheet title="E. Data Orang Tua / Wali" subtitle="Data kartu keluarga dan orang tua/wali" class="mb-5">
@@ -564,7 +564,7 @@
             </div>
 
             {{-- ═══════════════════════════════════════════ STEP 5: Alamat Orang Tua ═══════════════════════════════════════════ --}}
-            <div x-show="step === 5" x-cloak x-transition:enter="transition ease-out duration-200" x-transition:enter-start="opacity-0 translate-y-2" x-transition:enter-end="opacity-100 translate-y-0">
+            <div x-show="step === 5" x-cloak x-transition:enter="transition ease-[cubic-bezier(0.16,1,0.3,1)] duration-300 motion-reduce:transition-none" x-transition:enter-start="opacity-0 translate-y-3 motion-reduce:opacity-100 motion-reduce:translate-y-0" x-transition:enter-end="opacity-100 translate-y-0">
 
                 <x-ui.sheet title="F. Alamat Orang Tua" subtitle="Alamat domisili orang tua/wali sesuai KK">
                     <div class="space-y-5">
@@ -621,7 +621,7 @@
             </div>
 
             {{-- ═══════════════════════════════════════════ STEP 6: Sekolah Asal ═══════════════════════════════════════════ --}}
-            <div x-show="step === 6" x-cloak x-transition:enter="transition ease-out duration-200" x-transition:enter-start="opacity-0 translate-y-2" x-transition:enter-end="opacity-100 translate-y-0">
+            <div x-show="step === 6" x-cloak x-transition:enter="transition ease-[cubic-bezier(0.16,1,0.3,1)] duration-300 motion-reduce:transition-none" x-transition:enter-start="opacity-0 translate-y-3 motion-reduce:opacity-100 motion-reduce:translate-y-0" x-transition:enter-end="opacity-100 translate-y-0">
 
                 <x-ui.sheet title="G. Sekolah Asal" subtitle="Data sekolah sebelumnya">
                     <div class="space-y-5">
@@ -651,7 +651,7 @@
             </div>
 
             {{-- ═══════════════════════════════════════════ STEP 7: Review & Submit ═══════════════════════════════════════════ --}}
-            <div x-show="step === 7" x-cloak x-transition:enter="transition ease-out duration-200" x-transition:enter-start="opacity-0 translate-y-2" x-transition:enter-end="opacity-100 translate-y-0">
+            <div x-show="step === 7" x-cloak x-transition:enter="transition ease-[cubic-bezier(0.16,1,0.3,1)] duration-300 motion-reduce:transition-none" x-transition:enter-start="opacity-0 translate-y-3 motion-reduce:opacity-100 motion-reduce:translate-y-0" x-transition:enter-end="opacity-100 translate-y-0">
 
                 <x-ui.sheet title="Ringkasan Pendaftaran" subtitle="Periksa kembali data yang diisi sebelum mengirim">
                     <div class="space-y-6">

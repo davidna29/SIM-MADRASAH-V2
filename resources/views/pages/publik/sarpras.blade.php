@@ -15,9 +15,9 @@
         @endif
 
         @if ($rooms->isNotEmpty())
-            <ul class="mt-9 grid grid-cols-1 gap-0 sm:grid-cols-2 sm:gap-x-8 lg:grid-cols-3">
+            <ul class="mt-9 grid grid-cols-1 gap-0 sm:grid-cols-2 sm:gap-x-8 lg:grid-cols-3" data-reveal-group="up">
                 @foreach ($rooms as $room)
-                    <li class="flex gap-4 border-t border-rule-strong/70 py-5">
+                    <li class="flex gap-4 border-t border-rule-strong/70 py-5 hover:bg-paper-deep/40">
                         <span class="flex size-11 shrink-0 items-center justify-center rounded-control bg-primary-soft text-primary-strong">
                             <x-dynamic-component :component="$room->type === 'laboratorium' ? 'svg-beaker' : 'svg-building-library'" class="size-5" aria-hidden="true" />
                         </span>
@@ -35,7 +35,7 @@
                 @endforeach
             </ul>
         @else
-            <div class="mt-8 rounded-sheet bg-sheet p-7 shadow-sheet ring-1 ring-inset ring-rule/60">
+            <div class="mt-8 rounded-sheet bg-sheet p-7 shadow-sheet ring-1 ring-inset ring-rule/60" data-reveal>
                 <p class="font-bold text-ink">Informasi fasilitas sedang disiapkan.</p>
                 <p class="mt-2 text-sm leading-relaxed text-ink-soft">Pengelola akan menambahkan informasi fasilitas yang siap digunakan dan relevan untuk pengunjung.</p>
             </div>

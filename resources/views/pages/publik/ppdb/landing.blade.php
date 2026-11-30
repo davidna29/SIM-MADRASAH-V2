@@ -22,7 +22,7 @@
 
     <div class="mx-auto max-w-4xl">
         {{-- Hero --}}
-        <section class="text-center">
+        <section class="text-center" data-hero-enter>
             <x-ui.badge :variant="$isOpen ? 'success' : 'neutral'" class="mb-4">
                 {{ $isOpen ? 'Sedang Dibuka' : 'Pendaftaran Belum Dibuka' }}
             </x-ui.badge>
@@ -128,7 +128,7 @@
                 <h2 class="flex items-center gap-2 text-lg font-extrabold tracking-tight text-ink">
                     <x-svg-calendar-days class="size-5 text-primary" /> Jadwal Penting
                 </h2>
-                <div class="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
+                <div class="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4" data-reveal-group="up">
                     @foreach ([
                         ['label' => 'Pendaftaran Dibuka', 'date' => $buka, 'icon' => 'play'],
                         ['label' => 'Pendaftaran Ditutup', 'date' => $tutup, 'icon' => 'stop'],
@@ -150,7 +150,7 @@
             <h2 class="flex items-center gap-2 text-lg font-extrabold tracking-tight text-ink">
                 <x-svg-queue-list class="size-5 text-primary" /> Alur Pendaftaran
             </h2>
-            <div class="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
+            <div class="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4" data-reveal-group="up">
                 @foreach ([
                     ['step' => '1', 'title' => 'Isi Data', 'desc' => 'Lengkapi formulir pendaftaran online.', 'icon' => 'pencil-square'],
                     ['step' => '2', 'title' => 'Upload Berkas', 'desc' => 'Siapkan scan dokumen yang dibutuhkan.', 'icon' => 'document-arrow-up'],
@@ -171,7 +171,7 @@
             <h2 class="flex items-center gap-2 text-lg font-extrabold tracking-tight text-ink">
                 <x-svg-document-text class="size-5 text-primary" /> Syarat & Ketentuan
             </h2>
-            <div class="mt-4 grid grid-cols-1 gap-3 md:grid-cols-3">
+            <div class="mt-4 grid grid-cols-1 gap-3 md:grid-cols-3" data-reveal-group="up">
                 <div class="rounded-sheet bg-sheet p-4 shadow-sheet ring-1 ring-inset ring-rule/60">
                     <p class="flex items-center gap-1.5 text-xs font-semibold text-ink-soft"><x-svg-cake class="size-4 text-primary" /> Usia Minimal</p>
                     <p class="mt-1.5 text-sm font-extrabold text-ink">{{ $usiaMin ? $usiaMin . ' tahun' : '—' }} <span class="font-medium text-ink-soft">{{ $usiaKet }}</span></p>
@@ -203,7 +203,7 @@
                 <h2 class="flex items-center gap-2 text-lg font-extrabold tracking-tight text-ink">
                     <x-svg-user-plus class="size-5 text-primary" /> Jalur Pendaftaran & Biaya
                 </h2>
-                <div class="mt-4 grid grid-cols-1 gap-3 md:grid-cols-2">
+                <div class="mt-4 grid grid-cols-1 gap-3 md:grid-cols-2" data-reveal-group="up">
                     @if ($jalur->isNotEmpty())
                         <div class="rounded-sheet bg-sheet p-4 shadow-sheet ring-1 ring-inset ring-rule/60">
                             <p class="text-xs font-semibold text-ink-soft">Jalur Pendaftaran</p>
@@ -230,7 +230,7 @@
                 <h2 class="flex items-center gap-2 text-lg font-extrabold tracking-tight text-ink">
                     <x-svg-lifebuoy class="size-5 text-primary" /> Kontak & Bantuan
                 </h2>
-                <div class="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-3">
+                <div class="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-3" data-reveal-group="up">
                     @if ($wa)
                         <a href="{{ $waLink }}" target="_blank" rel="noopener" class="rounded-sheet bg-sheet p-4 shadow-sheet ring-1 ring-inset ring-rule/60 transition hover:ring-primary/40">
                             <p class="flex items-center gap-1.5 text-xs font-semibold text-ink-soft"><x-svg-chat-bubble-oval-left-ellipsis class="size-4 text-primary" /> WhatsApp</p>
@@ -259,7 +259,7 @@
                 <h2 class="flex items-center gap-2 text-lg font-extrabold tracking-tight text-ink">
                     <x-svg-question-mark-circle class="size-5 text-primary" /> Pertanyaan yang Sering Diajukan
                 </h2>
-                <div class="mt-4 space-y-2" x-data="{ open: null }">
+                <div class="mt-4 space-y-2" data-reveal-group="up" x-data="{ open: null }">
                     @foreach ($faq as $i => $item)
                         <div class="overflow-hidden rounded-sheet bg-sheet shadow-sheet ring-1 ring-inset ring-rule/60">
                             <button type="button" @click="open = open === {{ $i }} ? null : {{ $i }}"

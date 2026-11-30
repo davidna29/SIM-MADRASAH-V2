@@ -128,7 +128,7 @@
         </header>
 
         <main id="konten" class="flex-1 px-4 py-7 sm:px-6 sm:py-9 lg:px-8 lg:py-12">
-            <div class="mx-auto max-w-7xl">
+            <div class="mx-auto max-w-7xl" data-page-enter>
                 {{ $slot }}
             </div>
         </main>
@@ -159,11 +159,11 @@
                 <div>
                     <h2 class="text-sm font-extrabold text-ink">Jelajahi</h2>
                     <ul class="mt-3 space-y-2 text-sm text-ink-soft">
-                        <li><a href="{{ route('publik.profil') }}" class="hover:text-primary-strong">Profil Madrasah</a></li>
-                        <li><a href="{{ route('publik.berita.index') }}" class="hover:text-primary-strong">Berita</a></li>
-                        <li><a href="{{ route('publik.agenda.index') }}" class="hover:text-primary-strong">Agenda</a></li>
-                        <li><a href="{{ route('publik.galeri.index') }}" class="hover:text-primary-strong">Galeri</a></li>
-                        <li><a href="{{ route('publik.privasi') }}" class="hover:text-primary-strong">Kebijakan Privasi</a></li>
+                        <li><a href="{{ route('publik.profil') }}" class="transition-colors hover:text-primary-strong">Profil Madrasah</a></li>
+                        <li><a href="{{ route('publik.berita.index') }}" class="transition-colors hover:text-primary-strong">Berita</a></li>
+                        <li><a href="{{ route('publik.agenda.index') }}" class="transition-colors hover:text-primary-strong">Agenda</a></li>
+                        <li><a href="{{ route('publik.galeri.index') }}" class="transition-colors hover:text-primary-strong">Galeri</a></li>
+                        <li><a href="{{ route('publik.privasi') }}" class="transition-colors hover:text-primary-strong">Kebijakan Privasi</a></li>
                     </ul>
                 </div>
 
@@ -171,13 +171,13 @@
                     <h2 class="text-sm font-extrabold text-ink">Hubungi Madrasah</h2>
                     <ul class="mt-3 space-y-2 text-sm text-ink-soft">
                         @if ($siteSettings->get('madrasah_phone'))
-                            <li><a href="tel:{{ preg_replace('/\D+/', '', $siteSettings->get('madrasah_phone')) }}" class="hover:text-primary-strong">Telepon: {{ $siteSettings->get('madrasah_phone') }}</a></li>
+                            <li><a href="tel:{{ preg_replace('/\D+/', '', $siteSettings->get('madrasah_phone')) }}" class="transition-colors hover:text-primary-strong">Telepon: {{ $siteSettings->get('madrasah_phone') }}</a></li>
                         @endif
                         @if ($siteSettings->get('madrasah_email'))
                             <li><a href="mailto:{{ $siteSettings->get('madrasah_email') }}" class="break-all hover:text-primary-strong">{{ $siteSettings->get('madrasah_email') }}</a></li>
                         @endif
                         @if ($siteSettings->get('madrasah_whatsapp'))
-                            <li><a href="https://wa.me/{{ preg_replace('/\D+/', '', $siteSettings->get('madrasah_whatsapp')) }}" target="_blank" rel="noopener noreferrer" class="hover:text-primary-strong">WhatsApp madrasah</a></li>
+                            <li><a href="https://wa.me/{{ preg_replace('/\D+/', '', $siteSettings->get('madrasah_whatsapp')) }}" target="_blank" rel="noopener noreferrer" class="transition-colors hover:text-primary-strong">WhatsApp madrasah</a></li>
                         @endif
                         <li><a href="{{ route('publik.kontak') }}" class="font-semibold text-primary-strong hover:underline">Lihat kontak & lokasi</a></li>
                     </ul>

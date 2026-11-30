@@ -7,9 +7,9 @@
         </header>
 
         @if ($videos->isNotEmpty())
-            <div class="mt-9 grid grid-cols-1 gap-x-8 gap-y-10 md:grid-cols-2">
+            <div class="mt-9 grid grid-cols-1 gap-x-8 gap-y-10 md:grid-cols-2" data-reveal-group="up">
                 @foreach ($videos as $video)
-                    <article class="min-w-0">
+                    <article class="min-w-0 hover:-translate-y-1">
                         @if ($video->youtubeVideoId())
                             <div class="aspect-video overflow-hidden rounded-sheet bg-board shadow-sheet ring-1 ring-inset ring-rule/60">
                                 <iframe src="https://www.youtube-nocookie.com/embed/{{ $video->youtubeVideoId() }}" title="{{ $video->caption ?: $video->album->title }}" class="size-full" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
@@ -20,14 +20,14 @@
                                 <span class="font-bold">Tonton video dari sumber resmi</span>
                             </a>
                         @endif
-                        <p class="mt-3 text-xs font-semibold text-ink-faint"><a href="{{ route('publik.galeri.show', $video->album) }}" class="hover:text-primary-strong">{{ $video->album->title }}</a></p>
+                        <p class="mt-3 text-xs font-semibold text-ink-faint"><a href="{{ route('publik.galeri.show', $video->album) }}" class="transition-colors hover:text-primary-strong">{{ $video->album->title }}</a></p>
                         @if ($video->caption)<h2 class="mt-1 text-lg font-extrabold leading-snug text-ink">{{ $video->caption }}</h2>@endif
                     </article>
                 @endforeach
             </div>
             <div class="mt-8"><x-ui.pagination :current="$videos->currentPage()" :last="$videos->lastPage()" /></div>
         @else
-            <div class="mt-8 rounded-sheet bg-sheet p-7 shadow-sheet ring-1 ring-inset ring-rule/60 sm:p-10">
+            <div class="mt-8 rounded-sheet bg-sheet p-7 shadow-sheet ring-1 ring-inset ring-rule/60 sm:p-10" data-reveal>
                 <p class="font-bold text-ink">Belum ada video publik.</p>
                 <p class="mt-2 text-sm leading-relaxed text-ink-soft">Video akan ditampilkan setelah pengelola menambahkan tautan ke album publik.</p>
                 <a href="{{ route('publik.galeri.index') }}" class="mt-5 inline-flex min-h-11 items-center gap-2 text-sm font-bold text-primary-strong hover:underline">Lihat galeri foto <x-svg-arrow-right class="size-4" aria-hidden="true" /></a>

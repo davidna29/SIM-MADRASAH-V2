@@ -110,6 +110,32 @@ class PublicWebsiteTest extends TestCase
             ->assertSee('object-contain', false);
     }
 
+    public function test_public_pages_expose_motion_hooks(): void
+    {
+        $article = Article::create([
+            'title' => 'Berita Motion Publik',
+            'slug' => 'berita-motion-publik',
+            'body' => 'Isi berita.',
+            'status' => Article::PUBLISH,
+            'published_at' => now()->subDay(),
+            'featured_image' => 'berita/motion.jpg',
+        ]);
+
+        $this->get(route('publik.beranda'))
+            ->assertOk()
+            ->assertSee('data-page-enter', false)
+            ->assertSee('data-hero-enter', false)
+            ->assertSee('data-reveal', false);
+
+        $this->get(route('publik.berita.index'))
+            ->assertOk()
+            ->assertSee('data-reveal-group', false);
+
+        $this->get(route('publik.berita.show', $article))
+            ->assertOk()
+            ->assertSee('data-page-enter', false);
+    }
+
     public function test_only_published_public_pages_are_accessible(): void
     {
         $published = PublicPage::create([

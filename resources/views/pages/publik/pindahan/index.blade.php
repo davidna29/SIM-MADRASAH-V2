@@ -17,7 +17,7 @@
     @endphp
     <div class="mx-auto max-w-4xl" x-data="{ step: {{ $firstErrorStep }}, totalSteps: 4 }">
 
-        <div class="mb-8 text-center">
+        <div class="mb-8 text-center" data-hero-enter>
             <h1 class="text-2xl font-extrabold tracking-tight text-ink sm:text-3xl">Pendaftaran Siswa Pindahan</h1>
             <p class="mt-1.5 max-w-prose text-sm leading-relaxed text-ink-soft">
                 Isi formulir pendaftaran pindahan dengan lengkap. Setiap langkah ditandai bintang (<span class="text-danger">*</span>) wajib.
@@ -34,7 +34,7 @@
                     <div class="flex flex-1 items-center">
                         <div class="flex flex-col items-center">
                             <div
-                                class="flex size-8 items-center justify-center rounded-full text-xs font-bold transition duration-200"
+                                class="flex size-8 items-center justify-center rounded-full text-xs font-bold transition duration-300"
                                 :class="step === i ? 'bg-primary text-white shadow-sm' : step > i ? 'bg-success text-white' : 'bg-paper-deep text-ink-faint ring-1 ring-inset ring-rule'"
                             >
                                 <template x-if="step > i">
@@ -43,7 +43,7 @@
                                 <template x-if="step <= i"><span x-text="i"></span></template>
                             </div>
                         </div>
-                        <div class="mx-2 hidden h-0.5 flex-1 rounded-full transition duration-200 sm:block"
+                        <div class="mx-2 hidden h-0.5 flex-1 rounded-full transition duration-300 sm:block"
                             :class="step > i ? 'bg-success' : 'bg-paper-deep'" x-show="i < totalSteps"></div>
                     </div>
                 </template>
@@ -66,7 +66,7 @@
             @csrf
 
             {{-- ══ STEP 1: Identitas & Asal ══ --}}
-            <div x-show="step === 1" x-cloak x-transition:enter="transition ease-out duration-200" x-transition:enter-start="opacity-0 translate-y-2" x-transition:enter-end="opacity-100 translate-y-0">
+            <div x-show="step === 1" x-cloak x-transition:enter="transition ease-[cubic-bezier(0.16,1,0.3,1)] duration-300 motion-reduce:transition-none" x-transition:enter-start="opacity-0 translate-y-3 motion-reduce:opacity-100 motion-reduce:translate-y-0" x-transition:enter-end="opacity-100 translate-y-0">
                 <x-ui.sheet title="A. Identitas Siswa & Asal" subtitle="Data pribadi beserta madrasah / sekolah asal">
                     <div class="space-y-5">
                         <div class="grid grid-cols-1 gap-5 sm:grid-cols-2">
@@ -136,7 +136,7 @@
             </div>
 
             {{-- ══ STEP 2: Tujuan Mutasi & Alamat ══ --}}
-            <div x-show="step === 2" x-cloak x-transition:enter="transition ease-out duration-200" x-transition:enter-start="opacity-0 translate-y-2" x-transition:enter-end="opacity-100 translate-y-0">
+            <div x-show="step === 2" x-cloak x-transition:enter="transition ease-[cubic-bezier(0.16,1,0.3,1)] duration-300 motion-reduce:transition-none" x-transition:enter-start="opacity-0 translate-y-3 motion-reduce:opacity-100 motion-reduce:translate-y-0" x-transition:enter-end="opacity-100 translate-y-0">
                 <x-ui.sheet title="B. Tujuan Mutasi & Alamat Tinggal">
                     <div class="space-y-5">
                         <div class="grid grid-cols-1 gap-5 sm:grid-cols-2">
@@ -209,7 +209,7 @@
             </div>
 
             {{-- ══ STEP 3: Orang Tua / Wali ══ --}}
-            <div x-show="step === 3" x-cloak x-transition:enter="transition ease-out duration-200" x-transition:enter-start="opacity-0 translate-y-2" x-transition:enter-end="opacity-100 translate-y-0">
+            <div x-show="step === 3" x-cloak x-transition:enter="transition ease-[cubic-bezier(0.16,1,0.3,1)] duration-300 motion-reduce:transition-none" x-transition:enter-start="opacity-0 translate-y-3 motion-reduce:opacity-100 motion-reduce:translate-y-0" x-transition:enter-end="opacity-100 translate-y-0">
                 <x-ui.sheet title="C. Data Orang Tua / Wali">
                     <div class="space-y-6">
                         <div class="grid grid-cols-1 gap-5 sm:grid-cols-2">
@@ -282,7 +282,7 @@
             </div>
 
             {{-- ══ STEP 4: Dokumen & Kirim ══ --}}
-            <div x-show="step === 4" x-cloak x-transition:enter="transition ease-out duration-200" x-transition:enter-start="opacity-0 translate-y-2" x-transition:enter-end="opacity-100 translate-y-0">
+            <div x-show="step === 4" x-cloak x-transition:enter="transition ease-[cubic-bezier(0.16,1,0.3,1)] duration-300 motion-reduce:transition-none" x-transition:enter-start="opacity-0 translate-y-3 motion-reduce:opacity-100 motion-reduce:translate-y-0" x-transition:enter-end="opacity-100 translate-y-0">
                 <x-ui.sheet title="D. Dokumen & Persetujuan" subtitle="Berikan tautan yang hanya dapat diakses panitia penerimaan">
                     <div class="space-y-5">
                         <x-ui.field label="Surat Rekomendasi Madrasah" required hint="Wajib — rekomendasi dari madrasah asal untuk siswa bersangkutan." :error="$errors->first('scanned_rekomendasi')">

@@ -12,9 +12,9 @@
         </header>
 
         @if ($photos->isNotEmpty())
-            <div class="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            <div class="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3" data-reveal-group="photo">
                 @foreach ($photos as $item)
-                    <figure class="overflow-hidden rounded-sheet bg-sheet shadow-sheet ring-1 ring-inset ring-rule/60">
+                    <figure class="overflow-hidden rounded-sheet bg-sheet shadow-sheet ring-1 ring-inset ring-rule/60 hover:-translate-y-1 hover:shadow-sheet-raised">
                         <img src="{{ \Illuminate\Support\Facades\Storage::disk('public')->url($item->file_path) }}" alt="{{ $item->caption ?: $album->title }}" class="aspect-[4/3] w-full object-cover" loading="lazy" decoding="async">
                         @if ($item->caption)<figcaption class="px-4 py-3 text-sm leading-relaxed text-ink-soft">{{ $item->caption }}</figcaption>@endif
                     </figure>
@@ -25,9 +25,9 @@
         @if ($videos->isNotEmpty())
             <section class="mt-12" aria-labelledby="video-album-heading">
                 <h2 id="video-album-heading" class="text-xl font-extrabold tracking-tight text-ink">Video dalam album ini</h2>
-                <div class="mt-5 grid grid-cols-1 gap-8 md:grid-cols-2">
+                <div class="mt-5 grid grid-cols-1 gap-8 md:grid-cols-2" data-reveal-group="up">
                     @foreach ($videos as $video)
-                        <div>
+                        <div class="hover:-translate-y-1">
                             @if ($video->youtubeVideoId())
                                 <div class="aspect-video overflow-hidden rounded-sheet bg-board shadow-sheet ring-1 ring-inset ring-rule/60">
                                     <iframe src="https://www.youtube-nocookie.com/embed/{{ $video->youtubeVideoId() }}" title="{{ $video->caption ?: $album->title }}" class="size-full" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
@@ -45,7 +45,7 @@
         @endif
 
         @if ($photos->isEmpty() && $videos->isEmpty())
-            <div class="mt-8 rounded-sheet bg-sheet p-7 shadow-sheet ring-1 ring-inset ring-rule/60">
+            <div class="mt-8 rounded-sheet bg-sheet p-7 shadow-sheet ring-1 ring-inset ring-rule/60" data-reveal>
                 <p class="font-bold text-ink">Album ini sedang dilengkapi.</p>
                 <p class="mt-2 text-sm leading-relaxed text-ink-soft">Dokumentasi akan tampil setelah media yang disetujui ditambahkan.</p>
             </div>

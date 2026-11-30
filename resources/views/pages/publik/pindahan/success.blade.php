@@ -1,6 +1,6 @@
 <x-layouts.publik :title="'Pendaftaran Pindahan diterima'" :description="'Konfirmasi pengiriman formulir siswa pindahan.'">
     <div class="mx-auto max-w-2xl py-8 sm:py-12">
-        <div class="text-center">
+        <div class="text-center" data-hero-enter>
             <span class="mx-auto flex size-16 items-center justify-center rounded-full bg-success-soft text-success"><x-svg-check-circle class="size-9" aria-hidden="true" /></span>
             <h1 class="mt-5 text-3xl font-extrabold tracking-tight text-ink">Formulir pindahan berhasil dikirim</h1>
             <p class="mx-auto mt-3 max-w-prose text-sm leading-relaxed text-ink-soft">{{ session('status') ?: 'Terima kasih. Panitia akan meninjau pendaftaran dan menghubungi orang tua/wali jika diperlukan.' }}</p>

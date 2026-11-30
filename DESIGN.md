@@ -293,7 +293,18 @@ Sudut lembut namun terkendali: lembaran/kartu sedikit lebih bulat dari kontrol.
 - Panel `board` gelap + teks `board-ink`, pin-dot hijau, shadow raised, slide-in kanan bawah; auto-dismiss 4.2 detik (Alpine store).
 
 ### Signature: Pin/Unpin Approval
-Tindakan utama daftar "Perlu Tindakan": tombol "Sematkan & Setujui" menandai lembar selesai — pin-dot hijau muncul dengan transisi scale-in, baris meredup dengan garis-coret, dan toast muncul ("Lembar P-0042 disetujui dan disematkan ke papan"). Ini satu-satunya momen gerak yang diorchestrasi di seluruh sistem.
+Tindakan utama daftar "Perlu Tindakan": tombol "Sematkan & Setujui" menandai lembar selesai — pin-dot hijau muncul dengan transisi scale-in, baris meredup dengan garis-coret, dan toast muncul ("Lembar P-0042 disetujui dan disematkan ke papan"). Di area publik, gerak mengikuti bahasa "Mading hidup" di bawah.
+
+## Motion
+
+**Thesis: “Mading hidup.”** Lembar kertas disematkan ke papan — konten masuk dengan settle halus, pin menonjol, foto terbuka seperti lembar ditempel.
+
+- **Focal:** hero beranda — spotlight berganti dengan crossfade 700ms; gambar drift pelan 8s; teks hero settle bertahap. Autoplay berhenti saat hover/fokus dan saat `prefers-reduced-motion`.
+- **Supporting:** section/kartu di bawah viewport reveal 720ms, geser 26px + tilt ±0.35°, stagger maks 300ms; list memakai slide-in; grid foto memakai scale + clip reveal; pin-dot pop 420ms.
+- **Feedback:** hover lift 220ms, image zoom 500ms, tombol 150ms, step form 300ms, FAQ 150ms.
+- **Easing:** `cubic-bezier(0.16, 1, 0.3, 1)` untuk masuk; exit lebih cepat. Tidak ada bounce/elastic.
+- **Batas:** hanya opacity, transform, translate/scale/rotate, clip-path, warna, dan shadow. Tidak menganimasikan width/height/top/left/margin. Konten above-the-fold tidak disembunyikan; tanpa JS semua konten tetap tampil.
+- **Reduced motion:** semua gerakan spasial, drift, dan pop dimatikan; konten langsung terlihat.
 
 ## Do's and Don'ts
 

@@ -133,3 +133,81 @@ document.addEventListener('alpine:init', () => {
 });
 
 Alpine.start();
+
+function initPublicMotion() {
+    const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const canObserve = 'IntersectionObserver' in window;
+
+    if (reduceMotion || !canObserve) {
+        document.querySelectorAll('[data-reveal], [data-reveal-group]')
+            .forEach((el) => el.classList.add('is-inview'));
+
+        return;
+    }
+
+    const observer = new IntersectionObserver((entries, instance) => {
+        entries.forEach((entry) => {
+            if (!entry.isIntersecting) {
+                return;
+            }
+
+            entry.target.classList.add('is-inview');
+            entry.target.classList.remove('reveal-pending');
+            instance.unobserve(entry.target);
+        });
+    }, {
+        rootMargin: '0px 0px -8% 0px',
+        threshold: 0.08,
+    });
+
+    const prepare = (el, { variant = 'up', delay = 0, tilt = 0 } = {}) => {
+        if (el.dataset.revealPrepared === '1') {
+            return;
+        }
+
+        el.dataset.revealPrepared = '1';
+
+        if (!el.hasAttribute('data-reveal') || el.dataset.reveal === '') {
+            el.setAttribute('data-reveal', variant);
+        }
+
+        if (el.getBoundingClientRect().top < window.innerHeight * 0.94) {
+            el.classList.add('is-inview');
+
+            return;
+        }
+
+        if (delay > 0) {
+            el.style.setProperty('--reveal-delay', `${delay}ms`);
+        }
+
+        if (tilt !== 0) {
+            el.style.setProperty('--reveal-tilt', `${tilt}deg`);
+        }
+
+        el.classList.add('reveal-pending');
+        observer.observe(el);
+    };
+
+    document.querySelectorAll('[data-reveal-group]').forEach((group) => {
+        const variant = group.getAttribute('data-reveal-group') || 'up';
+
+        Array.from(group.children).forEach((item, index) => {
+            prepare(item, {
+                variant,
+                delay: Math.min(index * 60, 300),
+                tilt: variant === 'up' ? (index % 2 === 0 ? -0.35 : 0.35) : 0,
+            });
+        });
+    });
+
+    document.querySelectorAll('[data-reveal]').forEach((el) => prepare(el));
+
+    document.querySelectorAll('main#konten section, main#konten article').forEach((el) => {
+        if (!el.closest('[data-reveal-group]')) {
+            prepare(el);
+        }
+    });
+}
+
+initPublicMotion();

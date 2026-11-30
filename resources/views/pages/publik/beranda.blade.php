@@ -10,7 +10,7 @@
 
     <section class="relative overflow-hidden rounded-sheet bg-board text-board-ink shadow-sheet-raised">
         <div class="grid min-h-[420px] grid-cols-1 lg:grid-cols-[1.1fr_0.9fr]">
-            <div class="flex flex-col justify-center px-6 py-10 sm:px-10 sm:py-14 lg:px-14">
+            <div class="flex flex-col justify-center px-6 py-10 sm:px-10 sm:py-14 lg:px-14" data-hero-enter>
                 <h1 class="max-w-3xl text-4xl font-extrabold leading-[1.06] tracking-tight text-white sm:text-5xl lg:text-6xl">{{ $heroTitle }}</h1>
                 <p class="mt-5 max-w-2xl text-base leading-relaxed text-board-ink/85 sm:text-lg">{{ $heroText }}</p>
                 @if ($homePage?->body)
@@ -39,6 +39,12 @@
                     <div class="pointer-events-none absolute inset-0">
                         @foreach ($heroSlides as $index => $slide)
                             <div x-show="active === {{ $index }}" x-cloak
+                                x-transition:enter="transition ease-[cubic-bezier(0.16,1,0.3,1)] duration-700 motion-reduce:transition-none"
+                                x-transition:enter-start="opacity-0 translate-y-2 scale-[1.03] motion-reduce:opacity-100 motion-reduce:translate-y-0 motion-reduce:scale-100"
+                                x-transition:enter-end="opacity-100 translate-y-0 scale-100"
+                                x-transition:leave="transition ease-in duration-500 motion-reduce:transition-none"
+                                x-transition:leave-start="opacity-100 translate-y-0 scale-100"
+                                x-transition:leave-end="opacity-0 scale-[0.99]"
                                 class="absolute inset-0 flex items-center justify-center px-5 py-16 sm:px-8"
                                 role="group" aria-roledescription="slide"
                                 aria-label="Slide {{ $index + 1 }} dari {{ $heroSlides->count() }}">
@@ -52,6 +58,7 @@
                                     </figure>
                                 @else
                                     <img src="{{ $slide['url'] }}" alt="{{ $slide['alt'] }}"
+                                        :class="active === {{ $index }} ? 'hero-drift' : ''"
                                         class="max-h-[22rem] max-w-full rounded-sheet object-contain shadow-sheet-raised sm:max-h-[26rem] lg:max-h-[30rem]"
                                         loading="lazy" decoding="async">
                                     @if ($slide['caption'])
@@ -132,7 +139,7 @@
             </div>
 
             @if ($featuredArticle)
-                <div class="mt-7 grid overflow-hidden rounded-sheet bg-sheet shadow-sheet ring-1 ring-inset ring-rule/60 md:grid-cols-[1.1fr_0.9fr]">
+                <div class="mt-7 grid overflow-hidden rounded-sheet bg-sheet shadow-sheet ring-1 ring-inset ring-rule/60 hover:-translate-y-0.5 hover:shadow-sheet-raised md:grid-cols-[1.1fr_0.9fr]" data-reveal>
                     @if ($featuredArticle->featured_image)
                         <a href="{{ route('publik.berita.show', $featuredArticle) }}" class="group block min-h-64 overflow-hidden bg-paper-deep md:min-h-80">
                             <img src="{{ \Illuminate\Support\Facades\Storage::disk('public')->url($featuredArticle->featured_image) }}" alt="{{ $featuredArticle->title }}" class="size-full min-h-64 object-cover transition duration-500 group-hover:scale-[1.02]" loading="lazy" decoding="async">
@@ -147,7 +154,7 @@
                             <x-ui.badge variant="primary" :dot="false" class="self-start">{{ $featuredArticle->category }}</x-ui.badge>
                         @endif
                         <h3 class="mt-4 text-2xl font-extrabold leading-tight tracking-tight text-ink sm:text-3xl">
-                            <a href="{{ route('publik.berita.show', $featuredArticle) }}" class="hover:text-primary-strong">{{ $featuredArticle->title }}</a>
+                            <a href="{{ route('publik.berita.show', $featuredArticle) }}" class="transition-colors hover:text-primary-strong">{{ $featuredArticle->title }}</a>
                         </h3>
                         <p class="mt-3 text-sm leading-relaxed text-ink-soft">{{ $featuredArticle->excerpt(210) }}</p>
                         <div class="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-rule/70 pt-4">
@@ -161,14 +168,14 @@
             @endif
 
             @if ($articles->isNotEmpty())
-                <div class="mt-5 grid grid-cols-1 gap-x-8 divide-y divide-rule/70 sm:grid-cols-2 sm:divide-y-0">
+                <div class="mt-5 grid grid-cols-1 gap-x-8 divide-y divide-rule/70 sm:grid-cols-2 sm:divide-y-0" data-reveal-group="left">
                     @foreach ($articles as $article)
                         <a href="{{ route('publik.berita.show', $article) }}" class="group flex min-h-24 items-start justify-between gap-4 border-b border-rule/70 py-5 sm:odd:pr-4 sm:even:pl-4">
                             <div>
                                 @if ($article->category)
                                     <p class="text-xs font-bold text-primary-strong">{{ $article->category }}</p>
                                 @endif
-                                <h3 class="mt-1 text-base font-bold leading-snug text-ink group-hover:text-primary-strong">{{ $article->title }}</h3>
+                                <h3 class="mt-1 text-base font-bold leading-snug text-ink transition-colors group-hover:text-primary-strong">{{ $article->title }}</h3>
                                 <time class="mt-2 block font-mono text-xs text-ink-faint" datetime="{{ $article->published_at?->toDateString() }}">{{ $article->published_at?->isoFormat('D MMM YYYY') }}</time>
                             </div>
                             <x-svg-arrow-up-right class="mt-1 size-5 shrink-0 text-ink-faint transition group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-primary" aria-hidden="true" />
@@ -193,9 +200,9 @@
                 </div>
                 <a href="{{ route('publik.agenda.index') }}" class="inline-flex min-h-11 items-center gap-2 text-sm font-bold text-primary-strong hover:underline">Lihat agenda <x-svg-arrow-right class="size-4" aria-hidden="true" /></a>
             </div>
-            <div class="mt-6 divide-y divide-rule-strong/70 border-y border-rule-strong/70">
+            <div class="mt-6 divide-y divide-rule-strong/70 border-y border-rule-strong/70" data-reveal-group="left">
                 @foreach ($agenda as $item)
-                    <article class="grid grid-cols-[4.5rem_1fr] items-start gap-4 py-5 sm:grid-cols-[5.5rem_1fr_auto] sm:items-center sm:gap-6">
+                    <article class="grid grid-cols-[4.5rem_1fr] items-start gap-4 py-5 hover:bg-paper-deep/40 sm:grid-cols-[5.5rem_1fr_auto] sm:items-center sm:gap-6">
                         <div class="rounded-control bg-primary-soft px-2 py-3 text-center text-primary-strong">
                             <span class="block font-mono text-2xl font-extrabold tabular">{{ $item->tanggal?->format('d') ?: '—' }}</span>
                             <span class="mt-1 block text-xs font-bold uppercase">{{ $item->tanggal?->isoFormat('MMM') ?: 'Info' }}</span>
@@ -226,9 +233,9 @@
                 </div>
                 <x-ui.button variant="secondary" icon="photo" :href="route('publik.galeri.index')">Buka galeri</x-ui.button>
             </div>
-            <div class="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-4 sm:gap-4">
+            <div class="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-4 sm:gap-4" data-reveal-group="photo">
                 @foreach ($photos as $photo)
-                    <a href="{{ route('publik.galeri.show', $photo->album) }}" class="group relative aspect-[4/5] overflow-hidden rounded-sheet bg-paper-deep shadow-sheet ring-1 ring-inset ring-rule/60 first:col-span-2 first:row-span-2 first:aspect-square sm:first:aspect-auto">
+                    <a href="{{ route('publik.galeri.show', $photo->album) }}" class="group relative aspect-[4/5] overflow-hidden rounded-sheet bg-paper-deep shadow-sheet ring-1 ring-inset ring-rule/60 first:col-span-2 first:row-span-2 first:aspect-square hover:-translate-y-1 hover:shadow-sheet-raised sm:first:aspect-auto">
                         <img src="{{ \Illuminate\Support\Facades\Storage::disk('public')->url($photo->file_path) }}" alt="{{ $photo->caption ?: $photo->album->title }}" class="size-full object-cover transition duration-500 group-hover:scale-[1.03]" loading="lazy" decoding="async">
                         <span class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-board-deep/85 to-transparent px-4 pb-4 pt-12 text-sm font-bold text-white">{{ $photo->caption ?: $photo->album->title }}</span>
                     </a>

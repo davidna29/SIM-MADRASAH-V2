@@ -7,9 +7,9 @@
         </header>
 
         @if ($employees->isNotEmpty())
-            <ul class="mt-8 grid grid-cols-2 gap-4 sm:gap-5 lg:grid-cols-4">
+            <ul class="mt-8 grid grid-cols-2 gap-4 sm:gap-5 lg:grid-cols-4" data-reveal-group="up">
                 @foreach ($employees as $employee)
-                    <li class="group overflow-hidden rounded-sheet bg-sheet shadow-sheet ring-1 ring-inset ring-rule/60">
+                    <li class="group overflow-hidden rounded-sheet bg-sheet shadow-sheet ring-1 ring-inset ring-rule/60 hover:-translate-y-1 hover:shadow-sheet-raised">
                         <div class="relative aspect-square overflow-hidden bg-paper-deep">
                             @if ($employee->photoUrl())
                                 <img src="{{ $employee->photoUrl() }}" alt="Foto {{ $employee->person?->name }}"
@@ -32,7 +32,7 @@
                 @endforeach
             </ul>
         @else
-            <div class="mt-8 rounded-sheet bg-sheet p-7 shadow-sheet ring-1 ring-inset ring-rule/60">
+            <div class="mt-8 rounded-sheet bg-sheet p-7 shadow-sheet ring-1 ring-inset ring-rule/60" data-reveal>
                 <p class="font-bold text-ink">Informasi tenaga pendidik sedang disiapkan.</p>
                 <p class="mt-2 text-sm leading-relaxed text-ink-soft">Nama hanya akan ditampilkan apabila status pegawai aktif dan izin publikasi diaktifkan oleh pengelola.</p>
             </div>

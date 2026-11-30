@@ -14,7 +14,7 @@
                 </div>
                 <ul class="mt-2 divide-y divide-rule/70">
                     @foreach ($employees as $employee)
-                        <li class="flex items-center gap-4 py-4">
+                        <li class="flex items-center gap-4 py-4 transition-colors hover:bg-paper-deep/40">
                             @if ($employee->photoUrl())
                                 <img src="{{ $employee->photoUrl() }}" alt="{{ $employee->person?->name }}" class="size-12 shrink-0 rounded-full object-cover ring-2 ring-sheet shadow-sm">
                             @else
@@ -29,7 +29,7 @@
                 </ul>
             </section>
         @empty
-            <div class="mt-8 rounded-sheet bg-sheet p-7 shadow-sheet ring-1 ring-inset ring-rule/60">
+            <div class="mt-8 rounded-sheet bg-sheet p-7 shadow-sheet ring-1 ring-inset ring-rule/60" data-reveal>
                 <p class="font-bold text-ink">Informasi struktur belum tersedia.</p>
                 <p class="mt-2 text-sm leading-relaxed text-ink-soft">Nama pegawai hanya ditampilkan setelah pengelola memberi izin publikasi pada data masing-masing.</p>
             </div>
