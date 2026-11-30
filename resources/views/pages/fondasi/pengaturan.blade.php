@@ -167,6 +167,46 @@
                             <x-ui.input name="madrasah_sk_operasional" :value="old('madrasah_sk_operasional', $settings->get('madrasah_sk_operasional', ''))" placeholder="002/SK/2000" />
                         </x-ui.field>
                     </div>
+
+                    <x-ui.field label="Nama Yayasan / Badan Hukum" :error="$errors->first('madrasah_nama_yayasan')">
+                        <x-ui.input name="madrasah_nama_yayasan" :value="old('madrasah_nama_yayasan', $settings->get('madrasah_nama_yayasan', ''))" placeholder="Yayasan Al-Ma'arif Nahdlatul Ulama Kalimantan Tengah" />
+                    </x-ui.field>
+                    <x-ui.field label="Nomor Akta Notaris" :error="$errors->first('madrasah_nomor_akta')">
+                        <x-ui.input name="madrasah_nomor_akta" :value="old('madrasah_nomor_akta', $settings->get('madrasah_nomor_akta', ''))" placeholder="45" />
+                    </x-ui.field>
+                    <x-ui.field label="Tanggal Akta Notaris" :error="$errors->first('madrasah_tanggal_akta')">
+                        <x-ui.input type="date" name="madrasah_tanggal_akta" :value="old('madrasah_tanggal_akta', $settings->get('madrasah_tanggal_akta', ''))" />
+                    </x-ui.field>
+                    <x-ui.field label="Nomor SK Kemenkumham" :error="$errors->first('madrasah_nomor_sk_kemenkumham')">
+                        <x-ui.input name="madrasah_nomor_sk_kemenkumham" :value="old('madrasah_nomor_sk_kemenkumham', $settings->get('madrasah_nomor_sk_kemenkumham', ''))" placeholder="AHU-0035440.AH.01.04.Tahun 2016" />
+                    </x-ui.field>
+                    <x-ui.field label="Tanggal SK Kemenkumham" :error="$errors->first('madrasah_tanggal_sk_kemenkumham')">
+                        <x-ui.input type="date" name="madrasah_tanggal_sk_kemenkumham" :value="old('madrasah_tanggal_sk_kemenkumham', $settings->get('madrasah_tanggal_sk_kemenkumham', ''))" />
+                    </x-ui.field>
+                    <x-ui.field label="Nomor Piagam NSM" :error="$errors->first('madrasah_nomor_nsm')">
+                        <x-ui.input name="madrasah_nomor_nsm" :value="old('madrasah_nomor_nsm', $settings->get('madrasah_nomor_nsm', ''))" placeholder="179/Kw.15.2/2-e/PP.00.4/04/2018" />
+                    </x-ui.field>
+                    <x-ui.field label="Tanggal Piagam NSM" :error="$errors->first('madrasah_tanggal_nsm')">
+                        <x-ui.input type="date" name="madrasah_tanggal_nsm" :value="old('madrasah_tanggal_nsm', $settings->get('madrasah_tanggal_nsm', ''))" />
+                    </x-ui.field>
+                    <x-ui.field label="Nomor Izin Operasional" :error="$errors->first('madrasah_nomor_ijop')">
+                        <x-ui.input name="madrasah_nomor_ijop" :value="old('madrasah_nomor_ijop', $settings->get('madrasah_nomor_ijop', ''))" placeholder="398/Kw.15.2/2-e/PP.00.4/04/2018" />
+                    </x-ui.field>
+                    <x-ui.field label="Tanggal Izin Operasional" :error="$errors->first('madrasah_tanggal_ijop')">
+                        <x-ui.input type="date" name="madrasah_tanggal_ijop" :value="old('madrasah_tanggal_ijop', $settings->get('madrasah_tanggal_ijop', ''))" />
+                    </x-ui.field>
+                    <x-ui.field label="Masa Berlaku Izin Operasional" :error="$errors->first('madrasah_masa_berlaku_ijop')">
+                        <x-ui.input name="madrasah_masa_berlaku_ijop" :value="old('madrasah_masa_berlaku_ijop', $settings->get('madrasah_masa_berlaku_ijop', ''))" placeholder="Berlaku sejak 9 April 2018" />
+                    </x-ui.field>
+                    <x-ui.field label="Nomor Sertifikat Akreditasi" :error="$errors->first('madrasah_nomor_akreditasi')">
+                        <x-ui.input name="madrasah_nomor_akreditasi" :value="old('madrasah_nomor_akreditasi', $settings->get('madrasah_nomor_akreditasi', ''))" placeholder="PA.00183/62/2024" />
+                    </x-ui.field>
+                    <x-ui.field label="Tanggal Akreditasi" :error="$errors->first('madrasah_tanggal_akreditasi')">
+                        <x-ui.input type="date" name="madrasah_tanggal_akreditasi" :value="old('madrasah_tanggal_akreditasi', $settings->get('madrasah_tanggal_akreditasi', ''))" />
+                    </x-ui.field>
+                    <x-ui.field label="Berlaku Sampai" :error="$errors->first('madrasah_berlaku_akreditasi')">
+                        <x-ui.input type="date" name="madrasah_berlaku_akreditasi" :value="old('madrasah_berlaku_akreditasi', $settings->get('madrasah_berlaku_akreditasi', ''))" />
+                    </x-ui.field>
                 </div>
             </x-ui.sheet>
 
@@ -195,9 +235,11 @@
             <x-ui.sheet title="Dokumen Legalitas" subtitle="Unggah PDF akreditasi, SK pendirian, dan izin operasional" pinned ruled>
                 <div class="grid grid-cols-1 gap-5 sm:grid-cols-3">
                     @foreach ([
-                        'madrasah_file_akreditasi' => ['label' => 'Sertifikat Akreditasi', 'hint' => 'Sertifikat BAN-S/M yang berlaku.'],
-                        'madrasah_file_sk_pendirian' => ['label' => 'SK Pendirian', 'hint' => 'Surat keputusan pendirian madrasah.'],
-                        'madrasah_file_ijop' => ['label' => 'Izin Operasional (IJOP)', 'hint' => 'Kosongkan bila belum tersedia — tampil “Menyusul”.'],
+                        'madrasah_file_akreditasi' => ['slug' => 'akreditasi', 'label' => 'Sertifikat Akreditasi', 'hint' => 'Sertifikat BAN-PDM yang berlaku.'],
+                        'madrasah_file_nsm' => ['slug' => 'nsm', 'label' => 'Piagam NSM', 'hint' => 'Piagam pendirian madrasah & NSM.'],
+                        'madrasah_file_ijop' => ['slug' => 'ijop', 'label' => 'Surat Izin Operasional', 'hint' => 'Izin pendirian/operasional dari Kemenag.'],
+                        'madrasah_file_sk_pendirian' => ['slug' => 'sk-pendirian', 'label' => 'SK Pendirian', 'hint' => 'Piagam/surat keputusan pendirian madrasah.'],
+                        'madrasah_file_akta_kemenkumham' => ['slug' => 'akta-kemenkumham', 'label' => 'Akta Notaris & SK Kemenkumham', 'hint' => 'Dokumen badan hukum yayasan penyelenggara.'],
                     ] as $key => $document)
                         @php($existing = $settings->get($key))
                         <div class="space-y-2">
@@ -205,8 +247,8 @@
                                 <input type="file" name="{{ $key }}" accept="application/pdf"
                                     class="w-full rounded-[var(--radius-control)] bg-sheet px-3.5 py-2.5 text-sm text-ink ring-1 ring-inset ring-rule-strong transition file:mr-3 file:rounded-md file:border-0 file:bg-primary-soft file:px-3 file:py-1 file:text-xs file:font-semibold file:text-primary-strong hover:ring-ink-faint/60 focus:outline-none focus:ring-2 focus:ring-primary">
                             </x-ui.field>
-                            @if ($existing)
-                                <a href="{{ \Illuminate\Support\Facades\Storage::disk('public')->url($existing) }}" target="_blank" rel="noopener"
+                            @if ($existing && \Illuminate\Support\Facades\Storage::disk('local')->exists($existing))
+                                <a href="{{ route('legalitas.unduh', $document['slug']) }}" target="_blank" rel="noopener"
                                     class="inline-flex items-center gap-1.5 text-xs font-semibold text-primary hover:underline">
                                     <x-svg-document-text class="size-3.5" aria-hidden="true" /> Lihat berkas saat ini
                                 </a>
@@ -216,7 +258,7 @@
                         </div>
                     @endforeach
                 </div>
-                <p class="mt-4 text-xs text-ink-faint">Format PDF, maksimal 5 MB per berkas. Unggah ulang untuk mengganti dokumen lama.</p>
+                <p class="mt-4 text-xs leading-relaxed text-ink-faint">Format PDF, maksimal 10 MB per berkas. Dokumen disimpan privat dan hanya dapat diunduh setelah login — dipakai juga untuk verifikasi Google Workspace for Education.</p>
             </x-ui.sheet>
 
             {{-- Foto Hero Beranda --}}

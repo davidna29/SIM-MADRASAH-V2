@@ -59,6 +59,7 @@ use App\Http\Controllers\Publik\BeritaController as PublikBeritaController;
 use App\Http\Controllers\Publik\GaleriController as PublikGaleriController;
 use App\Http\Controllers\Publik\HalamanController;
 use App\Http\Controllers\Publik\KalenderController as PublikKalenderController;
+use App\Http\Controllers\Publik\LegalitasDownloadController;
 use App\Http\Controllers\Publik\OrganisasiController;
 use App\Http\Controllers\Publik\PindahanController;
 use App\Http\Controllers\Publik\PpdbController;
@@ -121,6 +122,11 @@ Route::middleware('auth')->group(function () {
     Route::middleware('role:super_admin|kepala_madrasah|wakamad_kurikulum|wakamad_kesiswaan|bendahara|tata_usaha')->group(function () {
         Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
     });
+
+    // Unduhan dokumen legalitas — wajib login (file disimpan di disk privat)
+    Route::get('/legalitas/{document}', LegalitasDownloadController::class)
+        ->whereIn('document', array_keys(LegalitasDownloadController::DOCUMENTS))
+        ->name('legalitas.unduh');
 
     // Export EMIS data siswa — lintas role (didaftarkan sebelum wildcard {student})
     Route::middleware('role:super_admin|tata_usaha|wakamad_kesiswaan|kepala_madrasah')->group(function () {

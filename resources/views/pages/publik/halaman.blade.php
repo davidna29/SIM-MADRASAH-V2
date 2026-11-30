@@ -11,7 +11,9 @@
             @endif
         </header>
 
-        @php($headmasterPhoto = $slug === 'sambutan' ? $page?->featured_image : null)
+        @php
+            $headmasterPhoto = $slug === 'sambutan' ? $page?->featured_image : null;
+        @endphp
 
         @if ($headmasterPhoto)
             <div class="mt-8 grid gap-8 lg:grid-cols-[18rem_minmax(0,1fr)]">
@@ -63,26 +65,90 @@
         @endif
 
         @if ($slug === 'profil' && ! empty($legalDocuments))
-            <section class="mt-10">
-                <h2 class="text-xl font-extrabold tracking-tight text-ink">Dokumen Legalitas</h2>
-                <p class="mt-1 text-sm text-ink-soft">Dokumen resmi madrasah yang dapat diunduh publik.</p>
+            <section class="mt-10" aria-labelledby="legalitas-heading">
+                @php
+                    $nsmValue = data_get(collect($legalMetadata)->firstWhere('label', 'NSM'), 'value', '');
+                    $npsnValue = data_get(collect($legalMetadata)->firstWhere('label', 'NPSN'), 'value', '');
+                @endphp
+                <div class="flex flex-wrap items-end justify-between gap-4">
+                    <div>
+                        <h2 id="legalitas-heading" class="text-xl font-extrabold tracking-tight text-ink">Identitas & Dokumen Legalitas</h2>
+                        <p class="mt-1 max-w-prose text-sm leading-relaxed text-ink-soft">
+                            Data resmi madrasah dan dokumen yang tersedia untuk verifikasi institusional.
+                        </p>
+                    </div>
+                    <x-ui.badge variant="info" :dot="false">Untuk verifikasi</x-ui.badge>
+                </div>
 
-                <div class="mt-5 grid gap-4 sm:grid-cols-3" data-reveal-group="up">
+                <div class="mt-5 grid gap-5 lg:grid-cols-[1.15fr_0.85fr]">
+                    <x-ui.sheet :padding="false">
+                        <dl class="divide-y divide-rule/60">
+                            @foreach ($legalMetadata as $row)
+                                <div class="grid gap-1 px-5 py-3 sm:grid-cols-[10rem_minmax(0,1fr)] sm:gap-4">
+                                    <dt class="text-[11px] font-bold uppercase tracking-[0.08em] text-ink-faint">{{ $row['label'] }}</dt>
+                                    <dd class="text-sm font-semibold leading-relaxed text-ink">{{ $row['value'] }}</dd>
+                                </div>
+                            @endforeach
+                        </dl>
+                    </x-ui.sheet>
+
+                    <div class="rounded-sheet bg-board p-5 text-board-ink shadow-sheet">
+                        <p class="text-xs font-bold uppercase tracking-[0.08em] text-board-ink/70">Institutional verification</p>
+                        <p class="mt-3 text-sm leading-relaxed text-board-ink/90">
+                            Madrasah Ibtidaiyah Nahdlatul 'Ulama Palangka Raya is a government-recognized, accredited private Islamic elementary school
+                            (NSM {{ $nsmValue }}, NPSN {{ $npsnValue }}).
+                        </p>
+                        <p class="mt-3 text-sm leading-relaxed text-board-ink/80">
+                            Official legal documents are available to signed-in verifiers. For access or verification requests,
+                            contact us at the official email below.
+                        </p>
+                        @if ($legalEmail)
+                            <a href="mailto:{{ $legalEmail }}" class="mt-4 inline-flex items-center gap-2 rounded-control bg-board-ink px-4 py-2.5 text-sm font-bold text-board transition hover:bg-white">
+                                <x-svg-envelope class="size-4" aria-hidden="true" /> {{ $legalEmail }}
+                            </a>
+                        @endif
+                        @guest
+                            <p class="mt-4 text-xs leading-relaxed text-board-ink/65">Punya akun? Masuk terlebih dahulu untuk mengunduh dokumen.</p>
+                        @endguest
+                    </div>
+                </div>
+
+                <div class="mt-6 grid gap-4 sm:grid-cols-2 xl:grid-cols-3" data-reveal-group="up">
                     @foreach ($legalDocuments as $document)
-                        <div class="rounded-sheet bg-sheet p-5 shadow-sheet ring-1 ring-inset ring-rule/60">
-                            <div class="flex size-9 items-center justify-center rounded-control bg-primary-soft text-primary-strong">
-                                <x-svg-document-text class="size-5" aria-hidden="true" />
+                        <div class="flex flex-col rounded-sheet bg-sheet p-5 shadow-sheet ring-1 ring-inset ring-rule/60">
+                            <div class="flex items-start justify-between gap-3">
+                                <div class="flex size-9 items-center justify-center rounded-control bg-primary-soft text-primary-strong">
+                                    <x-svg-document-text class="size-5" aria-hidden="true" />
+                                </div>
+                                @if ($document['available'])
+                                    <x-ui.badge variant="success" :dot="false">Tersedia</x-ui.badge>
+                                @else
+                                    <x-ui.badge variant="warning" :dot="false">Menyusul</x-ui.badge>
+                                @endif
                             </div>
                             <h3 class="mt-3 text-sm font-bold text-ink">{{ $document['label'] }}</h3>
                             <p class="mt-1 text-xs leading-relaxed text-ink-soft">{{ $document['description'] }}</p>
-                            @if ($document['url'])
-                                <x-ui.button variant="secondary" size="sm" icon="arrow-down-tray" :href="$document['url']" target="_blank" class="mt-4">Unduh PDF</x-ui.button>
-                            @else
-                                <x-ui.badge variant="warning" :dot="false" class="mt-4">Menyusul</x-ui.badge>
+                            @if ($document['meta'])
+                                <p class="mt-2 text-xs font-semibold leading-relaxed text-ink-faint">{{ $document['meta'] }}</p>
                             @endif
+
+                            <div class="mt-4 pt-1">
+                                @if ($document['available'])
+                                    <x-ui.button variant="secondary" size="sm" icon="lock-closed" :href="$document['url']">
+                                        {{ auth()->check() ? 'Unduh PDF' : 'Masuk untuk mengunduh' }}
+                                    </x-ui.button>
+                                @else
+                                    <span class="text-xs text-ink-faint">Berkas belum diunggah.</span>
+                                @endif
+                            </div>
                         </div>
                     @endforeach
                 </div>
+
+                <p class="mt-4 text-xs leading-relaxed text-ink-faint">
+                    Dokumen disimpan secara privat dan hanya dapat diunduh oleh pengguna yang sudah masuk.
+                    Verifikator dapat menghubungi {{ $legalEmail ?: 'tata usaha madrasah' }} untuk bantuan akses.
+                </p>
             </section>
         @endif
     </div>

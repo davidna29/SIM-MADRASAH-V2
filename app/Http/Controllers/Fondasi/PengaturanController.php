@@ -64,6 +64,19 @@ class PengaturanController extends Controller
             'madrasah_sk_pendirian' => 'nullable|string|max:100',
             'madrasah_tgl_sk_pendirian' => 'nullable|date',
             'madrasah_sk_operasional' => 'nullable|string|max:100',
+            'madrasah_nama_yayasan' => 'nullable|string|max:200',
+            'madrasah_nomor_akta' => 'nullable|string|max:100',
+            'madrasah_tanggal_akta' => 'nullable|date',
+            'madrasah_nomor_sk_kemenkumham' => 'nullable|string|max:100',
+            'madrasah_tanggal_sk_kemenkumham' => 'nullable|date',
+            'madrasah_nomor_nsm' => 'nullable|string|max:100',
+            'madrasah_tanggal_nsm' => 'nullable|date',
+            'madrasah_nomor_ijop' => 'nullable|string|max:100',
+            'madrasah_tanggal_ijop' => 'nullable|date',
+            'madrasah_masa_berlaku_ijop' => 'nullable|string|max:200',
+            'madrasah_nomor_akreditasi' => 'nullable|string|max:100',
+            'madrasah_tanggal_akreditasi' => 'nullable|date',
+            'madrasah_berlaku_akreditasi' => 'nullable|date',
 
             // Akreditasi & Naungan
             'madrasah_akreditasi' => 'required|in:terakreditasi,belum',
@@ -74,9 +87,11 @@ class PengaturanController extends Controller
             'madrasah_logo' => 'nullable|image|max:2048',
 
             // Dokumen legalitas (PDF)
-            'madrasah_file_akreditasi' => 'nullable|file|mimes:pdf|max:5120',
-            'madrasah_file_sk_pendirian' => 'nullable|file|mimes:pdf|max:5120',
-            'madrasah_file_ijop' => 'nullable|file|mimes:pdf|max:5120',
+            'madrasah_file_akreditasi' => 'nullable|file|mimes:pdf|max:10240',
+            'madrasah_file_sk_pendirian' => 'nullable|file|mimes:pdf|max:10240',
+            'madrasah_file_nsm' => 'nullable|file|mimes:pdf|max:10240',
+            'madrasah_file_ijop' => 'nullable|file|mimes:pdf|max:10240',
+            'madrasah_file_akta_kemenkumham' => 'nullable|file|mimes:pdf|max:10240',
 
             // Foto hero beranda
             'beranda_hero_kamad' => 'nullable|image|mimes:jpg,jpeg,png,webp|max:4096',
@@ -117,11 +132,13 @@ class PengaturanController extends Controller
             $validated[$key] = $request->file($key)->storeAs('settings/beranda', $filename.'.'.$extension, 'public');
         }
 
-        // Dokumen legalitas — simpan PDF dan hapus berkas lama.
+        // Dokumen legalitas — disk privat, hanya dapat diunduh setelah login.
         $documents = [
             'madrasah_file_akreditasi' => 'sertifikat-akreditasi.pdf',
             'madrasah_file_sk_pendirian' => 'sk-pendirian.pdf',
-            'madrasah_file_ijop' => 'ijop.pdf',
+            'madrasah_file_nsm' => 'piagam-nsm.pdf',
+            'madrasah_file_ijop' => 'izin-operasional.pdf',
+            'madrasah_file_akta_kemenkumham' => 'akta-notaris-sk-kemenkumham.pdf',
         ];
 
         foreach ($documents as $key => $filename) {
@@ -133,11 +150,15 @@ class PengaturanController extends Controller
 
             $old = Setting::get($key);
 
-            if ($old && Storage::disk('public')->exists($old)) {
-                Storage::disk('public')->delete($old);
+            if ($old && Storage::disk('local')->exists($old)) {
+                Storage::disk('local')->delete($old);
             }
 
-            $validated[$key] = $request->file($key)->storeAs('settings/legalitas', $filename, 'public');
+            if ($old && Storage::disk('public')->exists('settings/legalitas/'.basename($old))) {
+                Storage::disk('public')->delete('settings/legalitas/'.basename($old));
+            }
+
+            $validated[$key] = $request->file($key)->storeAs('legalitas', $filename, 'local');
         }
 
         // Remove the file object from validated data (it's not a string)
