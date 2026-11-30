@@ -11,11 +11,11 @@ class MisnuPublicPageSeeder extends Seeder
     {
         $pages = [
             'beranda' => [
-                'title' => 'MI Nahdlatul Ulama Palangka Raya',
+                'title' => 'MIS NU Palangka Raya',
                 'subtitle' => 'Beriman, Berilmu, Berakhlakul Karimah, Cinta Agama dan Tanah Air',
                 'summary' => 'Madrasah Ibtidaiyah di jantung Kota Palangka Raya yang menumbuhkan generasi muslim berilmu, berakhlak, dan berwawasan global sejak 1975.',
                 'body' => "MI Nahdlatul 'Ulama Palangka Raya adalah madrasah ibtidaiyah swasta di bawah Yayasan Al-Ma'arif NU Kalimantan Tengah.\n\nKami menyelenggarakan pendidikan dasar Islam dengan Kurikulum Merdeka yang diperkaya Kurikulum Berbasis Cinta (KBC), penguatan Aswaja, Tahfidz Al-Qur'an, Praktek Pengamalan Ibadah (PPI), literasi, dan kecakapan digital.\n\nVisi kami: terwujudnya generasi muslim yang beriman, berilmu, berakhlakul karimah, berprestasi, cinta agama, cinta tanah air, peduli sesama dan lingkungan, serta berwawasan global.",
-                'meta' => 'MI Nahdlatul Ulama Palangka Raya — madrasah ibtidaiyah Islam di Pahandut, Kota Palangka Raya, Kalimantan Tengah.',
+                'meta' => 'MIS NU Palangka Raya (MI Nahdlatul Ulama) — madrasah ibtidaiyah swasta terakreditasi A di Jl. Dr. Murjani No. 81, Kel. Langkai, Kec. Pahandut, Kota Palangka Raya. NSM 111262710006 · NPSN 60722774.',
             ],
             'profil' => [
                 'title' => 'Profil Madrasah',

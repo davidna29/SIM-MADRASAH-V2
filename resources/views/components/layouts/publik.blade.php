@@ -5,6 +5,18 @@
     $siteMarkUrl = file_exists(public_path('storage/settings/favicon.png'))
         ? asset('storage/settings/favicon.png')
         : $siteLogoUrl;
+    $shareImage = $image;
+    if (! $shareImage) {
+        $heroGroup = $siteSettings->get('beranda_hero_group');
+        $shareImage = $heroGroup && \Illuminate\Support\Facades\Storage::disk('public')->exists($heroGroup)
+            ? \Illuminate\Support\Facades\Storage::disk('public')->url($heroGroup)
+            : $siteLogoUrl;
+    }
+    $canonicalUrl = $canonical ?? url()->current();
+    $pageNumber = request()->integer('page');
+    if (! $canonical && $pageNumber > 1) {
+        $canonicalUrl .= '?page='.$pageNumber;
+    }
     $address = collect([
         $siteSettings->get('madrasah_jalan'),
         $siteSettings->get('madrasah_desa'),
@@ -17,9 +29,12 @@
 <x-layouts.root
     :title="$title"
     :description="$description"
-    :image="$image"
+    :image="$shareImage"
     :site-name="$schoolName"
-    :canonical="$canonical ?? url()->current()">
+    :canonical="$canonicalUrl">
+    <x-slot:head>
+        <x-seo.school />
+    </x-slot:head>
     <div class="flex min-h-screen flex-col bg-paper" x-data="{ mobileOpen: false }">
         <a href="#konten" class="sr-only z-50 rounded-control bg-sheet px-4 py-3 font-semibold text-ink focus:not-sr-only focus:fixed focus:left-4 focus:top-4">
             Lewati ke konten

@@ -1,2 +1,8 @@
 User-agent: *
-Disallow:
+Allow: /
+Disallow: /login
+Disallow: /dashboard
+Disallow: /api/
+Disallow: /legalitas/
+
+Sitemap: https://misnupalangkaraya.sch.id/sitemap.xml

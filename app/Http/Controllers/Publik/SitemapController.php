@@ -12,24 +12,30 @@ class SitemapController extends Controller
 {
     public function index(): Response
     {
+        $contentLastmod = collect([
+            PublicPage::max('updated_at'),
+            Article::max('updated_at'),
+            MediaAlbum::max('updated_at'),
+        ])->filter()->max() ?? now();
+
         $urls = collect([
-            ['loc' => route('publik.beranda'), 'lastmod' => now()->toAtomString()],
-            ['loc' => route('publik.berita.index'), 'lastmod' => now()->toAtomString()],
-            ['loc' => route('publik.agenda.index'), 'lastmod' => now()->toAtomString()],
-            ['loc' => route('publik.kalender'), 'lastmod' => now()->toAtomString()],
-            ['loc' => route('publik.galeri.index'), 'lastmod' => now()->toAtomString()],
-            ['loc' => route('publik.video'), 'lastmod' => now()->toAtomString()],
-            ['loc' => route('publik.profil'), 'lastmod' => now()->toAtomString()],
-            ['loc' => route('publik.sambutan'), 'lastmod' => now()->toAtomString()],
-            ['loc' => route('publik.sejarah'), 'lastmod' => now()->toAtomString()],
-            ['loc' => route('publik.visi-misi'), 'lastmod' => now()->toAtomString()],
-            ['loc' => route('publik.struktur'), 'lastmod' => now()->toAtomString()],
-            ['loc' => route('publik.guru'), 'lastmod' => now()->toAtomString()],
-            ['loc' => route('publik.sarpras'), 'lastmod' => now()->toAtomString()],
-            ['loc' => route('publik.kontak'), 'lastmod' => now()->toAtomString()],
-            ['loc' => route('publik.privasi'), 'lastmod' => now()->toAtomString()],
-            ['loc' => route('ppdb.form'), 'lastmod' => now()->toAtomString()],
-            ['loc' => route('pindahan.form'), 'lastmod' => now()->toAtomString()],
+            ['loc' => route('publik.beranda'), 'lastmod' => $contentLastmod->toAtomString()],
+            ['loc' => route('publik.berita.index'), 'lastmod' => $contentLastmod->toAtomString()],
+            ['loc' => route('publik.agenda.index'), 'lastmod' => $contentLastmod->toAtomString()],
+            ['loc' => route('publik.kalender'), 'lastmod' => $contentLastmod->toAtomString()],
+            ['loc' => route('publik.galeri.index'), 'lastmod' => $contentLastmod->toAtomString()],
+            ['loc' => route('publik.video'), 'lastmod' => $contentLastmod->toAtomString()],
+            ['loc' => route('publik.profil'), 'lastmod' => $contentLastmod->toAtomString()],
+            ['loc' => route('publik.sambutan'), 'lastmod' => $contentLastmod->toAtomString()],
+            ['loc' => route('publik.sejarah'), 'lastmod' => $contentLastmod->toAtomString()],
+            ['loc' => route('publik.visi-misi'), 'lastmod' => $contentLastmod->toAtomString()],
+            ['loc' => route('publik.struktur'), 'lastmod' => $contentLastmod->toAtomString()],
+            ['loc' => route('publik.guru'), 'lastmod' => $contentLastmod->toAtomString()],
+            ['loc' => route('publik.sarpras'), 'lastmod' => $contentLastmod->toAtomString()],
+            ['loc' => route('publik.kontak'), 'lastmod' => $contentLastmod->toAtomString()],
+            ['loc' => route('publik.privasi'), 'lastmod' => $contentLastmod->toAtomString()],
+            ['loc' => route('ppdb.form'), 'lastmod' => $contentLastmod->toAtomString()],
+            ['loc' => route('pindahan.form'), 'lastmod' => $contentLastmod->toAtomString()],
         ]);
 
         $canonicalSlugs = ['beranda', 'profil', 'sambutan', 'sejarah', 'visi-misi', 'kontak', 'kebijakan-privasi', 'sarana-prasarana'];

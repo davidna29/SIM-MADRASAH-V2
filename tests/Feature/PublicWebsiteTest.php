@@ -359,4 +359,39 @@ class PublicWebsiteTest extends TestCase
             ->assertSee('Kepala Madrasah')
             ->assertSee('Assalamu&#039;alaikum', false);
     }
+
+    public function test_homepage_exposes_school_structured_data_and_seo_meta(): void
+    {
+        Setting::set('madrasah_name', "Madrasah Ibtidaiyah Nahdlatul 'Ulama Palangka Raya");
+        Setting::set('madrasah_nsm', '111262710006');
+        Setting::set('madrasah_npsn', '60722774');
+        Setting::set('madrasah_alamat', null);
+        Setting::set('madrasah_jalan', 'Jl. Dr. Murjani No. 81');
+        Setting::set('madrasah_kabupaten', 'Kota Palangka Raya');
+        Setting::set('madrasah_provinsi', 'Kalimantan Tengah');
+
+        $this->get(route('publik.beranda'))
+            ->assertOk()
+            ->assertSee('application/ld+json', false)
+            ->assertSee('"School","EducationalOrganization"', false)
+            ->assertSee('"propertyID":"NSM"', false)
+            ->assertSee('"value":"60722774"', false)
+            ->assertSee('max-image-preview:large', false)
+            ->assertSee('og:site_name', false);
+    }
+
+    public function test_paginated_canonical_includes_page_number(): void
+    {
+        $this->get(route('publik.berita.index').'?page=2')
+            ->assertOk()
+            ->assertSee('?page=2', false);
+    }
+
+    public function test_robots_file_declares_sitemap(): void
+    {
+        $robots = file_get_contents(public_path('robots.txt'));
+
+        $this->assertStringContainsString('Sitemap: https://misnupalangkaraya.sch.id/sitemap.xml', $robots);
+        $this->assertStringContainsString('Disallow: /dashboard', $robots);
+    }
 }

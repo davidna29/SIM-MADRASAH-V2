@@ -6,6 +6,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
     <title>{{ $title ? $title.' · ' : '' }}{{ $siteName ?: config('app.name', 'SIM Madrasah') }}</title>
     @if ($description)
         <meta name="description" content="{{ $description }}">
@@ -13,16 +14,21 @@
     @endif
     <meta property="og:title" content="{{ $title ?? $siteName ?? config('app.name', 'SIM Madrasah') }}">
     <meta property="og:type" content="website">
+    <meta property="og:site_name" content="{{ $siteName ?? config('app.name', 'SIM Madrasah') }}">
+    <meta property="og:locale" content="id_ID">
     @if ($canonical)
         <link rel="canonical" href="{{ $canonical }}">
         <meta property="og:url" content="{{ $canonical }}">
     @endif
     @if ($image)
         <meta property="og:image" content="{{ $image }}">
+        <meta property="og:image:alt" content="{{ $siteName ?? config('app.name') }}">
+        <meta name="twitter:image" content="{{ $image }}">
         <meta name="twitter:card" content="summary_large_image">
     @else
         <meta name="twitter:card" content="summary">
     @endif
+    {{ $head ?? '' }}
     @if (file_exists(public_path('storage/settings/favicon.png')))
         <link rel="icon" type="image/png" href="{{ asset('storage/settings/favicon.png') }}">
     @endif
