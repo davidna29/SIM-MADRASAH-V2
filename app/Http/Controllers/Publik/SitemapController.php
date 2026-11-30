@@ -7,16 +7,19 @@ use App\Models\Article;
 use App\Models\MediaAlbum;
 use App\Models\PublicPage;
 use Illuminate\Http\Response;
+use Illuminate\Support\Carbon;
 
 class SitemapController extends Controller
 {
     public function index(): Response
     {
-        $contentLastmod = collect([
-            PublicPage::max('updated_at'),
-            Article::max('updated_at'),
-            MediaAlbum::max('updated_at'),
-        ])->filter()->max() ?? now();
+        $contentLastmod = Carbon::parse(
+            collect([
+                PublicPage::max('updated_at'),
+                Article::max('updated_at'),
+                MediaAlbum::max('updated_at'),
+            ])->filter()->max() ?? now()
+        );
 
         $urls = collect([
             ['loc' => route('publik.beranda'), 'lastmod' => $contentLastmod->toAtomString()],
