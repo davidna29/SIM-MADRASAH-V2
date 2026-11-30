@@ -154,6 +154,27 @@
                     @if ($siteSettings->get('madrasah_tagline'))
                         <p class="mt-2 hidden max-w-md text-sm leading-relaxed text-ink-faint sm:block">{{ $siteSettings->get('madrasah_tagline') }}</p>
                     @endif
+
+                    @php
+                        $socialLinks = array_values(array_filter([
+                            ['label' => 'Facebook', 'icon' => 'facebook', 'url' => $siteSettings->get('madrasah_facebook')],
+                            ['label' => 'TikTok', 'icon' => 'tiktok', 'url' => $siteSettings->get('madrasah_tiktok')],
+                            ['label' => 'Instagram', 'icon' => 'instagram', 'url' => $siteSettings->get('madrasah_instagram')],
+                            ['label' => 'YouTube', 'icon' => 'youtube', 'url' => $siteSettings->get('madrasah_youtube')],
+                        ], fn (array $link) => filled($link['url'])));
+                    @endphp
+
+                    @if ($socialLinks !== [])
+                        <div class="mt-4 flex flex-wrap items-center gap-2" role="group" aria-label="Media sosial resmi">
+                            @foreach ($socialLinks as $link)
+                                <a href="{{ $link['url'] }}" target="_blank" rel="noopener noreferrer" data-social-icon
+                                    aria-label="{{ $link['label'] }} madrasah" title="{{ $link['label'] }} madrasah"
+                                    class="inline-flex size-9 items-center justify-center rounded-full bg-white text-primary-strong shadow-sheet ring-2 ring-amber-200/80 transition duration-200 hover:-translate-y-0.5 hover:text-primary hover:ring-amber-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary sm:size-10">
+                                    <x-dynamic-component :component="'svg-'.$link['icon']" class="size-[18px]" aria-hidden="true" />
+                                </a>
+                            @endforeach
+                        </div>
+                    @endif
                 </div>
 
                 <div>

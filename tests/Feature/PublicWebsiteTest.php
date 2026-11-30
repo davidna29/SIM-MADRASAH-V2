@@ -164,6 +164,25 @@ class PublicWebsiteTest extends TestCase
             ->assertSee('hidden sm:inline', false);
     }
 
+    public function test_footer_shows_only_configured_social_links(): void
+    {
+        Setting::set('madrasah_facebook', 'https://facebook.com/misnupalangkaraya');
+        Setting::set('madrasah_instagram', 'https://instagram.com/misnupalangkaraya');
+        Setting::set('madrasah_youtube', '');
+        Setting::set('madrasah_tiktok', '');
+
+        $response = $this->get(route('publik.beranda'))->assertOk();
+
+        $response->assertSee('https://facebook.com/misnupalangkaraya', false)
+            ->assertSee('https://instagram.com/misnupalangkaraya', false)
+            ->assertSee('aria-label="Facebook madrasah"', false)
+            ->assertSee('aria-label="Instagram madrasah"', false)
+            ->assertDontSee('aria-label="YouTube madrasah"', false)
+            ->assertDontSee('aria-label="TikTok madrasah"', false);
+
+        $this->assertSame(2, substr_count($response->getContent(), 'data-social-icon'));
+    }
+
     public function test_public_pages_expose_motion_hooks(): void
     {
         $article = Article::create([

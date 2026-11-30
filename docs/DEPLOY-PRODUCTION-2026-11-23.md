@@ -475,3 +475,14 @@ php artisan misnu:import-slider --processed=/path/ke/folder-teroptimasi
 - Slider hero kembali memakai transisi masuk/keluar + drift; `pointer-events-none` pada lapisan slide menjaga tombol/dot tetap bisa diklik.
 - Deploy: commit `303e0c3` (motion) bersama `5fabe4f` (scope API `cms:publish`) dan `a279dc7` (viewer foto berita) yang sebelumnya belum masuk production.
 - Verifikasi production: HTML memuat hook motion; CSS `app-Dkjzc3WH.css` & JS `app-BOw5QZoZ.js` = 200; `page-fade`, `hero-copy-in`, `hero-drift` aktif; reveal berubah `is-inview` saat scroll; tidak ada error console. 559 test lulus.
+
+
+---
+
+## 18. Legalitas Madrasah Untuk Verifikasi — 30 November 2026
+
+- Menambahkan lima dokumen ke `/profil`: Sertifikat Akreditasi 2024–2029, Piagam NSM, Surat Izin Operasional, SK Pendirian, Akta Notaris & SK Kemenkumham Yayasan.
+- PDF disimpan **privat** di `storage/app/private/legalitas/` (maks 10 MB); unduhan lewat route auth `legalitas.unduh` (guest diarahkan ke login). Salinan publik lama di `storage/app/public/settings/legalitas/` dihapus (404).
+- Metadata ditampilkan di `/profil`: NPSN 60722774, NSM 111262710006, Yayasan Al-Ma'arif NU Kalteng, Akta No. 45/30-08-2016, SK Kemenkumham AHU-0035440.AH.01.04.Tahun 2016 (05-09-2016), Piagam NSM 179/Kw.15.2/2-e/PP.00.4/04/2018 (09-04-2018), IJOP 398/Kw.15.2/2-e/PP.00.4/04/2018 (09-04-2018), Akreditasi A PA.00183/62/2024 (s.d. 31-12-2029), alamat Kel. Langkai.
+- Email verifikasi diganti `misnu381@gmail.com`; ringkasan Inggris “Institutional verification” ditambahkan untuk verifikator.
+- Production: 5 PDF terunggah, halaman `/profil` 200, guest download 302→login, user login download 200 `application/pdf`, URL publik lama 404. Repo bersih commit `54382b1`; **563 test lulus**.

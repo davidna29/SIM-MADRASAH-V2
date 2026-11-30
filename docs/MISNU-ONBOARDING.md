@@ -8,15 +8,14 @@ Log kronologis penerapan data madrasah ke SIM Madrasah V2.
 - `PROFIL MIS NU TAHUN 2026-2027.docx` — identitas, sejarah, visi/misi, sarpras, 152 baris prestasi.
 - `KM MI NU TP. 2026-2027 REVISI2.docx` — kalender, JP mapel, ekstrakurikuler.
 - Gambar `DATA PENDIDIK & TENAGA KEPENDIDIKAN`, `Struktur Organisasi`, `Struktur TUGAS TAMBAHAN` — 31 pegawai, 18 wali kelas, tugas tambahan.
-- `SERTIFIKAT_AKREDITASI_PERPANJANGAN MIS NU 2024-2029.pdf` dan `OneDrive_1_11-23-2026/SK pendirian.pdf` — dokumen legalitas (hanya dilampirkan; isi tidak diparsing).
-- IJOP — belum tersedia, ditampilkan “Menyusul”.
+- Dokumen legalitas: akreditasi 2024–2029, SK Pendirian, Piagam NSM, Surat Izin Operasional, serta Akta Notaris & SK Kemenkumham Yayasan (scan; nomor/tanggal dibaca manual dari gambar).
 
 ## 2. Keputusan
 
 - Struktur & field pegawai mengikuti gambar; sumber siswa mengikuti xlsx.
 - Data siswa awalnya pilot VI-A/VI-B, lalu diperluas ke **seluruh 521 siswa**.
 - Tidak membuat akun login siswa.
-- Foto galeri dan dokumen legalitas ditampilkan **publik**.
+- Foto galeri tampil publik; **dokumen legalitas dipublikasikan tetapi unduhan wajib login** (sesuai permintaan).
 - Video galeri via API hanya menerima **YouTube** (Facebook/Instagram/TikTok ditolak).
 
 ## 3. Lokal (`sim_madrasah`)
@@ -35,7 +34,7 @@ Log kronologis penerapan data madrasah ke SIM Madrasah V2.
 - Deploy awal lewat sinkronisasi berkas (bukan Git) → repo server dirty.
 - 4 migrasi + seeder master + purge demo + 57 siswa pilot + galeri.
 - Rekonsiliasi Git (Opsi A): commit & push lokal, lalu `git fetch` + `git reset --hard origin/main` + `git clean -fd public/build`; build aset ikut di-commit.
-- Setelah reset (commit `3fa7d40`): **521 siswa + 941 wali** production, PDF akreditasi & SK pendirian terunggah dan tampil di `/profil` (IJOP “Menyusul”). Repo server bersih.
+- Production: **521 siswa + 941 wali**, lima PDF legalitas privat, metadata nomor/tanggal tampil di `/profil`, email verifikasi `misnu381@gmail.com`, alamat resmi `Kel. Langkai`. Repo server bersih.
 
 ## 5. Perintah penting
 
@@ -50,7 +49,7 @@ Production memakai `--file=/home/u549935065/misnu-data/database-siswa-emis-2026-
 
 ## 6. Sisa pekerjaan
 
-- IJOP: unggah saat berkas diterima.
+- Dokumen legalitas: sudah lengkap; akses unduh memerlukan login.
 - Nomor/tanggal SK pendirian di field teks: cukup lampiran PDF untuk saat ini.
 - 58 artikel production masih `draft`; gunakan “Setujui terpilih” (bulk; draft otomatis diajukan lalu disetujui).
 - Jadwal pelajaran & penugasan mengajar 2026/2027 belum disusun.
