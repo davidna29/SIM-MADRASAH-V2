@@ -464,3 +464,14 @@ php artisan misnu:import-slider --processed=/path/ke/folder-teroptimasi
 ```
 - Production: 31 foto pegawai, 20 item sorotan, 2 setting hero; halaman `/`, `/profil/guru`, `/profil/struktur-organisasi` dan seluruh gambar diuji **200**.
 - Commit `c6b8e52`; test 552 lulus; repo server bersih.
+
+
+---
+
+## 17. Motion Publik — 30 November 2026
+
+- Menambahkan lapisan gerak publik **“Mading hidup”**: `data-page-enter` (page fade), `data-hero-enter` (teks hero settle bertahap), `data-reveal`/`data-reveal-group` (IntersectionObserver, stagger, tilt, photo clip, pin pop), hover lift, dan hero spotlight crossfade 700 ms + drift 8 s.
+- `initPublicMotion()` di `resources/js/app.js`; kelas/keyframes di `resources/css/app.css`; otomatis dimatikan untuk `prefers-reduced-motion`; konten above-the-fold tidak disembunyikan; tanpa JS konten tetap tampil.
+- Slider hero kembali memakai transisi masuk/keluar + drift; `pointer-events-none` pada lapisan slide menjaga tombol/dot tetap bisa diklik.
+- Deploy: commit `303e0c3` (motion) bersama `5fabe4f` (scope API `cms:publish`) dan `a279dc7` (viewer foto berita) yang sebelumnya belum masuk production.
+- Verifikasi production: HTML memuat hook motion; CSS `app-Dkjzc3WH.css` & JS `app-BOw5QZoZ.js` = 200; `page-fade`, `hero-copy-in`, `hero-drift` aktif; reveal berubah `is-inview` saat scroll; tidak ada error console. 559 test lulus.

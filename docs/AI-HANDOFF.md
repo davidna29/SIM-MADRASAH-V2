@@ -209,7 +209,7 @@ Disiplin (PRD Bagian 16): **frontend → persetujuan pengguna → backend → te
 ## 7. Artefak
 
 - `PRODUCT.md` · `DESIGN.md` (+ `.impeccable/design.json`) · surface briefs di `.impeccable/surfaces/` · screenshots review di `.impeccable/review/`.
-- Git: commit API v1 `96f0054` sudah di-push ke `origin/main` (GitHub `davidna29/SIM-MADRASAH-V2`). **539 test lulus** (23 Nov 2026). **Production `misnupalangkaraya.sch.id` sudah menerima perubahan ini lewat sinkronisasi berkas langsung (belum di-commit/push)** — lihat `docs/DEPLOY-PRODUCTION-2026-11-23.md` §12. Repo server kini dirty; auto-deploy Git berikutnya berisiko menimpa, jadi commit/push menyusul setelah persetujuan.
+- Git: commit API v1 `96f0054` sudah di-push ke `origin/main` (GitHub `davidna29/SIM-MADRASAH-V2`). **559 test lulus** (30 Nov 2026). Production `misnupalangkaraya.sch.id` sudah direkonsiliasi dengan Git (repo server bersih, commit `303e0c3`) — lihat `docs/DEPLOY-PRODUCTION-2026-11-23.md` §13–§17.
 
 ## 8. Deploy Production & Integrasi Hermes (23 Nov 2026)
 
