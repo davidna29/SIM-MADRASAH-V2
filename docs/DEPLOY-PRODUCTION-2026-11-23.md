@@ -486,3 +486,17 @@ php artisan misnu:import-slider --processed=/path/ke/folder-teroptimasi
 - Metadata ditampilkan di `/profil`: NPSN 60722774, NSM 111262710006, Yayasan Al-Ma'arif NU Kalteng, Akta No. 45/30-08-2016, SK Kemenkumham AHU-0035440.AH.01.04.Tahun 2016 (05-09-2016), Piagam NSM 179/Kw.15.2/2-e/PP.00.4/04/2018 (09-04-2018), IJOP 398/Kw.15.2/2-e/PP.00.4/04/2018 (09-04-2018), Akreditasi A PA.00183/62/2024 (s.d. 31-12-2029), alamat Kel. Langkai.
 - Email verifikasi diganti `misnu381@gmail.com`; ringkasan Inggris “Institutional verification” ditambahkan untuk verifikator.
 - Production: 5 PDF terunggah, halaman `/profil` 200, guest download 302→login, user login download 200 `application/pdf`, URL publik lama 404. Repo bersih commit `54382b1`; **563 test lulus**.
+
+
+---
+
+## 19. SEO & Google Search Console — 30 November 2026
+
+- Deploy commit `34bf60b`, `721abec`, `6484388`: robots dengan Sitemap & disallow privat; JSON-LD `School/EducationalOrganization` + `WebSite`; meta robots/OG default; canonical paginasi; `lastmod` sitemap stabil; homepage title/description: **MIS NU Palangka Raya**.
+- HTTP → HTTPS **301** aktif (Hostinger).
+- GSC: properti Domain `misnupalangkaraya.sch.id` diverifikasi dengan DNS TXT untuk akun `aizanvilla@gmail.com` (TXT ditambahkan di Hostinger: `google-site-verification=SH754…`).
+- Submit `https://misnupalangkaraya.sch.id/sitemap.xml`. Pemeriksaan pertama gagal karena sitemap sempat 500 (bug tipe `lastmod`), lalu diperbaiki; Google perlu mengambil ulang sitemap.
+- URL Inspection: homepage **“URL is on Google”**; `/profil` **“URL tidak ada di Google”** dan sudah **request indexing**. `/profil/guru`, `/ppdb`, `/berita` menunggu kuota/berikutnya.
+- Domain lama `misnu.sch.id`: masih parked; percobaan Domain Forwarding 301 di Hostinger gagal (`reset DNS zone manually`). Perlu reset DNS zone domain lama (izin pengguna) lalu forwarding ke domain baru; setelah itu GSC Change of Address.
+- `www` pada domain baru masih diarahkan server ke `/laravel_app/public/`; CNAME `www` sudah dihapus, menunggu propagasi. Canonical tetap non-www.
+- Test: **573 lulus**; production bersih pada commit `6484388`.
