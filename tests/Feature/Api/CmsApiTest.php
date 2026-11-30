@@ -8,6 +8,7 @@ use App\Models\MediaAlbum;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Storage;
+use Spatie\Activitylog\Models\Activity;
 
 class CmsApiTest extends ApiTestCase
 {
@@ -200,9 +201,129 @@ class CmsApiTest extends ApiTestCase
                 'status' => Article::PUBLISH,
             ])
             ->assertStatus(422)
-            ->assertJsonPath('code', 'BUSINESS_RULE_VIOLATION');
+            ->assertJsonPath('code', 'BUSINESS_RULE_VIOLATION')
+            ->assertJsonPath('message', 'Berita hanya dapat dipublikasikan dari status disetujui atau dijadwalkan.');
 
         $this->assertSame(Article::DRAFT, $article->fresh()->status);
+    }
+
+    public function test_cms_publish_scope_publishes_draft_through_review_chain(): void
+    {
+        $this->travelTo(Carbon::parse('2026-03-10 09:30:00'));
+        $kepala = $this->apiUser('kepala_madrasah');
+        $token = $this->bearer($kepala, ['website:read', 'cms:write', 'cms:publish']);
+
+        $this->withHeaders($this->idempotentHeaders('cms-key-chain-create', $this->authHeaders($token)))
+            ->postJson(route('api.v1.cms.berita.store'), [
+                'title' => 'Berita Rantai API',
+                'body' => 'Isi berita rantai.',
+            ])
+            ->assertCreated()
+            ->assertJsonPath('data.status', Article::DRAFT);
+
+        $article = Article::firstOrFail();
+
+        $this->withHeaders($this->idempotentHeaders('cms-key-chain-publish', $this->authHeaders($token)))
+            ->putJson(route('api.v1.cms.berita.update', $article), [
+                'title' => 'Berita Rantai API',
+                'body' => 'Isi berita rantai.',
+                'status' => Article::PUBLISH,
+            ])
+            ->assertOk()
+            ->assertJsonPath('data.status', Article::PUBLISH)
+            ->assertJsonPath('data.published_at', now()->toIso8601String());
+
+        $article->refresh();
+        $this->assertSame(Article::PUBLISH, $article->status);
+        $this->assertNotNull($article->published_at);
+        $this->assertSame($kepala->id, $article->reviewer_id);
+
+        $audit = Activity::query()
+            ->where('log_name', 'api')
+            ->where('description', 'api_berita_dipublikasikan_langsung')
+            ->latest('id')
+            ->firstOrFail();
+        $this->assertSame(Article::DRAFT, $audit->properties['status_awal']);
+        $this->assertSame(Article::PUBLISH, $audit->properties['status_akhir']);
+
+        $statusHistory = Activity::query()
+            ->where('subject_type', Article::class)
+            ->where('subject_id', $article->id)
+            ->orderBy('id')
+            ->get()
+            ->map(fn (Activity $log) => $log->attribute_changes['attributes']['status'] ?? null)
+            ->filter()
+            ->values()
+            ->all();
+
+        $this->assertSame([
+            Article::DRAFT,
+            Article::DIAJUKAN,
+            Article::REVIEW,
+            Article::DISETUJUI,
+            Article::PUBLISH,
+        ], $statusHistory);
+    }
+
+    public function test_cms_publish_scope_publishes_approved_article_directly(): void
+    {
+        $superAdmin = $this->apiUser('super_admin');
+        $token = $this->bearer($superAdmin, ['website:read', 'cms:write', 'cms:publish']);
+        $article = $this->publishableArticle(Article::DISETUJUI);
+
+        $this->withHeaders($this->idempotentHeaders('cms-key-approved-publish', $this->authHeaders($token)))
+            ->putJson(route('api.v1.cms.berita.update', $article), [
+                'title' => 'Berita Disetujui API',
+                'body' => 'Isi berita disetujui.',
+                'status' => Article::PUBLISH,
+            ])
+            ->assertOk()
+            ->assertJsonPath('data.status', Article::PUBLISH);
+
+        $article->refresh();
+        $this->assertSame($superAdmin->id, $article->reviewer_id);
+        $this->assertNotNull($article->published_at);
+        $this->assertDatabaseHas('activity_log', [
+            'log_name' => 'api',
+            'description' => 'api_berita_dipublikasikan',
+        ]);
+    }
+
+    public function test_published_article_cannot_be_published_again(): void
+    {
+        $kepala = $this->apiUser('kepala_madrasah');
+        $token = $this->bearer($kepala, ['website:read', 'cms:write', 'cms:publish']);
+        $article = $this->publishableArticle(Article::PUBLISH);
+
+        $this->withHeaders($this->idempotentHeaders('cms-key-publish-again', $this->authHeaders($token)))
+            ->putJson(route('api.v1.cms.berita.update', $article), [
+                'title' => 'Berita Terbit API',
+                'body' => 'Isi berita terbit.',
+                'status' => Article::PUBLISH,
+            ])
+            ->assertStatus(409)
+            ->assertJsonPath('code', 'RECORD_ALREADY_PUBLISHED');
+
+        $this->assertSame(Article::PUBLISH, $article->fresh()->status);
+    }
+
+    public function test_cms_publish_scope_cannot_publish_archived_article(): void
+    {
+        $kepala = $this->apiUser('kepala_madrasah');
+        $token = $this->bearer($kepala, ['website:read', 'cms:write', 'cms:publish']);
+        $article = $this->publishableArticle(Article::ARSIP);
+
+        $this->withHeaders($this->idempotentHeaders('cms-key-publish-archived', $this->authHeaders($token)))
+            ->putJson(route('api.v1.cms.berita.update', $article), [
+                'title' => 'Berita Arsip API',
+                'body' => 'Isi berita arsip.',
+                'status' => Article::PUBLISH,
+            ])
+            ->assertStatus(422)
+            ->assertJsonPath('code', 'BUSINESS_RULE_VIOLATION')
+            ->assertJsonPath('message', 'Berita hanya dapat dipublikasikan dari status disetujui atau dijadwalkan.');
+
+        $this->assertSame(Article::ARSIP, $article->fresh()->status);
     }
 
     public function test_agenda_update_is_limited_to_archive_records(): void

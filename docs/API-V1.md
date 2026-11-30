@@ -26,6 +26,7 @@ Referensi kontrak API untuk asisten/web client. Implementasi ada di `routes/api.
 
 - `login` menerima username atau email.
 - `scopes` opsional; jika dikirim harus subset dari scope role. Default semua scope role.
+- `cms:publish` hanya tersedia untuk `super_admin` dan `kepala_madrasah`; role lain yang meminta scope ini ditolak `403 SCOPE_NOT_ALLOWED`. Token lama harus **login ulang** agar mendapat scope baru.
 - Akun dengan `is_active=false` ditolak `403 ACCOUNT_INACTIVE`.
 - Akun `must_change_password=true` ditolak `403 PASSWORD_CHANGE_REQUIRED`.
 - Role `orang_tua` dan `siswa` ditolak `403 ROLE_NOT_ALLOWED`.
@@ -65,18 +66,20 @@ Idempotency-Key: 550e8400-e29b-41d4-a716-446655440000
 
 ## Scope per role
 
-| Role | website:read | cms:write | akademik:write | keuangan:write |
-|---|---:|---:|---:|---:|
-| super_admin | ya | ya | ya | ya |
-| kepala_madrasah | ya | ya | ya | – |
-| wakamad_humas, editor_berita | ya | ya | – | – |
-| tata_usaha | ya | ya | – | ya |
-| wakamad_kurikulum, wakamad_kesiswaan, wali_kelas | ya | – | ya | – |
-| guru | ya | ya* | ya | – |
-| bendahara | ya | – | – | ya |
-| guru_bk, pustakawan | ya | – | – | – |
+| Role | website:read | cms:write | cms:publish | akademik:write | keuangan:write |
+|---|---:|---:|---:|---:|---:|
+| super_admin | ya | ya | ya | ya | ya |
+| kepala_madrasah | ya | ya | ya | ya | – |
+| wakamad_humas, editor_berita | ya | ya | – | – | – |
+| tata_usaha | ya | ya | – | – | ya |
+| wakamad_kurikulum, wakamad_kesiswaan, wali_kelas | ya | – | – | ya | – |
+| guru | ya | ya* | – | ya | – |
+| bendahara | ya | – | – | – | ya |
+| guru_bk, pustakawan | ya | – | – | – | – |
 
 `*` Guru hanya dapat membuat/mengubah berita draft; Policy tetap menolak agenda/galeri untuk guru.
+
+`cms:publish` membuka jalur penerbitan bertoken dari `draft`/`revisi`/`diajukan`/`review` melalui rantai transisi resmi (`diajukan → review → disetujui → publish`). Tanpa scope ini, penerbitan dari status tersebut tetap `422 BUSINESS_RULE_VIOLATION`.
 
 Scope bukan satu-satunya kontrol. Setiap endpoint tetap memeriksa Policy/role dan kepemilikan data.
 
@@ -104,12 +107,12 @@ Catatan privasi:
 - Daftar pegawai tidak memuat NIK, tanggal lahir, alamat, telepon, atau email.
 - Hanya nilai yang sudah tersimpan yang ditampilkan pada `/nilai`.
 
-## Endpoint tulis — CMS (`cms:write`)
+## Endpoint tulis — CMS (`cms:write`, publikasi butuh `cms:publish`)
 
 | Method | Path | Perilaku |
 |---|---|---|
 | POST | `/cms/berita` | Selalu membuat `status=draft`; slug unik; upload `featured_image` |
-| PUT | `/cms/berita/{article}` | Draft/revisi untuk edit; kirim `status=publish` untuk menerbitkan (hanya dari `disetujui`/`dijadwalkan`); `published_at` opsional (≤ now, default now); berita publish → 409 |
+| PUT | `/cms/berita/{article}` | Draft/revisi untuk edit; kirim `status=publish` untuk menerbitkan. Dari `disetujui`/`dijadwalkan` langsung; dari `draft`/`revisi`/`diajukan`/`review` hanya dengan `cms:publish` (rantai transisi resmi). `published_at` opsional (≤ now, default now); berita publish → 409 |
 | POST | `/cms/agenda` | Selalu `status=arsip`; publikasi lewat web |
 | PUT | `/cms/agenda/{agenda}` | Hanya agenda arsip; status diprohibisi |
 | POST | `/cms/galeri` | Selalu `status=privat`; upload `cover_image` |
@@ -154,6 +157,26 @@ Contoh publikasi berita dengan tanggal terbit manual (maks. sekarang):
   "published_at": "2026-03-01T14:15:00+07:00"
 }
 ```
+
+Contoh publish dari draft dalam satu alur (token `super_admin`/`kepala_madrasah` dengan `cms:publish`):
+
+```bash
+# 1) Login dan minta cms:publish
+curl -X POST https://misnupalangkaraya.sch.id/api/v1/login \
+  -H "Accept: application/json" \
+  -H "Content-Type: application/json" \
+  -d '{"login":"kepala.madrasah","password":"...","device_name":"asisten","scopes":["website:read","cms:write","cms:publish"]}'
+
+# 2) Terbitkan draft; server menjalankan draft → diajukan → review → disetujui → publish
+curl -X PUT https://misnupalangkaraya.sch.id/api/v1/cms/berita/123 \
+  -H "Authorization: Bearer $TOKEN" \
+  -H "Accept: application/json" \
+  -H "Content-Type: application/json" \
+  -H "Idempotency-Key: berita-publish-001" \
+  -d '{"title":"Kegiatan MPLS","body":"Isi berita...","status":"publish"}'
+```
+
+`title` dan `body` tetap wajib pada `PUT` (kontrak update saat ini). Audit jalur rantai: `api_berita_dipublikasikan_langsung` dengan `status_awal`/`status_akhir`; publish langsung dari `disetujui`/`dijadwalkan` tetap `api_berita_dipublikasikan`.
 
 Contoh berita:
 
@@ -309,7 +332,7 @@ Kode error utama:
 Semua write sukses dicatat ke `activity_log`:
 
 - `log_name`: `api`
-- `description`: `api_login`, `api_logout`, `api_kehadiran_disimpan`, `api_nilai_disimpan`, `api_spp_dibayar`, `api_berita_dibuat`, dan seterusnya.
+- `description`: `api_login`, `api_logout`, `api_kehadiran_disimpan`, `api_nilai_disimpan`, `api_spp_dibayar`, `api_berita_dibuat`, `api_berita_dipublikasikan_langsung`, dan seterusnya.
 - `properties`: `request_id`, `token_id`, `token_name`, `scopes`, `ip`, `user_agent`, serta data spesifik aksi.
 
 Retry idempoten dan `dry_run` tidak menambah audit write.

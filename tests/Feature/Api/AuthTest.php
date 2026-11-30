@@ -82,6 +82,37 @@ class AuthTest extends ApiTestCase
         ])->assertForbidden()->assertJsonPath('code', 'SCOPE_NOT_ALLOWED');
     }
 
+    public function test_cms_publish_scope_is_limited_to_super_admin_and_kepala(): void
+    {
+        foreach (['super_admin', 'kepala_madrasah'] as $role) {
+            $username = 'publish.'.$role;
+            $this->apiUser($role, [
+                'username' => $username,
+                'password' => Hash::make('rahasia123'),
+            ]);
+
+            $this->postJson(route('api.v1.login'), [
+                'login' => $username,
+                'password' => 'rahasia123',
+                'device_name' => 'test',
+                'scopes' => ['website:read', 'cms:write', 'cms:publish'],
+            ])->assertOk()
+                ->assertJsonPath('data.scopes', ['website:read', 'cms:write', 'cms:publish']);
+        }
+
+        $this->apiUser('editor_berita', [
+            'username' => 'editor.publish',
+            'password' => Hash::make('rahasia123'),
+        ]);
+
+        $this->postJson(route('api.v1.login'), [
+            'login' => 'editor.publish',
+            'password' => 'rahasia123',
+            'device_name' => 'test',
+            'scopes' => ['website:read', 'cms:write', 'cms:publish'],
+        ])->assertForbidden()->assertJsonPath('code', 'SCOPE_NOT_ALLOWED');
+    }
+
     public function test_me_and_logout_revoke_only_current_token(): void
     {
         $user = $this->apiUser('kepala_madrasah');
