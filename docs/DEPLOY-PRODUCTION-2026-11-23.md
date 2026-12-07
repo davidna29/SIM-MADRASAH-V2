@@ -501,3 +501,15 @@ php artisan misnu:import-slider --processed=/path/ke/folder-teroptimasi
 - Domain lama `misnu.sch.id`: masih parked; percobaan Domain Forwarding 301 di Hostinger gagal (`reset DNS zone manually`). Perlu reset DNS zone domain lama (izin pengguna) lalu forwarding ke domain baru; setelah itu GSC Change of Address.
 - `www` pada domain baru masih diarahkan server ke `/laravel_app/public/`; CNAME `www` sudah dihapus, menunggu propagasi. Canonical tetap non-www; jangan tautkan versi `www` sampai alias server diperbaiki.
 - Test: **573 lulus**; production bersih pada commit `fb19280`.
+
+
+---
+
+## 20. Video Sorotan di Landing Page — 7 Desember 2026
+
+- Section **“Video Madrasah”** muncul setelah hero: thumbnail YouTube + tombol putar (click-to-play), iframe `youtube-nocookie.com` baru dimuat setelah diklik, plus tautan “Buka di YouTube” dan “Semua video”.
+- Sumber video: `beranda_video_mode=latest` (video publik terbaru, default) atau `manual` dengan `beranda_video_url` YouTube; judul/caption dapat dioverride via setting.
+- **JSON-LD `VideoObject`** ditambahkan; thumbnail memakai `maxresdefault` dengan fallback `hqdefault`.
+- Admin: **Pengaturan → Video Beranda** (mode, URL, judul, caption, pratinjau).
+- API untuk Hermes: `GET /api/v1/cms/beranda/video` dan `PUT /api/v1/cms/beranda/video` (scope `cms:write`; `Idempotency-Key` opsional untuk PUT); audit `api_beranda_video_diubah`. Dokumentasi di `docs/API-V1.md`.
+- Production menampilkan video terbaru **OSN-P 2026 Bidang IPA Lanjutan**; thumbnail 200; repo bersih commit `3a13734`; **583 test lulus**.
