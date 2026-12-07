@@ -125,6 +125,7 @@ return [
                 'roles' => ['super_admin', 'wakamad_kesiswaan', 'wali_kelas', 'guru', 'guru_bk', 'kepala_madrasah'],
                 'children' => [
                     ['label' => 'Prestasi', 'route' => 'prestasi.index', 'icon' => 'trophy', 'roles' => ['super_admin', 'wakamad_kesiswaan', 'wali_kelas', 'guru', 'kepala_madrasah']],
+                    ['label' => 'Arsip Prestasi', 'route' => 'arsip-prestasi.index', 'icon' => 'building-library', 'roles' => ['super_admin', 'wakamad_kesiswaan']],
                     ['label' => 'Pelanggaran', 'route' => 'pelanggaran.index', 'icon' => 'shield-exclamation', 'roles' => ['super_admin', 'wakamad_kesiswaan', 'wali_kelas', 'guru_bk', 'kepala_madrasah']],
                 ],
             ],

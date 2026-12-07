@@ -41,6 +41,7 @@ use App\Http\Controllers\Kesiswaan\ExtracurricularController;
 use App\Http\Controllers\Kesiswaan\OffenseController;
 use App\Http\Controllers\Kesiswaan\PortofolioController;
 use App\Http\Controllers\Kesiswaan\PpiController;
+use App\Http\Controllers\Kesiswaan\SchoolAchievementController;
 use App\Http\Controllers\Kesiswaan\TahfidzController;
 use App\Http\Controllers\Keuangan\TuitionController;
 use App\Http\Controllers\Mutasi\AdminMutasiController;
@@ -63,6 +64,7 @@ use App\Http\Controllers\Publik\LegalitasDownloadController;
 use App\Http\Controllers\Publik\OrganisasiController;
 use App\Http\Controllers\Publik\PindahanController;
 use App\Http\Controllers\Publik\PpdbController;
+use App\Http\Controllers\Publik\PrestasiController;
 use App\Http\Controllers\Publik\SarprasController;
 use App\Http\Controllers\Publik\SitemapController;
 use App\Http\Controllers\Publik\VideoController;
@@ -76,6 +78,7 @@ Route::get('/', [BerandaController::class, 'index'])->name('publik.beranda');
 
 // Website publik (tanpa autentikasi)
 Route::get('/profil', [HalamanController::class, 'profil'])->name('publik.profil');
+Route::get('/prestasi', [PrestasiController::class, 'index'])->name('publik.prestasi');
 Route::get('/profil/sambutan', [HalamanController::class, 'sambutan'])->name('publik.sambutan');
 Route::get('/profil/sejarah', [HalamanController::class, 'sejarah'])->name('publik.sejarah');
 Route::get('/profil/visi-misi', [HalamanController::class, 'visiMisi'])->name('publik.visi-misi');
@@ -494,6 +497,15 @@ Route::middleware('auth')->group(function () {
         Route::delete('/kesiswaan/prestasi/{achievement}', [AchievementController::class, 'destroy'])->name('prestasi.destroy');
         Route::post('/kesiswaan/prestasi/{achievement}/verifikasi', [AchievementController::class, 'verifikasi'])->name('prestasi.verifikasi');
         Route::post('/kesiswaan/prestasi/{achievement}/publikasi', [AchievementController::class, 'publikasi'])->name('prestasi.publikasi');
+
+        Route::middleware('role:super_admin|wakamad_kesiswaan')->prefix('kesiswaan/arsip-prestasi')->name('arsip-prestasi.')->group(function () {
+            Route::get('/', [SchoolAchievementController::class, 'index'])->name('index');
+            Route::get('/tambah', [SchoolAchievementController::class, 'create'])->name('create');
+            Route::post('/', [SchoolAchievementController::class, 'store'])->name('store');
+            Route::get('/{achievement}/edit', [SchoolAchievementController::class, 'edit'])->name('edit');
+            Route::put('/{achievement}', [SchoolAchievementController::class, 'update'])->name('update');
+            Route::delete('/{achievement}', [SchoolAchievementController::class, 'destroy'])->name('destroy');
+        });
 
         Route::get('/kesiswaan/pelanggaran', [OffenseController::class, 'index'])->name('pelanggaran.index');
         Route::get('/kesiswaan/pelanggaran/tambah', [OffenseController::class, 'create'])->name('pelanggaran.create');

@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Models\Article;
 use App\Models\MediaAlbum;
 use App\Models\PublicPage;
+use App\Models\SchoolAchievement;
 use Illuminate\Http\Response;
 use Illuminate\Support\Carbon;
 
@@ -18,6 +19,7 @@ class SitemapController extends Controller
                 PublicPage::max('updated_at'),
                 Article::max('updated_at'),
                 MediaAlbum::max('updated_at'),
+                SchoolAchievement::max('updated_at'),
             ])->filter()->max() ?? now()
         );
 
@@ -29,6 +31,7 @@ class SitemapController extends Controller
             ['loc' => route('publik.galeri.index'), 'lastmod' => $contentLastmod->toAtomString()],
             ['loc' => route('publik.video'), 'lastmod' => $contentLastmod->toAtomString()],
             ['loc' => route('publik.profil'), 'lastmod' => $contentLastmod->toAtomString()],
+            ['loc' => route('publik.prestasi'), 'lastmod' => $contentLastmod->toAtomString()],
             ['loc' => route('publik.sambutan'), 'lastmod' => $contentLastmod->toAtomString()],
             ['loc' => route('publik.sejarah'), 'lastmod' => $contentLastmod->toAtomString()],
             ['loc' => route('publik.visi-misi'), 'lastmod' => $contentLastmod->toAtomString()],
