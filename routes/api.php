@@ -9,6 +9,7 @@ use App\Http\Controllers\Api\V1\EmployeeController;
 use App\Http\Controllers\Api\V1\GalleryController;
 use App\Http\Controllers\Api\V1\HomeVideoController;
 use App\Http\Controllers\Api\V1\ScheduleController;
+use App\Http\Controllers\Api\V1\SchoolAchievementController as SchoolAchievementApiController;
 use App\Http\Controllers\Api\V1\ScoreController;
 use App\Http\Controllers\Api\V1\StudentController;
 use App\Http\Controllers\Api\V1\TuitionController;
@@ -58,6 +59,19 @@ Route::prefix('v1')
                     ->middleware('idempotency:optional')
                     ->name('agenda.update');
 
+                Route::get('prestasi', [SchoolAchievementApiController::class, 'index'])->name('prestasi.index');
+                Route::post('prestasi', [SchoolAchievementApiController::class, 'store'])
+                    ->middleware('idempotency')
+                    ->name('prestasi.store');
+                Route::post('prestasi/bulk', [SchoolAchievementApiController::class, 'bulk'])
+                    ->middleware('idempotency')
+                    ->name('prestasi.bulk');
+                Route::put('prestasi/{achievement}', [SchoolAchievementApiController::class, 'update'])
+                    ->middleware('idempotency:optional')
+                    ->name('prestasi.update');
+                Route::delete('prestasi/{achievement}', [SchoolAchievementApiController::class, 'destroy'])
+                    ->middleware('idempotency:optional')
+                    ->name('prestasi.destroy');
                 Route::get('beranda/video', [HomeVideoController::class, 'show'])->name('beranda.video.show');
                 Route::put('beranda/video', [HomeVideoController::class, 'update'])
                     ->middleware('idempotency:optional')

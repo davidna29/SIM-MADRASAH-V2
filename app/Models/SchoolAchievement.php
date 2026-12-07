@@ -91,6 +91,33 @@ class SchoolAchievement extends Model
             : (self::LEVELS[$this->level] ?? ucfirst((string) $this->level));
     }
 
+    public static function inferRankGroup(?string $rank): ?string
+    {
+        if (! $rank) {
+            return null;
+        }
+
+        $text = mb_strtolower($rank);
+
+        if (str_contains($text, 'harapan')) {
+            return 'harapan';
+        }
+
+        if (str_contains($text, 'medali') || str_contains($text, 'emas') || str_contains($text, 'perak') || str_contains($text, 'perunggu')) {
+            return 'medali';
+        }
+
+        foreach (['juara_1' => ['juara i', 'juara 1'], 'juara_2' => ['juara ii', 'juara 2'], 'juara_3' => ['juara iii', 'juara 3']] as $group => $needles) {
+            foreach ($needles as $needle) {
+                if (str_contains($text, $needle)) {
+                    return $group;
+                }
+            }
+        }
+
+        return 'lainnya';
+    }
+
     public function badgeVariant(): string
     {
         return match ($this->rank_group) {

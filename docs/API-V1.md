@@ -115,6 +115,11 @@ Catatan privasi:
 | PUT | `/cms/berita/{article}` | Draft/revisi untuk edit; kirim `status=publish` untuk menerbitkan. Dari `disetujui`/`dijadwalkan` langsung; dari `draft`/`revisi`/`diajukan`/`review` hanya dengan `cms:publish` (rantai transisi resmi). `published_at` opsional (≤ now, default now); berita publish → 409 |
 | POST | `/cms/agenda` | Selalu `status=arsip`; publikasi lewat web |
 | PUT | `/cms/agenda/{agenda}` | Hanya agenda arsip; status diprohibisi |
+| GET | `/cms/prestasi` | Daftar arsip prestasi (`tahun`, `kategori`, `tingkat`, `peserta`, `featured`, `q`, `per_page`) |
+| POST | `/cms/prestasi` | Tambah prestasi arsip; `Idempotency-Key` wajib; audit `api_prestasi_arsip_ditambah` |
+| POST | `/cms/prestasi/bulk` | Tambah/ubah hingga 200 prestasi sekaligus; audit `api_prestasi_arsip_bulk` |
+| PUT | `/cms/prestasi/{achievement}` | Ubah prestasi arsip; audit `api_prestasi_arsip_diubah` |
+| DELETE | `/cms/prestasi/{achievement}` | Hapus prestasi arsip; audit `api_prestasi_arsip_dihapus` |
 | GET | `/cms/beranda/video` | Baca setting video beranda + video yang aktif |
 | PUT | `/cms/beranda/video` | Atur video landing page: mode `latest` (video publik terbaru) atau `manual` + `video_url` YouTube. Audit `api_beranda_video_diubah` |
 | POST | `/cms/galeri` | Selalu `status=privat`; upload `cover_image` |
@@ -123,6 +128,26 @@ Catatan privasi:
 | PUT | `/cms/galeri/{album}` | Hanya album privat; status diprohibisi |
 
 API tidak menyediakan DELETE item/album. Publikasi berita dilakukan lewat `PUT /cms/berita/{article}` dengan `status=publish`; persetujuan media/agenda tetap lewat web.
+
+Contoh tambah prestasi arsip:
+
+```json
+{
+  "year": 2024,
+  "activity": "Olimpiade Bidang IPA",
+  "participant_name": "Nama Siswa",
+  "participant_type": "siswa",
+  "category": "akademik",
+  "level": "nasional",
+  "level_raw": "Nasional",
+  "rank": "Medali Emas",
+  "organizer": "KTON",
+  "is_featured": true,
+  "is_published": true
+}
+```
+
+`rank_group` boleh dikosongkan — server mengisinya otomatis dari `rank`. Bulk memakai bentuk `{ "items": [ ... ] }`.
 
 Contoh mengatur video beranda lewat Hermes (manual):
 
