@@ -31,6 +31,7 @@ class SitemapController extends Controller
             ['loc' => route('publik.galeri.index'), 'lastmod' => $contentLastmod->toAtomString()],
             ['loc' => route('publik.video'), 'lastmod' => $contentLastmod->toAtomString()],
             ['loc' => route('publik.profil'), 'lastmod' => $contentLastmod->toAtomString()],
+            ['loc' => route('publik.kehidupan'), 'lastmod' => $contentLastmod->toAtomString()],
             ['loc' => route('publik.prestasi'), 'lastmod' => $contentLastmod->toAtomString()],
             ['loc' => route('publik.sambutan'), 'lastmod' => $contentLastmod->toAtomString()],
             ['loc' => route('publik.sejarah'), 'lastmod' => $contentLastmod->toAtomString()],

@@ -60,6 +60,7 @@ use App\Http\Controllers\Publik\BeritaController as PublikBeritaController;
 use App\Http\Controllers\Publik\GaleriController as PublikGaleriController;
 use App\Http\Controllers\Publik\HalamanController;
 use App\Http\Controllers\Publik\KalenderController as PublikKalenderController;
+use App\Http\Controllers\Publik\KehidupanController;
 use App\Http\Controllers\Publik\LegalitasDownloadController;
 use App\Http\Controllers\Publik\OrganisasiController;
 use App\Http\Controllers\Publik\PindahanController;
@@ -68,6 +69,7 @@ use App\Http\Controllers\Publik\PrestasiController;
 use App\Http\Controllers\Publik\SarprasController;
 use App\Http\Controllers\Publik\SitemapController;
 use App\Http\Controllers\Publik\VideoController;
+use App\Http\Controllers\Publikasi\HeadmasterController;
 use App\Http\Controllers\Sarpras\InventoryController;
 use App\Http\Controllers\Sarpras\RoomController;
 use App\Http\Controllers\Siswa\PortalController as SiswaPortalController;
@@ -82,6 +84,7 @@ Route::get('/prestasi', [PrestasiController::class, 'index'])->name('publik.pres
 Route::get('/profil/sambutan', [HalamanController::class, 'sambutan'])->name('publik.sambutan');
 Route::get('/profil/sejarah', [HalamanController::class, 'sejarah'])->name('publik.sejarah');
 Route::get('/profil/visi-misi', [HalamanController::class, 'visiMisi'])->name('publik.visi-misi');
+Route::get('/profil/kehidupan', [KehidupanController::class, 'index'])->name('publik.kehidupan');
 Route::get('/profil/struktur-organisasi', [OrganisasiController::class, 'struktur'])->name('publik.struktur');
 Route::get('/profil/guru', [OrganisasiController::class, 'guru'])->name('publik.guru');
 Route::get('/profil/sarana-prasarana', [SarprasController::class, 'index'])->name('publik.sarpras');
@@ -444,6 +447,15 @@ Route::middleware('auth')->group(function () {
             Route::get('/halaman/{publicPage}/edit', [PublicPageController::class, 'edit'])->name('halaman.edit');
             Route::put('/halaman/{publicPage}', [PublicPageController::class, 'update'])->name('halaman.update');
             Route::delete('/halaman/{publicPage}', [PublicPageController::class, 'destroy'])->name('halaman.destroy');
+
+            Route::middleware('role:super_admin|wakamad_humas')->prefix('kepala-madrasah')->name('headmaster.')->group(function () {
+                Route::get('/', [HeadmasterController::class, 'index'])->name('index');
+                Route::get('/tambah', [HeadmasterController::class, 'create'])->name('create');
+                Route::post('/', [HeadmasterController::class, 'store'])->name('store');
+                Route::get('/{headmaster}/edit', [HeadmasterController::class, 'edit'])->name('edit');
+                Route::put('/{headmaster}', [HeadmasterController::class, 'update'])->name('update');
+                Route::delete('/{headmaster}', [HeadmasterController::class, 'destroy'])->name('destroy');
+            });
         });
 
         Route::get('/berita', [ArticleController::class, 'index'])->name('berita.index');

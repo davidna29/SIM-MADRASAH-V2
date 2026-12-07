@@ -14,6 +14,15 @@
             <div class="mt-6 max-w-[70ch] whitespace-pre-line text-sm leading-7 text-ink">{{ $page->body }}</div>
         @endif
 
+        <div class="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-4">
+            @foreach ([['5.000 m²', 'Luas tanah'], ['1.025 m²', 'Luas bangunan'], ['22', 'Ruang'], ['41', 'Item inventaris']] as [$value, $label])
+                <div class="rounded-sheet bg-sheet px-4 py-4 shadow-sheet ring-1 ring-inset ring-rule/60">
+                    <p class="font-mono text-xl font-extrabold tabular text-ink">{{ $value }}</p>
+                    <p class="mt-1 text-[10px] font-bold uppercase tracking-[0.08em] text-ink-faint">{{ $label }}</p>
+                </div>
+            @endforeach
+        </div>
+
         @if ($rooms->isNotEmpty())
             <ul class="mt-9 grid grid-cols-1 gap-0 sm:grid-cols-2 sm:gap-x-8 lg:grid-cols-3" data-reveal-group="up">
                 @foreach ($rooms as $room)

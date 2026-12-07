@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Publik;
 
 use App\Http\Controllers\Controller;
+use App\Models\Headmaster;
 use App\Models\PublicPage;
 use App\Models\Setting;
 use Illuminate\Support\Carbon;
@@ -75,6 +76,9 @@ class HalamanController extends Controller
             'legalDocuments' => $slug === 'profil' ? $this->legalDocuments() : [],
             'legalMetadata' => $slug === 'profil' ? $this->legalMetadata() : [],
             'legalEmail' => Setting::get('madrasah_email'),
+            'headmasters' => $slug === 'sejarah'
+                ? Headmaster::published()->orderBy('period_start')->orderBy('sort_order')->get()
+                : collect(),
         ]);
     }
 

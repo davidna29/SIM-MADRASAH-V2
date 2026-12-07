@@ -554,3 +554,15 @@ php artisan misnu:import-slider --processed=/path/ke/folder-teroptimasi
 - `README.md` diperbarui: production URL, test, modul, tautan dokumentasi.
 - `AI-HANDOFF.md`: snapshot bertanggal, angka test diperbarui (594), bagian “Langkah Berikutnya” dan artefak dirapikan.
 - Database & kode tidak berubah pada pekerjaan dokumentasi ini.
+
+
+---
+
+## 24. Timeline Kepala Madrasah & Kehidupan Madrasah — 7 Desember 2026
+
+- Tabel `headmasters` (14 entri 1973–sekarang) + foto diekstrak dari `PROFIL MIS NU 2026-2027.docx` memakai `misnu:import-kepala-madrasah`.
+- `/profil/sejarah`: timeline tiga era (Yayasan Ma’arif, Kemenag, Yayasan Al-Ma’arif), filter era, modal detail, badge kepala saat ini, JSON-LD `ItemList`.
+- Admin **Publikasi → Kepala Madrasah** (super_admin/wakamad_humas): CRUD, foto, periode, era, deskripsi, publikasi.
+- Halaman baru **`/profil/kehidupan`**: Kurikulum Berbasis Cinta, program unggulan, pembiasaan 6T/9K, ekstrakurikuler, tata tertib ringkas, sarpras (5.000 m²/1.025 m²/22 ruang/41 item), beasiswa, komite, alumni 2022–2024.
+- Navigasi Profil & footer; sitemap.
+- Production: migrasi + impor 14 kepala madrasah dari docx, foto tersimpan di `storage/public/kepala-madrasah/`; commit terbaru; **599 test lulus**.

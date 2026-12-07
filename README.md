@@ -58,7 +58,7 @@ Test memakai database terpisah `sim_madrasah_test` (lihat `phpunit.xml`).
 - **Kepegawaian:** kehadiran pegawai, penugasan, TMT, foto, unit/jabatan.
 - **Sarpras & perpustakaan:** ruangan/lab, inventaris, katalog & peminjaman.
 - **PPI/Tahfidz & Ujian PPI:** materi, matriks nilai, munaqasah kelas VI.
-- **Website publik:** beranda (hero slider & video), profil, sambutan, sejarah, visi-misi, struktur, guru, sarpras, berita, agenda, kalender, galeri, prestasi, kontak, PPDB/pindahan, legalitas privat.
+- **Website publik:** beranda (hero slider & video), profil, sambutan, sejarah + timeline kepala madrasah, visi-misi, kehidupan madrasah, struktur, guru, sarpras, berita, agenda, kalender, galeri, prestasi, kontak, PPDB/pindahan, legalitas privat.
 - **CMS & API:** berita/agenda, galeri, video beranda, arsip prestasi, scope `website:read`, `cms:write`, `cms:publish`.
 - **Pemeliharaan:** activity log, pusat laporan, backup/restore, pengaturan, pengguna & role.
 

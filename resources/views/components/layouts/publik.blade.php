@@ -67,6 +67,7 @@
                             <a href="{{ route('publik.sambutan') }}" class="block rounded-control px-3 py-2 text-sm hover:bg-paper">Sambutan Kepala Madrasah</a>
                             <a href="{{ route('publik.sejarah') }}" class="block rounded-control px-3 py-2 text-sm hover:bg-paper">Sejarah</a>
                             <a href="{{ route('publik.visi-misi') }}" class="block rounded-control px-3 py-2 text-sm hover:bg-paper">Visi & Misi</a>
+                            <a href="{{ route('publik.kehidupan') }}" class="block rounded-control px-3 py-2 text-sm hover:bg-paper">Kehidupan Madrasah</a>
                             <a href="{{ route('publik.struktur') }}" class="block rounded-control px-3 py-2 text-sm hover:bg-paper">Struktur Organisasi</a>
                             <a href="{{ route('publik.guru') }}" class="block rounded-control px-3 py-2 text-sm hover:bg-paper">Guru & Tenaga Kependidikan</a>
                             <a href="{{ route('publik.prestasi') }}" class="block rounded-control px-3 py-2 text-sm hover:bg-paper">Prestasi</a>
@@ -115,6 +116,7 @@
                             <a @click="mobileOpen = false" href="{{ route('publik.sambutan') }}" class="rounded-control px-3 py-2 text-sm hover:bg-board-soft/40">Sambutan Kepala Madrasah</a>
                             <a @click="mobileOpen = false" href="{{ route('publik.sejarah') }}" class="rounded-control px-3 py-2 text-sm hover:bg-board-soft/40">Sejarah</a>
                             <a @click="mobileOpen = false" href="{{ route('publik.visi-misi') }}" class="rounded-control px-3 py-2 text-sm hover:bg-board-soft/40">Visi & Misi</a>
+                            <a @click="mobileOpen = false" href="{{ route('publik.kehidupan') }}" class="rounded-control px-3 py-2 text-sm hover:bg-board-soft/40">Kehidupan Madrasah</a>
                             <a @click="mobileOpen = false" href="{{ route('publik.struktur') }}" class="rounded-control px-3 py-2 text-sm hover:bg-board-soft/40">Struktur Organisasi</a>
                             <a @click="mobileOpen = false" href="{{ route('publik.guru') }}" class="rounded-control px-3 py-2 text-sm hover:bg-board-soft/40">Guru & Tenaga Kependidikan</a>
                             <a @click="mobileOpen = false" href="{{ route('publik.prestasi') }}" class="rounded-control px-3 py-2 text-sm hover:bg-board-soft/40">Prestasi</a>
@@ -202,6 +204,7 @@
                         <li><a href="{{ route('publik.agenda.index') }}" class="transition-colors hover:text-primary-strong">Agenda</a></li>
                         <li><a href="{{ route('publik.galeri.index') }}" class="transition-colors hover:text-primary-strong">Galeri</a></li>
                         <li><a href="{{ route('publik.prestasi') }}" class="transition-colors hover:text-primary-strong">Prestasi</a></li>
+                        <li><a href="{{ route('publik.kehidupan') }}" class="transition-colors hover:text-primary-strong">Kehidupan Madrasah</a></li>
                         <li><a href="{{ route('publik.privasi') }}" class="transition-colors hover:text-primary-strong">Kebijakan Privasi</a></li>
                     </ul>
                 </div>

@@ -13,9 +13,9 @@ Dokumen ini adalah titik masuk **ringkas**. Detail panjang ada di `docs/AI-HANDO
 
 - **Production:** `https://misnupalangkaraya.sch.id` — Laravel 13, PHP 8.4, MariaDB, repo server bersih.
 - **Lokal:** `http://sim-madrasah.test` (Herd) — db `sim_madrasah`.
-- **Test:** `php artisan test --compact` — 594 test lulus (1.931 assertion).
-- **Data MIS NU:** 521 siswa, 941 wali, 31 pegawai, 18 rombel, 13 mapel, 16 ruang, 9 ekstrakurikuler, 149 arsip prestasi (1980–2024).
-- **Publik:** beranda + hero slider/video, profil, sambutan, sejarah, visi-misi, struktur, guru, sarpras, berita, agenda, kalender, galeri, video, prestasi, kontak, PPDB/pindahan.
+- **Test:** `php artisan test --compact` — 599 test lulus (2.073 assertion).
+- **Data MIS NU:** 521 siswa, 941 wali, 31 pegawai, 18 rombel, 13 mapel, 16 ruang, 9 ekstrakurikuler, 149 arsip prestasi (1980–2024), 14 kepala madrasah (1973–sekarang).
+- **Publik:** beranda + hero slider/video, profil, sambutan, sejarah + timeline 14 kepala madrasah, visi-misi, kehidupan madrasah, struktur, guru, sarpras, berita, agenda, kalender, galeri, video, prestasi, kontak, PPDB/pindahan.
 - **SEO:** Google Search Console `sc-domain:misnupalangkaraya.sch.id` terverifikasi (akun `aizanvilla@gmail.com`), sitemap 84 URL sukses, homepage terindeks.
 - **Dokumen legalitas:** privat, unduh wajib login; email verifikasi `misnu381@gmail.com`.
 
