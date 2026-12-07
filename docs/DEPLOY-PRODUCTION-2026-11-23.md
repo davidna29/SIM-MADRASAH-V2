@@ -525,3 +525,19 @@ php artisan misnu:import-slider --processed=/path/ke/folder-teroptimasi
 - Halaman publik `/prestasi`: statistik, prestasi sorotan, filter tahun/peserta/kategori/tingkat, pencarian, timeline tahun terbaru di atas, JSON-LD `CollectionPage`/`ItemList`/`Award`.
 - Navigasi **Profil → Prestasi**, footer, sitemap.
 - Production: import 149 entri; `/prestasi` dan filter 200; commit `fd5219d`; **590 test lulus**; repo bersih.
+
+
+---
+
+## 22. API Arsip Prestasi untuk Hermes — 7 Desember 2026
+
+- Endpoint baru (scope `cms:write`):
+  - `GET /api/v1/cms/prestasi` — filter `tahun`, `kategori`, `tingkat`, `peserta`, `featured`, `q`, `per_page`.
+  - `POST /api/v1/cms/prestasi` — tambah; `Idempotency-Key` wajib.
+  - `POST /api/v1/cms/prestasi/bulk` — hingga 200 item per request.
+  - `PUT /api/v1/cms/prestasi/{achievement}` — ubah.
+  - `DELETE /api/v1/cms/prestasi/{achievement}` — hapus.
+- `rank_group` otomatis diisi dari `rank` bila kosong.
+- Audit: `api_prestasi_arsip_ditambah`, `api_prestasi_arsip_diubah`, `api_prestasi_arsip_dihapus`, `api_prestasi_arsip_bulk`.
+- Dokumentasi: `docs/API-V1.md`.
+- Production route terdaftar; repo bersih commit `e2f8aa7`; **594 test lulus**.
