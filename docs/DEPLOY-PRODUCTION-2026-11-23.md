@@ -541,3 +541,16 @@ php artisan misnu:import-slider --processed=/path/ke/folder-teroptimasi
 - Audit: `api_prestasi_arsip_ditambah`, `api_prestasi_arsip_diubah`, `api_prestasi_arsip_dihapus`, `api_prestasi_arsip_bulk`.
 - Dokumentasi: `docs/API-V1.md`.
 - Production route terdaftar; repo bersih commit `e2f8aa7`; **594 test lulus**.
+
+
+---
+
+## 23. Dokumentasi, Memory & Skill Proyek — 7 Desember 2026
+
+- Titik masuk sesi baru: **`docs/SESSION-START.md`** — urutan baca, snapshot (594 test, 521 siswa, 149 prestasi), perintah, aturan kerja, deploy ringkas.
+- Memory bersama: **`.ai/rules/index.md`** + `general.md`, `docs.md`, `database.md`, `console.md`, `tests.md`, `publik.md`, `api.md`, `views.md`, `perpustakaan.md`. Rule dibuat/diperbarui via Boost `record-rule`.
+- Skill proyek: **`.agents/skills/sim-madrasah/SKILL.md`** (workflow, command, production, API, jebakan, definition of done).
+- `opencode.jsonc`: `instructions` memuat `docs/SESSION-START.md` + `.ai/rules/index.md`; prompt plan/build mewajibkan baca handoff/rules. `git push` hanya dengan persetujuan eksplisit.
+- `README.md` diperbarui: production URL, test, modul, tautan dokumentasi.
+- `AI-HANDOFF.md`: snapshot bertanggal, angka test diperbarui (594), bagian “Langkah Berikutnya” dan artefak dirapikan.
+- Database & kode tidak berubah pada pekerjaan dokumentasi ini.

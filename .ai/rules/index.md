@@ -5,6 +5,11 @@ Before planning or editing, find the row whose globs match the file's path and r
 | Applies to | Rule file |
 | --- | --- |
 | app/Http/Controllers/Api/** | .ai/rules/api.md |
+| app/Console/** | .ai/rules/console.md |
+| database/** | .ai/rules/database.md |
+| docs/** | .ai/rules/docs.md |
+| ** | .ai/rules/general.md |
 | app/Http/Controllers/Perpustakaan/** | .ai/rules/perpustakaan.md |
 | app/Http/Controllers/Publik/** | .ai/rules/publik.md |
+| tests/** | .ai/rules/tests.md |
 | resources/views/**, resources/views/**/*.blade.php | .ai/rules/views.md |

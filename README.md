@@ -1,22 +1,26 @@
 # SIM Madrasah
 
-Sistem Informasi Manajemen Madrasah Terintegrasi — Laravel 12+ · Blade · Tailwind CSS v4 · MySQL.
+Sistem Informasi Manajemen Madrasah Terintegrasi — Laravel 13 · PHP 8.4 · Blade · Tailwind CSS v4 · MySQL/MariaDB.
 
-Aplikasi web untuk mengelola operasional madrasah (MI kelas I–VI): akademik, kesiswaan, keuangan, kepegawaian, sarana-prasarana, hingga penjaminan mutu (PKKM/akreditasi), dengan dua prinsip utama: **histori data tidak pernah hilang** dan **hak akses granular berbasis role & permission**.
+Aplikasi untuk mengelola operasional MI kelas I–VI: akademik, kesiswaan, keuangan, kepegawaian, sarana-prasarana, penjaminan mutu, website publik, dan API asisten (Hermes). Dua prinsip utama: **histori data tidak hilang** dan **hak akses granular berbasis role & permission**.
 
-## Memulai
+**Production:** https://misnupalangkaraya.sch.id
 
-Persyaratan: PHP 8.3+, Composer, Node.js, MySQL 8.4.
+## Menjalankan
+
+Prasyarat: PHP 8.4, Composer, Node.js, MySQL 8.4/MariaDB.
 
 ```bash
 composer install
 npm install
-cp .env.example .env        # isi kredensial database
+cp .env.example .env
 php artisan key:generate
-php artisan migrate --seed   # skema + data demo
+php artisan migrate --seed
 npm run build
-php artisan serve            # http://localhost:8000
+composer serve                # http://localhost:8000, limit upload lebih besar
 ```
+
+Di Laravel Herd, situs lokal tersedia di `http://sim-madrasah.test`.
 
 ### Akun demo
 
@@ -26,25 +30,38 @@ php artisan serve            # http://localhost:8000
 | Guru | `guru.umar` | `password` |
 | Orang Tua | `ibu.aisy` | `password` |
 
-### Test
+### Test & format
 
 ```bash
-php artisan test
+php artisan test --compact
+vendor/bin/pint --dirty --format agent
 ```
 
-> Test memakai database terpisah `sim_madrasah_test` (lihat `phpunit.xml`).
+Test memakai database terpisah `sim_madrasah_test` (lihat `phpunit.xml`).
 
-## Dokumentasi
+## Dokumentasi & kelanjutan sesi
 
-- **`docs/AI-HANDOFF.md`** — titik masuk melanjutkan proyek: status, cara jalan, konvensi, modul berikutnya.
-- **`PRODUCT.md`** — produk, keputusan, prinsip.
-- **`DESIGN.md`** — sistem visual "Mading" (papan pengumuman madrasah).
-- **`PRD sim madrasah.md`** — Product Requirements Document lengkap.
+- **`docs/SESSION-START.md`** — titik masuk sesi baru: urutan baca, snapshot, perintah, aturan kerja.
+- **`.ai/rules/index.md`** — memori/aturan durabel per area; baca rule yang cocok sebelum mengedit.
+- **`docs/AI-HANDOFF.md`** — status, konvensi, jebakan, modul, deploy.
+- **`docs/API-V1.md`** — kontrak API Hermes (scope, idempotency, endpoint).
+- **`docs/DEPLOY-PRODUCTION-2026-11-23.md`** — runbook production & backup.
+- **`docs/MISNU-ONBOARDING.md`** — data MIS NU (siswa, guru, prestasi, aset).
+- **`.agents/skills/sim-madrasah/SKILL.md`** — workflow skill khusus proyek.
+- **`PRODUCT.md`**, **`DESIGN.md`**, **`PRD sim madrasah.md`** — produk, desain “Mading”, PRD.
 
-## Modul yang sudah dibangun (Tahap 13 — MVP)
+## Cakupan modul
 
-Data Guru & Pegawai · Mata Pelajaran · Kelas & Penempatan · Penugasan Mengajar · Data Siswa · Kehadiran Siswa · Jadwal Pelajaran (Model Jadwal fleksibel, tabel master penyusunan hari-vertikal, validasi konflik guru, generate lintas tahun ajaran, cetak PDF).
+- **Akademik:** guru/pegawai, mapel, kelas & penempatan, jadwal, jurnal mengajar, rapor, kalender pendidikan.
+- **Kesiswaan:** data siswa, kehadiran, prestasi & pelanggaran, ekstrakurikuler, konseling, portofolio, arsip prestasi.
+- **Keuangan:** SPP bulanan, keringanan, pembayaran, rekap.
+- **Kepegawaian:** kehadiran pegawai, penugasan, TMT, foto, unit/jabatan.
+- **Sarpras & perpustakaan:** ruangan/lab, inventaris, katalog & peminjaman.
+- **PPI/Tahfidz & Ujian PPI:** materi, matriks nilai, munaqasah kelas VI.
+- **Website publik:** beranda (hero slider & video), profil, sambutan, sejarah, visi-misi, struktur, guru, sarpras, berita, agenda, kalender, galeri, prestasi, kontak, PPDB/pindahan, legalitas privat.
+- **CMS & API:** berita/agenda, galeri, video beranda, arsip prestasi, scope `website:read`, `cms:write`, `cms:publish`.
+- **Pemeliharaan:** activity log, pusat laporan, backup/restore, pengaturan, pengguna & role.
 
 ## Stack
 
-Laravel · Blade + Tailwind CSS v4 · MySQL 8.4/MariaDB · Laravel Breeze · spatie/laravel-permission & laravel-activitylog · DomPDF · Laravel Excel · Simple QRCode.
+Laravel 13 · Blade + Tailwind CSS v4 · Alpine.js · MySQL/MariaDB · Laravel Breeze · spatie/laravel-permission & laravel-activitylog · DomPDF · Laravel Excel · Simple QRCode · Sanctum.

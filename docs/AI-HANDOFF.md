@@ -3,12 +3,23 @@
 > File ini adalah titik masuk untuk melanjutkan proyek. Baca penuh sebelum mulai.
 > Dokumen otoritatif: `PRODUCT.md` (produk & keputusan) · `DESIGN.md` (sistem visual "Mading").
 > PRD lengkap: `PRD sim madrasah.md`.
+>
+> **Sesi baru:** baca `docs/SESSION-START.md` → `.ai/rules/index.md` (rule sesuai path) → dokumen ini → dokumen task. Cek `git status` sebelum mengubah.
+
+## 0. Snapshot (7 Desember 2026)
+
+- Production `https://misnupalangkaraya.sch.id` — Laravel 13, PHP 8.4, MariaDB; repo server bersih, sinkron dengan `origin/main`.
+- Lokal Herd `http://sim-madrasah.test`; DB `sim_madrasah`.
+- **594 test lulus** (1.931 assertion); Pint bersih.
+- Data: 521 siswa, 941 wali, 31 pegawai, 18 rombel, 13 mapel, 16 ruang, 9 ekstrakurikuler, 149 arsip prestasi (1980–2024), 7 halaman publik.
+- SEO: GSC `sc-domain:misnupalangkaraya.sch.id` terverifikasi (`aizanvilla@gmail.com`), sitemap 84 URL **sukses**, homepage terindeks; reindex `/profil` sudah diminta.
+- Legalitas: 5 PDF privat, unduh wajib login; email verifikasi `misnu381@gmail.com`.
 
 ## 1. Status Proyek
 
 - **Target:** Madrasah Ibtidaiyah (kelas I–VI).
 - **Tahap selesai:** 1–10 (analisis → DB → auth → RBAC dasar, per PRD). **Tahap 11** (design system & shell) & **Tahap 12** (walking skeleton) selesai.
-- **Tahap 13 (modul MVP)** sedang berjalan — modul yang sudah selesai penuh (frontend + backend + test):
+- **Modul MVP dan lanjutan sudah selesai** (frontend + backend + test). Daftar modul utama:
   - Data Guru & Pegawai
   - Mata Pelajaran (urutan drag-drop, form modal)
   - Kelas & Penempatan (jenjang I–VI, filter per tingkat)
@@ -52,7 +63,7 @@
 # di folder proyek
 composer serve               # buka http://localhost:8000 — menaikkan limit upload PHP
 php artisan migrate:fresh --seed   # reset DB + data demo
-php artisan test             # 492 test
+php artisan test --compact     # 594 test
 npm run build                # asset produksi
 ```
 
@@ -190,20 +201,17 @@ Yang SUDAH dikerjakan (akumulasi sesi):
 - **(BARU) Simplifikasi alur PPDB:** Generate NIS & Tentukan Kelas **dihapus** (route/method/view dihapus, tabel `nis_counters` di-drop `000032`). Alur baru: daftar → Terima/Tolak → Edit (opsional) → Export; **NIS & kelas dilengkapi di modul Data Siswa**. Tombol Edit di detail (semua field, semua status, via `ppdb.edit`/`ppdb.update` + `PpdbRegistrationRequest`). **Fix tombol Tolak:** sebelumnya tombol & modal pakai `x-data` terpisah sehingga modal tak pernah terbuka — kini keduanya berbagi scope `x-data="{ open:false }"` di parent div.
 - **(BARU) Pengaturan PPDB & landing:** `ppdb_status` default `closed` (SettingSeeder). `SettingSeeder` di-set via `php artisan db:seed --class=SettingSeeder` (atau `migrate:fresh --seed`). Route `/ppdb/admin/pengaturan*` HARUS di bawah wildcard `{registration}`; saklar status hanya kontrol admin (bukan hitung-otomatis dari tanggal). `ppdb_interests.phone` unique — pre-registrasi dedupe per nomor. Landing page aman saat setting kosong (fallback "Segera"/placeholder).
 
-## 5. Langkah Modul Berikutnya
+## 5. Langkah Berikutnya
 
-Disiplin (PRD Bagian 16): **frontend → persetujuan pengguna → backend → test**. Mulai dari:
+Disiplin (PRD Bagian 16): **frontend → persetujuan pengguna → backend → test**. Kerjakan sesuai prioritas pengguna.
 
-1. **Siswa production** — jalankan `misnu:import-siswa --rombel=all` setelah deploy Git; verifikasi 521 enrollment dan NIK ganda (AINUN/AKHMAD) sudah memakai NIK sintetis.
-2. **Legalitas production** — dokumen sudah lengkap; verifikator perlu akun/login atau hubungi `misnu381@gmail.com` untuk salinan PDF.
-2. **Perluasan tagihan non-SPP** — dihapus dari proyek (keputusan pengguna).
-2. **Backup & Restore** — selesai.
-3. **Kehadiran Guru & Pegawai** — selesai.
-4. **Ruangan & Lab** — selesai.
-5. **Struktur Organisasi** — selesai.
-6. **PPDB → Master Data Siswa** — selesai.
-7. **Mutasi Masuk / Siswa Pindahan** — selesai.
-8. **API v1 (Sanctum) untuk asisten** — selesai; kontrak di `docs/API-V1.md`.
+1. **SEO lanjutan:** pantau GSC (Page indexing, sitemap, Core Web Vitals); minta reindex `/profil`, `/profil/guru`, `/ppdb`, `/berita`; perbarui Google Business Profile + bio sosial + backlink Kemenag/Yayasan/sekolah.
+2. **Domain lama `misnu.sch.id`:** forwarding 301 belum berhasil karena DNS zone perlu direset. Jangan reset tanpa izin; setelah itu pasang 301 dan GSC Change of Address.
+3. **`www` domain baru:** CNAME sudah dihapus tetapi server masih mengarah ke path salah; gunakan non-www. Perbaiki lewat support Hostinger bila ingin `www` aktif.
+4. **Cron production:** cron hPanel `schedule:run` belum terbukti; verifikasi output dan uji artikel terjadwal.
+5. **Timezone aplikasi:** masih UTC; jadwal berita/presensi berpotensi geser 7 jam. Perlu keputusan WIB.
+6. **Housekeeping:** hapus draft tes API id 5; uji manual upload 4 MB, PDF rapor, submit PPDB, alur admin; tinjau retensi data/alumni (Q1).
+7. **Dokumentasi:** pertahankan snapshot bertanggal; jangan menaruh token/password.
 
 ## 6. Keputusan Terbuka (PRD Bagian 24)
 
@@ -212,7 +220,8 @@ Disiplin (PRD Bagian 16): **frontend → persetujuan pengguna → backend → te
 ## 7. Artefak
 
 - `PRODUCT.md` · `DESIGN.md` (+ `.impeccable/design.json`) · surface briefs di `.impeccable/surfaces/` · screenshots review di `.impeccable/review/`.
-- Git: commit API v1 `96f0054` sudah di-push ke `origin/main` (GitHub `davidna29/SIM-MADRASAH-V2`). **594 test lulus** (30 Nov 2026). Production `misnupalangkaraya.sch.id` bersih dan sinkron (commit `54382b1`) — lihat `docs/DEPLOY-PRODUCTION-2026-11-23.md` §13–§18.
+- Memori sesi: `docs/SESSION-START.md`, `.ai/rules/*`, `docs/AI-HANDOFF.md`; skill proyek: `.agents/skills/sim-madrasah/SKILL.md`.
+- Git: `origin/main` (`davidna29/SIM-MADRASAH-V2`). Snapshot test 594 (7 Des 2026); commit terbaru lihat `git log --oneline -5`. Production disinkronkan via push → reset → migrate → optimize; runbook `docs/DEPLOY-PRODUCTION-2026-11-23.md`.
 
 ## 8. Deploy Production & Integrasi Hermes (23 Nov 2026)
 
@@ -221,7 +230,8 @@ Production: `https://misnupalangkaraya.sch.id` — PHP 8.4.28, Laravel 13.26.1, 
 **Selesai**
 - `composer install --no-dev` (37 paket dev dihapus, termasuk Boost); 7 migrasi batch 11; `PublicPageSeeder`; `optimize`; `storage:link`.
 - `.env` production: `APP_ENV=production`, `APP_DEBUG=false`, `LOG_CHANNEL=daily`, `LOG_LEVEL=warning`, `SESSION_SECURE_COOKIE=true`.
-- Semua halaman publik yang sebelumnya 500 sudah 200 (beranda, profil, guru, kontak, video, sitemap, login, PPDB).
+- Semua halaman publik 200 (beranda, profil, guru, struktur, kontak, video, prestasi, sitemap, login, PPDB).
+- 521 siswa + 941 wali, 149 arsip prestasi, 5 dokumen legalitas privat, hero slider + video beranda, GSC terverifikasi & sitemap sukses.
 - Galeri: album demo “Dokumentasi MPLS 2026” (id 1) → Privat; album “Siswa Berprestasi” (id 3, slug `siswa-berprestasi`) → Publik + cover. Item “video testing” dibiarkan.
 - API v1 + Hermes: user `hermes.asisten` (`super_admin`, aktif, tanpa paksa ganti password), token `hermes-stb` 4 scope, `expires_at=null`; token di STB `/root/.hermes/.env` (600), service `hermes-gateway.service`.
 - Verifikasi Hermes: `/me` 200, `/dashboard/ringkasan` 200, `/berita` 200, `POST /cms/berita` 201 draft + retry idempoten 200.
@@ -230,6 +240,7 @@ Production: `https://misnupalangkaraya.sch.id` — PHP 8.4.28, Laravel 13.26.1, 
 - Cron hPanel sudah dibuat (`* * * * *`) tetapi **belum terbukti eksekusi**; `crontab -l` kosong (normal di Hostinger). Verifikasi via “Lihat Output”/uji artikel terjadwal. Command: `cd /home/u549935065/domains/misnupalangkaraya.sch.id/public_html/laravel_app && /opt/alt/php84/usr/bin/php artisan schedule:run >> /dev/null 2>&1`.
 - Draft tes id 5 “Tes API Hermes…” masih ada → hapus lewat CMS.
 - Timezone aplikasi masih UTC (`config/app.php`); jadwal berita/presensi berpotensi geser 7 jam. Perlu keputusan terpisah.
+- GSC: cache pencarian homepage masih judul login lama; reindex sudah diminta. `/profil` menunggu indeks. Domain lama & `www` seperti §5.
 - Uji manual upload 4 MB, PDF rapor, submit PPDB, alur admin lengkap belum.
 - Token permanen + 4 scope: pastikan `.env` 600, SSH key-only, prosedur revoke, dan konfirmasi eksplisit sebelum Hermes menulis SPP.
 
