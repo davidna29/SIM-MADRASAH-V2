@@ -115,12 +115,33 @@ Catatan privasi:
 | PUT | `/cms/berita/{article}` | Draft/revisi untuk edit; kirim `status=publish` untuk menerbitkan. Dari `disetujui`/`dijadwalkan` langsung; dari `draft`/`revisi`/`diajukan`/`review` hanya dengan `cms:publish` (rantai transisi resmi). `published_at` opsional (≤ now, default now); berita publish → 409 |
 | POST | `/cms/agenda` | Selalu `status=arsip`; publikasi lewat web |
 | PUT | `/cms/agenda/{agenda}` | Hanya agenda arsip; status diprohibisi |
+| GET | `/cms/beranda/video` | Baca setting video beranda + video yang aktif |
+| PUT | `/cms/beranda/video` | Atur video landing page: mode `latest` (video publik terbaru) atau `manual` + `video_url` YouTube. Audit `api_beranda_video_diubah` |
 | POST | `/cms/galeri` | Selalu `status=privat`; upload `cover_image` |
 | POST | `/cms/galeri/{album}/item` | Tambah item ke album **privat**: `title`, `deskripsi`, `tipe=foto\|video`, `file` (foto, maks 4 MB) **atau** `video_url` (khusus YouTube). `Idempotency-Key` wajib; item baru `publication_approved_at=null`; foto di-auto-orient sesuai EXIF |
 | PUT | `/cms/galeri/{album}/item/{item}` | Ubah `title`, `deskripsi`, `sort_order` pada item album **privat** yang belum disetujui; `video_url` immutable (beda → 422); `Idempotency-Key` wajib; album publik/item approved → 409 |
 | PUT | `/cms/galeri/{album}` | Hanya album privat; status diprohibisi |
 
 API tidak menyediakan DELETE item/album. Publikasi berita dilakukan lewat `PUT /cms/berita/{article}` dengan `status=publish`; persetujuan media/agenda tetap lewat web.
+
+Contoh mengatur video beranda lewat Hermes (manual):
+
+```json
+{
+  "mode": "manual",
+  "video_url": "https://www.youtube.com/watch?v=dQw4w9WgXcQ",
+  "title": "Video Profil Madrasah",
+  "caption": "Ditetapkan melalui API."
+}
+```
+
+Kembali ke mode otomatis (video publik terbaru):
+
+```json
+{ "mode": "latest" }
+```
+
+`video_url` hanya menerima YouTube (`watch?v=`, `youtu.be`, `shorts`, `embed`); URL lain 422. Mode `manual` mewajibkan `video_url`. `Idempotency-Key` opsional untuk PUT.
 
 Contoh tambah foto galeri (multipart):
 

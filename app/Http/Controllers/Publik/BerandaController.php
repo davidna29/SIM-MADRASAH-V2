@@ -9,6 +9,7 @@ use App\Models\MediaAlbum;
 use App\Models\MediaItem;
 use App\Models\PublicPage;
 use App\Models\Setting;
+use App\Services\Publikasi\HomeVideoService;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\View\View;
 
@@ -98,6 +99,7 @@ class BerandaController extends Controller
 
         return view('pages.publik.beranda', [
             'heroSlides' => $heroSlides,
+            'homeVideo' => app(HomeVideoService::class)->resolve(),
             'articles' => $articles,
             'agenda' => $agenda,
             'photos' => $photos,

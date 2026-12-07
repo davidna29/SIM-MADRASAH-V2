@@ -7,6 +7,7 @@ use App\Http\Controllers\Api\V1\AuthController;
 use App\Http\Controllers\Api\V1\DashboardController;
 use App\Http\Controllers\Api\V1\EmployeeController;
 use App\Http\Controllers\Api\V1\GalleryController;
+use App\Http\Controllers\Api\V1\HomeVideoController;
 use App\Http\Controllers\Api\V1\ScheduleController;
 use App\Http\Controllers\Api\V1\ScoreController;
 use App\Http\Controllers\Api\V1\StudentController;
@@ -57,6 +58,10 @@ Route::prefix('v1')
                     ->middleware('idempotency:optional')
                     ->name('agenda.update');
 
+                Route::get('beranda/video', [HomeVideoController::class, 'show'])->name('beranda.video.show');
+                Route::put('beranda/video', [HomeVideoController::class, 'update'])
+                    ->middleware('idempotency:optional')
+                    ->name('beranda.video.update');
                 Route::post('galeri', [GalleryController::class, 'store'])
                     ->middleware('idempotency')
                     ->name('galeri.store');

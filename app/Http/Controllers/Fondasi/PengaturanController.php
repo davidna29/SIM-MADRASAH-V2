@@ -4,10 +4,13 @@ namespace App\Http\Controllers\Fondasi;
 
 use App\Http\Controllers\Controller;
 use App\Models\Setting;
+use App\Services\Publikasi\HomeVideoService;
+use App\Support\Media\YoutubeUrl;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\Storage;
+use Illuminate\Validation\Rule;
 use Illuminate\View\View;
 
 class PengaturanController extends Controller
@@ -24,6 +27,7 @@ class PengaturanController extends Controller
             ],
             'settings' => $settings,
             'logoUrl' => Setting::logoUrl($settings),
+            'homeVideo' => app(HomeVideoService::class)->resolve(),
         ]);
     }
 
@@ -96,6 +100,16 @@ class PengaturanController extends Controller
             // Foto hero beranda
             'beranda_hero_kamad' => 'nullable|image|mimes:jpg,jpeg,png,webp|max:4096',
             'beranda_hero_group' => 'nullable|image|mimes:jpg,jpeg,png,webp|max:4096',
+
+            // Video beranda
+            'beranda_video_mode' => ['nullable', Rule::in([HomeVideoService::MODE_MANUAL, HomeVideoService::MODE_LATEST])],
+            'beranda_video_url' => ['nullable', 'string', 'max:255', function (string $attribute, mixed $value, \Closure $fail): void {
+                if ($value !== null && $value !== '' && ! YoutubeUrl::videoId((string) $value)) {
+                    $fail('URL video harus tautan YouTube yang valid.');
+                }
+            }],
+            'beranda_video_title' => ['nullable', 'string', 'max:150'],
+            'beranda_video_caption' => ['nullable', 'string', 'max:500'],
         ]);
 
         // Handle logo upload

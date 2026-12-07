@@ -128,6 +128,79 @@
         </div>
     </section>
 
+    @if ($homeVideo)
+        <section class="mt-12 sm:mt-16" aria-labelledby="video-heading" data-reveal>
+            <div class="flex flex-wrap items-end justify-between gap-4">
+                <div>
+                    <p class="text-[11px] font-bold uppercase tracking-[0.08em] text-primary-strong">Sorotan video</p>
+                    <h2 id="video-heading" class="mt-1 text-2xl font-extrabold tracking-tight text-ink sm:text-3xl">Video Madrasah</h2>
+                    <p class="mt-2 max-w-prose text-sm leading-relaxed text-ink-soft">Tontonan singkat tentang kegiatan dan wajah madrasah.</p>
+                </div>
+                <x-ui.button variant="outline" iconRight="arrow-right" :href="route('publik.video')">Semua video</x-ui.button>
+            </div>
+
+            <div class="mt-5 overflow-hidden rounded-sheet bg-board text-board-ink shadow-sheet-raised" x-data="{ playing: false }">
+                <div class="grid lg:grid-cols-[1.35fr_1fr]">
+                    <div class="relative aspect-video bg-board-deep">
+                        <button type="button" x-show="!playing" @click="playing = true"
+                            class="group absolute inset-0 flex items-center justify-center overflow-hidden focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-board-ink"
+                            aria-label="Putar video: {{ $homeVideo['title'] }}">
+                            <img src="{{ $homeVideo['thumbnail_url'] }}" alt="{{ $homeVideo['title'] }}"
+                                class="absolute inset-0 size-full object-cover opacity-85 transition duration-500 group-hover:scale-[1.02] group-hover:opacity-100"
+                                loading="lazy" decoding="async"
+                                onerror="this.onerror=null;this.src='{{ $homeVideo['thumbnail_fallback_url'] }}'">
+                            <span class="relative flex size-16 items-center justify-center rounded-full bg-white/95 text-primary-strong shadow-sheet-raised transition group-hover:scale-105">
+                                <x-svg-play-circle class="size-9" aria-hidden="true" />
+                            </span>
+                        </button>
+
+                        <template x-if="playing">
+                            <iframe :src="'{{ $homeVideo['embed_url'] }}?autoplay=1&rel=0'"
+                                title="{{ $homeVideo['title'] }}" class="absolute inset-0 size-full"
+                                referrerpolicy="strict-origin-when-cross-origin"
+                                allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; web-share"
+                                allowfullscreen></iframe>
+                        </template>
+                    </div>
+
+                    <div class="flex flex-col justify-between gap-6 p-6 sm:p-8">
+                        <div>
+                            <x-ui.badge variant="info" :dot="false">Video sorotan</x-ui.badge>
+                            <h3 class="mt-3 text-xl font-extrabold leading-tight text-white sm:text-2xl">{{ $homeVideo['title'] }}</h3>
+                            @if ($homeVideo['caption'])
+                                <p class="mt-2 text-sm leading-relaxed text-board-ink/80">{{ $homeVideo['caption'] }}</p>
+                            @endif
+                        </div>
+
+                        <div class="flex flex-wrap items-center gap-x-5 gap-y-2 text-sm font-bold">
+                            <a href="{{ $homeVideo['watch_url'] }}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-board-ink hover:text-white hover:underline">
+                                Buka di YouTube <x-svg-arrow-up-right class="size-4" aria-hidden="true" />
+                            </a>
+                            @if ($homeVideo['album'])
+                                <span class="text-xs font-semibold text-board-ink/60">{{ $homeVideo['album'] }}</span>
+                            @endif
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        @php
+            $videoSchema = array_filter([
+                '@context' => 'https://schema.org',
+                '@type' => 'VideoObject',
+                'name' => $homeVideo['title'],
+                'description' => $homeVideo['caption'] ?: $homeVideo['title'],
+                'thumbnailUrl' => [$homeVideo['thumbnail_url'], $homeVideo['thumbnail_fallback_url']],
+                'uploadDate' => $homeVideo['upload_date'],
+                'embedUrl' => $homeVideo['embed_url'],
+                'contentUrl' => $homeVideo['watch_url'],
+                'publisher' => ['@type' => 'Organization', 'name' => $siteSettings->get('madrasah_name')],
+            ]);
+        @endphp
+        <script type="application/ld+json">{!! json_encode($videoSchema, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) !!}</script>
+    @endif
+
     @if ($articles->isNotEmpty())
         <section class="mt-16 sm:mt-20" aria-labelledby="berita-heading">
             <div class="flex flex-wrap items-end justify-between gap-4">

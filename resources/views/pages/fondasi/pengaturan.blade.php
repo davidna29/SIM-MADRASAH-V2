@@ -285,6 +285,44 @@
                 <p class="mt-4 text-xs text-ink-faint">Slide album “Sorotan Madrasah” (Kelola Galeri) tampil setelah dua foto ini. Format JPG/PNG/WebP, maks 4 MB.</p>
             </x-ui.sheet>
 
+            {{-- Video Beranda --}}
+            <x-ui.sheet title="Video Beranda" subtitle="Video YouTube yang tampil di landing page" pinned ruled>
+                <div class="grid grid-cols-1 gap-5 lg:grid-cols-[1.2fr_0.8fr]">
+                    <div class="grid grid-cols-1 gap-5 sm:grid-cols-2">
+                        <x-ui.field label="Mode video" :error="$errors->first('beranda_video_mode')">
+                            <x-ui.select name="beranda_video_mode"
+                                :options="['latest' => 'Video publik terbaru (otomatis)', 'manual' => 'Video pilihan (manual)']"
+                                :selected="old('beranda_video_mode', $settings->get('beranda_video_mode', 'latest'))" />
+                        </x-ui.field>
+                        <x-ui.field label="URL YouTube" hint="Wajib untuk mode manual. Contoh: https://youtu.be/…" :error="$errors->first('beranda_video_url')">
+                            <x-ui.input name="beranda_video_url" :value="old('beranda_video_url', $settings->get('beranda_video_url', ''))" placeholder="https://www.youtube.com/watch?v=…" />
+                        </x-ui.field>
+                        <x-ui.field label="Judul tampilan" hint="Kosongkan untuk memakai judul video/album." :error="$errors->first('beranda_video_title')">
+                            <x-ui.input name="beranda_video_title" :value="old('beranda_video_title', $settings->get('beranda_video_title', ''))" placeholder="Profil Madrasah" />
+                        </x-ui.field>
+                        <x-ui.field label="Caption" :error="$errors->first('beranda_video_caption')">
+                            <x-ui.input name="beranda_video_caption" :value="old('beranda_video_caption', $settings->get('beranda_video_caption', ''))" placeholder="Deskripsi singkat video" />
+                        </x-ui.field>
+                    </div>
+
+                    <div class="rounded-sheet bg-paper-deep p-4 ring-1 ring-inset ring-rule/60">
+                        <p class="text-[11px] font-bold uppercase tracking-[0.08em] text-ink-faint">Pratinjau</p>
+                        @if ($homeVideo)
+                            <img src="{{ $homeVideo['thumbnail_url'] }}" alt="{{ $homeVideo['title'] }}"
+                                class="mt-2 aspect-video w-full rounded-control object-cover"
+                                onerror="this.onerror=null;this.src='{{ $homeVideo['thumbnail_fallback_url'] }}'">
+                            <p class="mt-2 line-clamp-2 text-sm font-extrabold text-ink">{{ $homeVideo['title'] }}</p>
+                            <p class="mt-1 text-xs text-ink-faint">Sumber: {{ $homeVideo['source'] === 'manual' ? 'manual' : 'video terbaru' }}@if($homeVideo['album']) · {{ $homeVideo['album'] }}@endif</p>
+                        @else
+                            <div class="mt-2 flex aspect-video items-center justify-center rounded-control bg-sheet text-center text-xs text-ink-faint ring-1 ring-inset ring-rule/60">
+                                Belum ada video YouTube publik.
+                            </div>
+                        @endif
+                        <p class="mt-3 text-xs leading-relaxed text-ink-faint">Video dimuat setelah pengunjung menekan tombol putar (click-to-play), memakai YouTube No-Cookie.</p>
+                    </div>
+                </div>
+            </x-ui.sheet>
+
             {{-- Logo --}}
             <x-ui.sheet title="Logo Madrasah" subtitle="Logo tampil di sistem dan website publik" pinned ruled>
                 <div class="flex flex-wrap items-start gap-6">
