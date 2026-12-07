@@ -513,3 +513,15 @@ php artisan misnu:import-slider --processed=/path/ke/folder-teroptimasi
 - Admin: **Pengaturan → Video Beranda** (mode, URL, judul, caption, pratinjau).
 - API untuk Hermes: `GET /api/v1/cms/beranda/video` dan `PUT /api/v1/cms/beranda/video` (scope `cms:write`; `Idempotency-Key` opsional untuk PUT); audit `api_beranda_video_diubah`. Dokumentasi di `docs/API-V1.md`.
 - Production menampilkan video terbaru **OSN-P 2026 Bidang IPA Lanjutan**; thumbnail 200; repo bersih commit `3a13734`; **583 test lulus**.
+
+
+---
+
+## 21. Halaman & Arsip Prestasi — 7 Desember 2026
+
+- Tabel baru `school_achievements` + model/CRUD admin **Kesiswaan → Arsip Prestasi**.
+- Import 152 baris CSV profil → **149 unik** (3 duplikat persis digabung): 1980–2024, mencakup siswa 80, kelompok 53, guru 12, lembaga 2.
+- Normalisasi: tahun teks, nama guru/gabungan, kelas di nama, typo, peringkat (Romawi), tingkat, kategori; `is_featured` otomatis untuk prestasi nasional/medali 2023–2024.
+- Halaman publik `/prestasi`: statistik, prestasi sorotan, filter tahun/peserta/kategori/tingkat, pencarian, timeline tahun terbaru di atas, JSON-LD `CollectionPage`/`ItemList`/`Award`.
+- Navigasi **Profil → Prestasi**, footer, sitemap.
+- Production: import 149 entri; `/prestasi` dan filter 200; commit `fd5219d`; **590 test lulus**; repo bersih.
