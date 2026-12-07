@@ -203,7 +203,7 @@ Yang SUDAH dikerjakan (akumulasi sesi):
 
 ## 5. Langkah Berikutnya
 
-Disiplin (PRD Bagian 16): **frontend → persetujuan pengguna → backend → test**. Kerjakan sesuai prioritas pengguna.
+Disiplin (PRD Bagian 16): **frontend → persetujuan pengguna → backend → test**. Bila pengguna tidak menentukan prioritas, urutan default: **SEO/GSC → domain lama & www → cron → timezone → housekeeping**.
 
 1. **SEO lanjutan:** pantau GSC (Page indexing, sitemap, Core Web Vitals); minta reindex `/profil`, `/profil/guru`, `/ppdb`, `/berita`; perbarui Google Business Profile + bio sosial + backlink Kemenag/Yayasan/sekolah.
 2. **Domain lama `misnu.sch.id`:** forwarding 301 belum berhasil karena DNS zone perlu direset. Jangan reset tanpa izin; setelah itu pasang 301 dan GSC Change of Address.
