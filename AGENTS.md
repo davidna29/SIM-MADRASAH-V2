@@ -1,3 +1,50 @@
+# SIM Madrasah — Jembatan Agen
+
+Repo ini adalah **SIM Madrasah**: sistem informasi manajemen MI (kelas I–VI) — Laravel 13, PHP 8.4, Blade + Tailwind CSS v4 + Alpine.js, MySQL/MariaDB. Prinsip: **histori data tidak pernah hilang** dan **hak akses granular**. Production: `https://misnupalangkaraya.sch.id`. Lokal (Herd): `http://sim-madrasah.test`, db `sim_madrasah`.
+
+> Blok `<laravel-boost-guidelines>` di bawah adalah milik Laravel Boost (tersinkron otomatis) — jangan ubah isinya. Konteks proyek tinggal di bagian ini, di luar blok, agar tidak tertimpa re-sync.
+
+## Sesi baru: urutan baca wajib
+
+1. `docs/SESSION-START.md` — ringkasan sesi.
+2. `.ai/rules/index.md` — lalu baca setiap rule yang cocok dengan path yang disentuh.
+3. `docs/AI-HANDOFF.md` — status, konvensi, jebakan.
+4. Dokumen task bila relevan: `PRODUCT.md`, `DESIGN.md`, `PRD sim madrasah.md`, `docs/API-V1.md`, `docs/DEPLOY-PRODUCTION-2026-11-23.md`.
+5. Aktifkan skill `sim-madrasah` untuk pekerjaan domain proyek.
+6. `git status` + `git log --oneline -5` sebelum mengubah apa pun.
+
+## Perintah kunci
+
+```bash
+composer serve                         # lokal (limit upload lebih besar)
+php artisan test --compact             # seluruh test
+php artisan test --compact tests/Feature/FooTest.php
+vendor/bin/pint --dirty --format agent # setiap mengubah PHP
+npm run build                          # setiap mengubah kelas Tailwind + commit ulang public/build
+```
+
+## Guardrail (tidak bisa ditawar)
+
+- Validasi via Form Request; otorisasi via Policy + `authorize()`; RBAC `users.role` + `user_roles` (middleware mendukung `role:a|b`).
+- UI: komponen `resources/views/components/ui/*`; jangan styling ad-hoc. Konten publik ikut `.ai/rules/publik.md` (flag publikasi, tanpa data pribadi).
+- Setiap perubahan butuh test PHPUnit; jangan hapus test tanpa persetujuan.
+- Jangan `migrate:fresh` di production (di dev pun perlu izin); jangan ubah modul tak berkaitan; jangan tambah dependensi/folder baru tanpa persetujuan.
+- `git push` dan deploy production hanya atas persetujuan eksplisit; deploy ikut runbook (backup dulu).
+- Jangan taruh token/password/kredensial di dokumen.
+
+## Peta dokumen
+
+| Perlu… | Baca |
+|---|---|
+| Status/konvensi/jebakan terakhir | `docs/AI-HANDOFF.md` |
+| Keputusan produk & visual | `PRODUCT.md`, `DESIGN.md` |
+| API asisten (Hermes) | `docs/API-V1.md` |
+| Deploy production | `docs/DEPLOY-PRODUCTION-2026-11-23.md` |
+| Impor data MIS NU | `docs/MISNU-ONBOARDING.md` |
+| Aturan area (views, api, db…) | `.ai/rules/` via `index.md` |
+
+Detail status modul dan angka-angka tinggal di `AI-HANDOFF`/`SESSION-START` (snapshot bertanggal) — bagian ini sengaja hanya menunjuk agar tidak cepat basi.
+
 <laravel-boost-guidelines>
 === foundation rules ===
 
