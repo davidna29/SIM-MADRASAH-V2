@@ -96,14 +96,18 @@
                         </div>
                     </details>
                     <a href="{{ route('publik.kontak') }}" @class(['rounded-control px-3 py-2 text-sm font-semibold transition hover:bg-board-soft/50 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-board-ink', 'bg-board-soft/60 text-white' => request()->routeIs('publik.kontak'), 'text-board-ink/85' => ! request()->routeIs('publik.kontak')])>Kontak</a>
-                    <a href="{{ route('login') }}" class="ml-2 inline-flex min-h-10 items-center justify-center rounded-control bg-board-ink px-4 text-sm font-bold text-board transition hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-board-ink">Masuk</a>
+                    <x-ui.theme-toggle variant="board" class="ml-1" />
+                    <a href="{{ route('login') }}" class="ml-1 inline-flex min-h-10 items-center justify-center rounded-control bg-board-ink px-4 text-sm font-bold text-board transition hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-board-ink">Masuk</a>
                 </nav>
 
-                <button type="button" class="inline-flex min-h-11 items-center gap-2 rounded-control px-3 text-sm font-bold text-board-ink ring-1 ring-inset ring-board-ink/30 transition hover:bg-board-soft/40 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-board-ink lg:hidden"
-                    aria-controls="publik-mobile-nav" :aria-expanded="mobileOpen.toString()" @click="mobileOpen = !mobileOpen">
-                    <x-svg-bars-3 class="size-5" aria-hidden="true" />
-                    <span>Menu</span>
-                </button>
+                <div class="flex items-center gap-1 lg:hidden">
+                    <x-ui.theme-toggle variant="board" class="inline-flex min-h-11 min-w-11 items-center justify-center" />
+                    <button type="button" class="inline-flex min-h-11 items-center gap-2 rounded-control px-3 text-sm font-bold text-board-ink ring-1 ring-inset ring-board-ink/30 transition hover:bg-board-soft/40 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-board-ink"
+                        aria-controls="publik-mobile-nav" :aria-expanded="mobileOpen.toString()" @click="mobileOpen = !mobileOpen">
+                        <x-svg-bars-3 class="size-5" aria-hidden="true" />
+                        <span>Menu</span>
+                    </button>
+                </div>
             </div>
 
             <nav id="publik-mobile-nav" aria-label="Navigasi utama" x-cloak x-show="mobileOpen" x-transition @keydown.escape.window="mobileOpen = false" class="border-t border-board-ink/15 px-4 pb-4 pt-2 lg:hidden">
@@ -141,6 +145,10 @@
                         </div>
                     </details>
                     <a @click="mobileOpen = false" href="{{ route('publik.kontak') }}" class="rounded-control px-3 py-3 text-sm font-semibold hover:bg-board-soft/40">Kontak</a>
+                    <div class="flex items-center justify-between rounded-control px-3 py-2">
+                        <span class="text-sm font-bold">Tampilan: <span x-text="$store.theme.mode === 'dark' ? 'Gelap' : 'Terang'"></span></span>
+                        <x-ui.theme-toggle variant="board" class="inline-flex min-h-11 min-w-11 items-center justify-center" />
+                    </div>
                     <a href="{{ route('login') }}" class="mt-2 inline-flex min-h-11 items-center justify-center rounded-control bg-board-ink px-4 text-sm font-bold text-board">Masuk ke SIM Madrasah</a>
                 </div>
             </nav>

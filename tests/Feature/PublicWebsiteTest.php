@@ -394,4 +394,14 @@ class PublicWebsiteTest extends TestCase
         $this->assertStringContainsString('Sitemap: https://misnupalangkaraya.sch.id/sitemap.xml', $robots);
         $this->assertStringContainsString('Disallow: /dashboard', $robots);
     }
+
+    public function test_public_header_exposes_day_night_toggle(): void
+    {
+        $response = $this->get(route('publik.beranda'));
+
+        $response->assertOk()
+            ->assertSee('$store.theme.toggle()', false)
+            ->assertSee('Beralih ke mode', false)
+            ->assertSee('Tampilan:', false);
+    }
 }
