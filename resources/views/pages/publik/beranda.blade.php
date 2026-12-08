@@ -50,7 +50,7 @@
                                 aria-label="Slide {{ $index + 1 }} dari {{ $heroSlides->count() }}">
 
                                 @if (in_array($slide['variant'], ['kamad', 'group'], true))
-                                    <figure class="flex max-h-full w-full flex-col overflow-hidden rounded-sheet bg-white p-2.5 shadow-sheet-raised ring-1 ring-white/25 {{ $slide['variant'] === 'group' ? 'max-w-2xl' : 'max-w-xs' }}">
+                                    <figure class="flex max-h-full w-full flex-col overflow-hidden rounded-sheet bg-white p-2.5 shadow-sheet-raised ring-1 ring-white/25 dark:bg-[#f4eee1] dark:ring-white/10 {{ $slide['variant'] === 'group' ? 'max-w-2xl' : 'max-w-xs' }}">
                                         <img src="{{ $slide['url'] }}" alt="{{ $slide['alt'] }}"
                                             class="w-full rounded-control object-contain {{ $slide['variant'] === 'group' ? 'max-h-[9rem] sm:max-h-[13rem]' : 'max-h-[12rem] sm:max-h-[22rem]' }}"
                                             @if ($index === 0) fetchpriority="high" @else loading="lazy" @endif decoding="async">
@@ -75,17 +75,17 @@
                         <div class="flex max-w-[55%] flex-wrap items-center justify-center gap-1.5">
                             @foreach ($heroSlides as $index => $slide)
                                 <button type="button" @click="go({{ $index }})"
-                                    class="size-1.5 rounded-full transition"
-                                    :class="active === {{ $index }} ? 'bg-white' : 'bg-white/35 hover:bg-white/60'"
+                                    class="size-1.5 rounded-full transition dark:size-2"
+                                    :class="active === {{ $index }} ? 'bg-white dark:bg-board-ink' : 'bg-white/35 hover:bg-white/60 dark:bg-white/50 dark:hover:bg-white/70'"
                                     aria-label="Tampilkan slide {{ $index + 1 }}"></button>
                             @endforeach
                         </div>
 
                         <div class="flex items-center gap-1.5">
-                            <button type="button" @click="prev()" class="flex size-8 items-center justify-center rounded-full bg-white/10 text-white ring-1 ring-inset ring-white/20 transition hover:bg-white/20" aria-label="Slide sebelumnya">
+                            <button type="button" @click="prev()" class="flex size-8 items-center justify-center rounded-full bg-white/10 text-white ring-1 ring-inset ring-white/20 transition hover:bg-white/20 dark:size-10 dark:bg-white/15 dark:hover:bg-white/25" aria-label="Slide sebelumnya">
                                 <x-svg-arrow-right class="size-4 rotate-180" aria-hidden="true" />
                             </button>
-                            <button type="button" @click="next()" class="flex size-8 items-center justify-center rounded-full bg-white/10 text-white ring-1 ring-inset ring-white/20 transition hover:bg-white/20" aria-label="Slide berikutnya">
+                            <button type="button" @click="next()" class="flex size-8 items-center justify-center rounded-full bg-white/10 text-white ring-1 ring-inset ring-white/20 transition hover:bg-white/20 dark:size-10 dark:bg-white/15 dark:hover:bg-white/25" aria-label="Slide berikutnya">
                                 <x-svg-arrow-right class="size-4" aria-hidden="true" />
                             </button>
                         </div>
@@ -289,7 +289,7 @@
             <div class="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-4 sm:gap-4" data-reveal-group="photo">
                 @foreach ($photos as $photo)
                     <a href="{{ route('publik.galeri.show', $photo->album) }}" data-photo-print
-                        class="group block rounded-sheet bg-white p-2 shadow-sheet ring-1 ring-inset ring-rule/60 hover:-translate-y-1 hover:shadow-sheet-raised">
+                        class="group block rounded-sheet bg-white p-2 shadow-sheet ring-1 ring-inset ring-rule/60 hover:-translate-y-1 hover:shadow-sheet-raised dark:bg-[#f4eee1]">
                         <div class="aspect-[4/5] overflow-hidden rounded-control bg-paper-deep">
                             <img src="{{ \Illuminate\Support\Facades\Storage::disk('public')->url($photo->file_path) }}" alt="{{ $photo->caption ?: $photo->album->title }}"
                                 class="size-full object-cover transition duration-500 group-hover:scale-[1.03]" loading="lazy" decoding="async">

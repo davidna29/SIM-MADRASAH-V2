@@ -35,7 +35,7 @@
                         <div class="flex flex-col items-center">
                             <div
                                 class="flex size-8 items-center justify-center rounded-full text-xs font-bold transition duration-300"
-                                :class="step === i ? 'bg-primary text-white shadow-sm' : step > i ? 'bg-success text-white' : 'bg-paper-deep text-ink-faint ring-1 ring-inset ring-rule'"
+                                :class="step === i ? 'bg-primary text-white shadow-sm' : step > i ? 'bg-success text-white dark:text-board-deep' : 'bg-paper-deep text-ink-faint ring-1 ring-inset ring-rule'"
                             >
                                 <template x-if="step > i">
                                     <svg class="size-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>

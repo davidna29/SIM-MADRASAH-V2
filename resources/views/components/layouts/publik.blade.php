@@ -110,7 +110,7 @@
                 </div>
             </div>
 
-            <nav id="publik-mobile-nav" aria-label="Navigasi utama" x-cloak x-show="mobileOpen" x-transition @keydown.escape.window="mobileOpen = false" class="border-t border-board-ink/15 px-4 pb-4 pt-2 lg:hidden">
+            <nav id="publik-mobile-nav" aria-label="Navigasi utama" x-cloak x-show="mobileOpen" x-transition @keydown.escape.window="mobileOpen = false"             class="border-t border-board-ink/15 px-4 pb-4 pt-2 dark:border-board-ink/25 lg:hidden">
                 <div class="mx-auto grid max-w-7xl gap-1 sm:px-2">
                     <a @click="mobileOpen = false" href="{{ route('publik.beranda') }}" class="rounded-control px-3 py-3 text-sm font-semibold hover:bg-board-soft/40">Beranda</a>
                     <details class="rounded-control px-3 py-2 open:bg-board-soft/25">
@@ -196,7 +196,7 @@
                             @foreach ($socialLinks as $link)
                                 <a href="{{ $link['url'] }}" target="_blank" rel="noopener noreferrer" data-social-icon
                                     aria-label="{{ $link['label'] }} madrasah" title="{{ $link['label'] }} madrasah"
-                                    class="inline-flex size-9 items-center justify-center rounded-full bg-white text-primary-strong shadow-sheet ring-2 ring-amber-200/80 transition duration-200 hover:-translate-y-0.5 hover:text-primary hover:ring-amber-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary sm:size-10">
+                                    class="inline-flex size-9 items-center justify-center rounded-full bg-white text-primary-strong shadow-sheet ring-2 ring-amber-200/80 transition duration-200 hover:-translate-y-0.5 hover:text-primary hover:ring-amber-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary dark:bg-board-soft dark:text-board-ink dark:ring-white/15 dark:hover:text-board-ink sm:size-10">
                                     <x-dynamic-component :component="'svg-'.$link['icon']" class="size-[18px]" aria-hidden="true" />
                                 </a>
                             @endforeach

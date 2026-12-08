@@ -17,7 +17,7 @@
 
         @if ($headmasterPhoto)
             <div class="mt-8 grid gap-8 lg:grid-cols-[18rem_minmax(0,1fr)]">
-                <figure class="relative self-start overflow-hidden rounded-sheet bg-white p-3 shadow-sheet ring-1 ring-inset ring-rule/60" data-reveal>
+                <figure class="relative self-start overflow-hidden rounded-sheet bg-white p-3 shadow-sheet ring-1 ring-inset ring-rule/60 dark:bg-[#f4eee1]" data-reveal>
                     <span class="pin-dot absolute left-1/2 top-2 size-2 -translate-x-1/2 bg-primary" aria-hidden="true"></span>
                     <img src="{{ \Illuminate\Support\Facades\Storage::disk('public')->url($headmasterPhoto) }}"
                         alt="{{ $page->image_alt ?: $pageTitle }}"

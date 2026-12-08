@@ -184,6 +184,13 @@ Palet terang dengan satu aksen hijau yang memegang struktur navigasi dan tindaka
 - **Bahaya / Error** (#b42318 di atas #fdeae7): error, telat, ditolak.
 - **Informasi** (#1d5fa5 di atas #e6f0fa): info, kelas, agenda.
 
+### Dark Theme — "Hutan Malam"
+Mode gelap memakai token yang sama (tanpa kelas `dark:` di Blade; varian `dark:` terikat `.dark` via `@custom-variant`). Arang berawa hijau, bukan hitam netral: `paper #0f1512` → `paper-deep #161d18` → kartu `sheet #1f2721`. Teks `ink #e9ede8`, `soft #b6bfb4`, `faint #9aa39a` (meta kecil tetap ≥ 4.5:1). Garis `rule #333f37` / `strong #4a554c` adalah penanda tepi utama kartu (shadow gelap tidak terlihat). Papan `board #0e2317`, `deep #08130d`, `soft #193829`, `ink #d7e6da`, dengan semburat hijau di `board-face`.
+- **Hijau dua langkah:** fill `primary #1e8a49` (teks putih ≥ 4.5:1, tombol) vs teks/tautan `primary-strong #55c57e`. Hover tombol primer membalik menjadi hijau terang + teks `board-deep`. Satu warna tidak bisa sekaligus jadi fill dan teks — inilah pemisah primer (aksi) vs sukses (status).
+- **Status malam:** teks terang di atas soft-fill pekat — sukses `#6fd598/#122b1c`, peringatan `#eab264/#2e2010`, bahaya `#f0938c/#2e1513`, info `#7fb8f0/#10222f`. Tombol solid status memakai teks `board-deep`, bukan putih.
+- **Bingkai foto tetap hangat** (`#f4eee1` di mode gelap, bukan putih menyilaukan): foto cetak di papan malam, bukan cahaya. Tombol sosial footer memakai `board-soft`, bukan putih + ring amber.
+- Tekstur malam: `paper-grain` terang 5%, `ruled-paper` 70%, highlight dalam 1px di shadow kartu sebagai pengganti shadow yang mati.
+
 ### Named Rules
 **The Pin-As-Status Rule.** Status ditampilkan sebagai pin berwarna dengan label teks berdampingan — warna tidak pernah menjadi satu-satunya pembawa makna.
 

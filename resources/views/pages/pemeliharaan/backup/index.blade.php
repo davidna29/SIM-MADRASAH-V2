@@ -200,7 +200,7 @@
                                                             <input type="hidden" name="confirmation" :value="confirmation">
                                                             <button type="submit"
                                                                 x-bind:disabled="confirmation !== 'RESTORE'"
-                                                                class="inline-flex items-center justify-center rounded-[var(--radius-control)] font-semibold transition duration-150 ease-out active:scale-[0.98] disabled:pointer-events-none disabled:opacity-50 h-10 px-4 text-sm gap-2 bg-danger text-white shadow-sm hover:brightness-95 active:brightness-90">
+                                                                class="inline-flex items-center justify-center rounded-[var(--radius-control)] font-semibold transition duration-150 ease-out active:scale-[0.98] disabled:pointer-events-none disabled:opacity-50 h-10 px-4 text-sm gap-2 bg-danger text-white dark:text-board-deep shadow-sm hover:brightness-95 active:brightness-90">
                                                                 <x-svg-arrow-path class="size-4 shrink-0" />
                                                                 Restore
                                                             </button>

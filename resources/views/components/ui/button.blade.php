@@ -10,11 +10,11 @@
 
 @php
     $variants = [
-        'primary' => 'bg-primary text-white shadow-sm hover:bg-primary-strong active:bg-primary-strong focus-visible:outline-primary',
+        'primary' => 'bg-primary text-white shadow-sm hover:bg-primary-strong active:bg-primary-strong focus-visible:outline-primary dark:hover:text-board-deep dark:active:text-board-deep',
         'secondary' => 'bg-sheet text-ink ring-1 ring-inset ring-rule-strong hover:bg-paper-deep active:bg-paper-deep',
         'outline' => 'bg-transparent text-primary ring-1 ring-inset ring-primary/40 hover:bg-primary-soft active:bg-primary-soft',
-        'danger' => 'bg-danger text-white shadow-sm hover:brightness-95 active:brightness-90',
-        'success' => 'bg-success text-white shadow-sm hover:brightness-95 active:brightness-90',
+        'danger' => 'bg-danger text-white shadow-sm hover:brightness-95 active:brightness-90 dark:text-board-deep',
+        'success' => 'bg-success text-white shadow-sm hover:brightness-95 active:brightness-90 dark:text-board-deep',
         'ghost' => 'bg-transparent text-ink-soft hover:bg-paper-deep hover:text-ink active:bg-paper-deep',
     ];
     $sizes = [

@@ -6,6 +6,7 @@ Before planning or editing, find the row whose globs match the file's path and r
 | --- | --- |
 | app/Http/Controllers/Api/** | .ai/rules/api.md |
 | app/Console/** | .ai/rules/console.md |
+| resources/css/** | .ai/rules/css.md |
 | database/** | .ai/rules/database.md |
 | docs/** | .ai/rules/docs.md |
 | ** | .ai/rules/general.md |

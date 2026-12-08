@@ -38,11 +38,11 @@
                 @endif
                 @if ($registration->status === 'submitted')
                     <button type="button" @click="acceptOpen = true"
-                        class="inline-flex items-center gap-1.5 rounded-[var(--radius-control)] bg-success px-3 py-2 text-xs font-semibold text-white transition hover:brightness-95">
+                        class="inline-flex items-center gap-1.5 rounded-[var(--radius-control)] bg-success px-3 py-2 text-xs font-semibold text-white dark:text-board-deep transition hover:brightness-95">
                         <x-svg-check-circle class="size-3.5" /> Terima
                     </button>
                     <button type="button" @click="open = true"
-                        class="inline-flex items-center gap-1.5 rounded-[var(--radius-control)] bg-danger px-3 py-2 text-xs font-semibold text-white transition hover:brightness-95">
+                        class="inline-flex items-center gap-1.5 rounded-[var(--radius-control)] bg-danger px-3 py-2 text-xs font-semibold text-white dark:text-board-deep transition hover:brightness-95">
                         <x-svg-x-circle class="size-3.5" /> Tolak
                     </button>
 

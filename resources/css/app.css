@@ -3,6 +3,9 @@
 @source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
 @source '../../storage/framework/views/*.php';
 
+/* Mode gelap berbasis kelas: varian `dark:` mengikuti `Alpine.store('theme')` (`.dark` di <html>), bukan preferensi OS. */
+@custom-variant dark (&:where(.dark, .dark *));
+
 @theme {
     --font-sans: 'Plus Jakarta Sans', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif,
         'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol';
@@ -65,40 +68,55 @@
         transition: background-color 0.25s ease, color 0.25s ease;
     }
 
-    /* ---------- Dark Mode ---------- */
+    /* ---------- Dark Mode — "Hutan Malam" ----------
+       Arang berawa hijau (bukan hitam netral): tiga lapisan paper → sheet → timbul,
+       depth lewat garis tepi + highlight dalam (shadow gelap mati di atas gelap).
+       Hijau primer dua langkah: fill pekat (teks putih) + teks terang (tautan/label).
+       Status memakai teks terang di atas soft-fill pekat — pin-dot + label tetap. */
     .dark {
         color-scheme: dark;
 
-        /* Kertas → abu gelap hangat */
-        --color-paper: #1a1c1e;
-        --color-paper-deep: #242628;
-        --color-sheet: #1e2022;
+        /* Kertas → arang hijau pekat */
+        --color-paper: #0f1512;
+        --color-paper-deep: #161d18;
+        --color-sheet: #1f2721;
 
-        /* Tinta → terang */
-        --color-ink: #e4e5e7;
-        --color-ink-soft: #a6aaad;
-        --color-ink-faint: #84878a;
+        /* Tinta → terang (faint diangkat agar meta kecil tetap ≥ 4.5:1) */
+        --color-ink: #e9ede8;
+        --color-ink-soft: #b6bfb4;
+        --color-ink-faint: #9aa39a;
 
-        /* Garis → abu gelap */
-        --color-rule: #333537;
-        --color-rule-strong: #3e4042;
+        /* Garis → hijau-abu terang agar tepi kartu terbaca */
+        --color-rule: #333f37;
+        --color-rule-strong: #4a554c;
 
-        /* Papan → lebih gelap, pertahankan hijau */
-        --color-board: #0a1f16;
-        --color-board-deep: #060f0b;
-        --color-board-soft: #122d1f;
-        --color-board-ink: #c2d4ca;
+        /* Papan → hijau malam yang lebih kaya */
+        --color-board: #0e2317;
+        --color-board-deep: #08130d;
+        --color-board-soft: #193829;
+        --color-board-ink: #d7e6da;
 
-        /* Primer → lebih cerah untuk kontras di atas gelap */
-        --color-primary: #2ea55a;
-        --color-primary-strong: #3cb86e;
-        --color-primary-soft: #163325;
+        /* Primer dua langkah: fill pekat = teks putih aman; strong terang = teks/tautan */
+        --color-primary: #1e8a49;
+        --color-primary-strong: #55c57e;
+        --color-primary-soft: #14301f;
 
-        /* Status soft → lebih gelap */
-        --color-success-soft: #132e1d;
-        --color-warning-soft: #2e1f0e;
-        --color-danger-soft: #2e1412;
-        --color-info-soft: #0f1e2e;
+        /* Status: teks terang + soft-fill pekat */
+        --color-success: #6fd598;
+        --color-success-soft: #122b1c;
+        --color-warning: #eab264;
+        --color-warning-soft: #2e2010;
+        --color-danger: #f0938c;
+        --color-danger-soft: #2e1513;
+        --color-info: #7fb8f0;
+        --color-info-soft: #10222f;
+
+        /* Bayangan gelap: highlight dalam + bayangan hitam offset-blur */
+        --shadow-sheet: inset 0 1px 0 rgb(255 255 255 / 0.06), 0 1px 2px rgb(0 0 0 / 0.45),
+            0 16px 40px -20px rgb(0 0 0 / 0.65);
+        --shadow-sheet-raised: inset 0 1px 0 rgb(255 255 255 / 0.08), 0 2px 4px rgb(0 0 0 / 0.5),
+            0 28px 56px -20px rgb(0 0 0 / 0.7);
+        --shadow-pin: 0 0 0 3px rgb(0 0 0 / 0.45), 0 2px 6px -1px rgb(0 0 0 / 0.6);
     }
 
     body {
@@ -167,7 +185,25 @@
     }
 
     .dark .paper-grain {
-        background-image: radial-gradient(rgb(255 255 255 / 0.03) 1px, transparent 1px);
+        background-image: radial-gradient(rgb(255 255 255 / 0.05) 1px, transparent 1px);
+    }
+
+    /* Papan malam: semburat hijau dari atas + dot halus agar tidak rata */
+    .dark .board-face {
+        background-image:
+            radial-gradient(120% 90% at 50% 0%, rgb(88 200 140 / 0.1), transparent 60%),
+            radial-gradient(rgb(255 255 255 / 0.055) 1px, transparent 1px);
+    }
+
+    /* Garis lembar lebih terlihat di atas kartu gelap */
+    .dark .ruled-paper {
+        background-image: repeating-linear-gradient(
+            to bottom,
+            transparent 0,
+            transparent 31px,
+            color-mix(in srgb, var(--color-rule) 70%, transparent) 31px,
+            color-mix(in srgb, var(--color-rule) 70%, transparent) 32px
+        );
     }
 
     /* Lembar bergaris — dipakai pada kartu lembar agar terasa kertas bergaris halus */

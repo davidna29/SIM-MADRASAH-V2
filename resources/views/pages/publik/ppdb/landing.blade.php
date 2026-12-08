@@ -75,7 +75,7 @@
                         @endif
 
                         @if ($isOpen)
-                            <a href="#minat-ppdb" class="mt-6 inline-flex min-h-11 items-center gap-2 rounded-[var(--radius-control)] bg-success px-5 py-3 text-sm font-bold text-white shadow-sm transition hover:brightness-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-board-ink">
+                            <a href="#minat-ppdb" class="mt-6 inline-flex min-h-11 items-center gap-2 rounded-[var(--radius-control)] bg-success px-5 py-3 text-sm font-bold text-white dark:text-board-deep shadow-sm transition hover:brightness-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-board-ink">
                                 <x-svg-check-circle class="size-4" /> Daftar Sekarang
                             </a>
                         @else
@@ -87,7 +87,7 @@
 
                     <div id="minat-ppdb" class="scroll-mt-28 md:border-l md:border-board-deep/20 md:pl-6">
                         @if (session('status'))
-                            <div class="mb-4 rounded-[var(--radius-control)] bg-success/90 px-4 py-3 text-xs font-semibold text-white">
+                            <div class="mb-4 rounded-[var(--radius-control)] bg-success/90 px-4 py-3 text-xs font-semibold text-white dark:text-board-deep">
                                 {{ session('status') }}
                             </div>
                         @endif
